@@ -168,7 +168,28 @@
 
     /* Creative Direction / 04 */
     .creative-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
+    .doc-note {
+      margin-top: 20px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border);
+      font-size: 13px; color: var(--text-secondary);
+    }
+    .doc-note strong { color: var(--text); display: block; margin-bottom: 6px; font-size: 14px; }
     .channel-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+
+    /* Enquiry Form / 07 */
+    .enquiry-box {
+      margin-top: 28px; background: var(--surface); border: 1px solid var(--border); padding: 28px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .field label {
+      display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 6px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border-strong);
+      padding: 10px 12px; font-family: var(--sans); font-size: 14px;
+    }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .form-status { font-family: var(--mono); font-size: 12px; color: var(--text-secondary); margin-left: 8px; }
     .channel-list li {
       padding: 16px 0; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
@@ -212,7 +233,7 @@
     @media (max-width: 900px) {
       .nav-inner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 20px; }
       .cap-grid { grid-template-columns: 1fr; }
-      .case-body, .creative-grid, .two-col, .gallery-grid { grid-template-columns: 1fr; }
+      .case-body, .creative-grid, .two-col, .gallery-grid, .form-grid { grid-template-columns: 1fr; }
       .case-study { padding: 24px; }
       section { padding: 60px 0; }
       .hero { padding: 64px 0 60px; }
@@ -442,6 +463,12 @@
             Across platforms, these independent channels have generated tens of millions of organic views without paid distribution or agency backing.
             Channel-level performance reflects collaborative production across each format.
           </p>
+          <div class="doc-note">
+            <strong>Selected Documentary &amp; Fieldwork Context</strong>
+            Includes polarising on-the-ground UK fieldwork and satirical public encounters examining class, identity, faith, local governance,
+            and subcultures—such as the independent YouTube documentary <em>"I Tried to Join a Black Supremacist Cult. They Kicked Us Out."</em>
+            (u1tramode / u1traMAX). These pieces are observational cultural fieldwork rooted in satire and documentary inquiry rather than endorsement of any depicted group.
+          </div>
         </div>
         <div>
           <ul class="channel-list">
@@ -624,13 +651,78 @@
           <span>Twine Portfolio</span>
           <strong>twine.net/jessewilsonstudio ↗</strong>
         </a>
-        <a class="contact-card" href="https://www.airtasker.com/users/11139027/" target="_blank" rel="noopener noreferrer">
+        <a class="contact-card" href="https://www.airtasker.com/users/f39677f7c4f3-p-36439063/" target="_blank" rel="noopener noreferrer">
           <span>Airtasker UK</span>
-          <strong>airtasker.com/users/11139027 ↗</strong>
+          <strong>airtasker.com/users/f39677f7c4f3-p-36439063 ↗</strong>
         </a>
+      </div>
+
+      <div class="enquiry-box">
+        <h3>Start a Commission Enquiry</h3>
+        <p style="font-size: 14px; margin-bottom: 18px;">Outline your deliverable, target timeline and budget below to open a pre-filled direct email or copy a structured brief.</p>
+        <form id="enquiry-form" onsubmit="return false;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="eq-name">Your Name / Organisation</label>
+              <input id="eq-name" type="text" placeholder="e.g. Jane Smith — Acme Engineering" required />
+            </div>
+            <div class="field">
+              <label for="eq-type">Deliverable Type</label>
+              <select id="eq-type">
+                <option>Interactive 3D / Product Visualisation</option>
+                <option>React / TypeScript Web Application</option>
+                <option>Python Automation / API Pipeline</option>
+                <option>Technical Documentation / Audit</option>
+                <option>Creative Direction / Video Format</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom: 16px;">
+            <label for="eq-brief">Project Brief, Timeline &amp; Target Budget</label>
+            <textarea id="eq-brief" placeholder="Describe what you need built or fixed, target completion window, and budget range..." required></textarea>
+          </div>
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" id="eq-send">Compose Direct Email ↗</button>
+            <button type="button" class="btn" id="eq-copy">Copy Brief</button>
+            <span class="form-status" id="eq-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
       </div>
     </section>
   </main>
+
+  <script>
+    (function () {
+      var nameEl = document.getElementById('eq-name');
+      var typeEl = document.getElementById('eq-type');
+      var briefEl = document.getElementById('eq-brief');
+      var statusEl = document.getElementById('eq-status');
+      function buildPayload() {
+        var who = (nameEl.value || '').trim() || 'Prospective Client';
+        var kind = typeEl.value;
+        var brief = (briefEl.value || '').trim() || '(Please describe scope, timeline and budget)';
+        var subject = 'Commission Enquiry: ' + kind + ' — ' + who;
+        var body = 'Hi Jesse,\n\nName / Organisation: ' + who + '\nDeliverable: ' + kind + '\n\nBrief:\n' + brief + '\n\nSent via jessehatesbozos.github.io';
+        return { subject: subject, body: body };
+      }
+      document.getElementById('eq-send').addEventListener('click', function () {
+        var p = buildPayload();
+        window.location.href = 'mailto:jessmichaelwilson@gmail.com?subject=' + encodeURIComponent(p.subject) + '&body=' + encodeURIComponent(p.body);
+        statusEl.textContent = 'Opening your email client with pre-filled brief.';
+      });
+      document.getElementById('eq-copy').addEventListener('click', function () {
+        var p = buildPayload();
+        var text = 'To: jessmichaelwilson@gmail.com\nSubject: ' + p.subject + '\n\n' + p.body;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            statusEl.textContent = 'Brief copied to clipboard.';
+          });
+        } else {
+          statusEl.textContent = 'Copy email: jessmichaelwilson@gmail.com';
+        }
+      });
+    })();
+  </script>
 
   <footer>
     <span>© 2026 Jesse Wilson · Independent UK Sole Trader</span>

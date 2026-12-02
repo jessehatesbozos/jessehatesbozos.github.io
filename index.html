@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jesse Wilson — Product Architecture · Software Engineering · Interactive 3D · Creative Direction</title>
+  <meta name="description" content="Independent UK multidisciplinary product developer specialising in interactive browser-based 3D applications, React/TypeScript software engineering, Python automation, and creative direction." />
+  <meta name="theme-color" content="#0b0c0f" />
+  <style>
+    :root {
+      --bg: #0b0c0f;
+      --surface: #12141a;
+      --surface-2: #171a22;
+      --border: #232732;
+      --border-strong: #323847;
+      --text: #f3f4f6;
+      --text-secondary: #b4bcc9;
+      --text-muted: #7c8594;
+      --accent: #e5e7eb;
+      --accent-subtle: rgba(255, 255, 255, 0.06);
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    body { margin: 0; line-height: 1.6; background: var(--bg); color: var(--text); }
+
+    a { color: var(--text); text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; border-radius: 2px; }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; background: var(--text); color: var(--bg);
+      padding: 8px 14px; font-size: 13px; font-weight: 600; z-index: 1000;
+    }
+    .skip-link:focus { left: 16px; }
+
+    /* Navigation */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 12, 15, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; color: var(--text); white-space: nowrap; }
+    .brand span { color: var(--text-muted); font-weight: 400; margin-left: 8px; font-family: var(--mono); font-size: 12px; }
+    nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    nav a { font-size: 13px; color: var(--text-secondary); transition: color 0.15s ease; }
+    nav a:hover { color: var(--text); }
+
+    /* Layout */
+    main { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    section { padding: 84px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+
+    .sec-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+      margin-bottom: 40px; flex-wrap: wrap;
+    }
+    .sec-kicker {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 58px); line-height: 1.08; letter-spacing: -0.03em;
+      font-weight: 600; margin: 0 0 20px; max-width: 900px;
+    }
+    h2 {
+      font-size: clamp(24px, 3vw, 34px); line-height: 1.18; letter-spacing: -0.02em;
+      font-weight: 600; margin: 0;
+    }
+    h3 { font-size: 19px; line-height: 1.3; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.01em; }
+    p { margin: 0 0 16px; color: var(--text-secondary); }
+    p:last-child { margin-bottom: 0; }
+
+    /* Hero / 01 */
+    .hero { padding: 96px 0 84px; }
+    .hero-positioning {
+      font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-secondary); margin-bottom: 22px;
+    }
+    .hero-lead {
+      font-size: clamp(17px, 2vw, 20px); line-height: 1.6; color: var(--text-secondary);
+      max-width: 760px; margin-bottom: 32px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; font-size: 14px; font-weight: 500;
+      border: 1px solid var(--border-strong); background: transparent; color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-2); border-color: #4b5563; }
+    .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .btn-primary:hover { background: #d1d5db; border-color: #d1d5db; color: var(--bg); }
+
+    .meta-strip {
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
+    }
+    .meta-item dt { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 4px; }
+    .meta-item dd { margin: 0; font-size: 14px; color: var(--text); }
+
+    /* Case Study / 02 */
+    .case-study {
+      background: var(--surface); border: 1px solid var(--border); padding: 36px; margin-bottom: 40px;
+    }
+    .case-study:last-child { margin-bottom: 0; }
+    .case-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .case-tag {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-secondary); border: 1px solid var(--border-strong); padding: 4px 10px; display: inline-block; margin-bottom: 12px;
+    }
+    .hero-frame {
+      margin: 0 0 20px; border: 1px solid var(--border); background: #07080a; overflow: hidden;
+    }
+    .hero-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+    .frame-caption {
+      padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface-2);
+      font-size: 13px; color: var(--text-secondary); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 28px;
+    }
+    .gallery-card {
+      margin: 0; border: 1px solid var(--border); background: #07080a;
+    }
+    .gallery-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+    .gallery-card figcaption {
+      padding: 10px 14px; border-top: 1px solid var(--border); background: var(--surface-2);
+      font-size: 12px; color: var(--text-secondary);
+    }
+    .gallery-card figcaption strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 2px; }
+
+    .case-body { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; margin-top: 24px; }
+    .spec-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+    .spec-list li {
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; gap: 16px; font-size: 13px;
+    }
+    .spec-list li span:first-child { color: var(--text-muted); font-family: var(--mono); text-transform: uppercase; font-size: 11px; letter-spacing: 0.06em; }
+    .spec-list li span:last-child { color: var(--text); text-align: right; }
+
+    .disclosure {
+      margin-top: 24px; padding: 14px 16px; border-left: 2px solid var(--border-strong);
+      background: var(--surface-2); font-size: 13px; color: var(--text-secondary);
+    }
+
+    /* Capabilities / 03 */
+    .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .cap-card {
+      background: var(--surface); border: 1px solid var(--border); padding: 26px;
+    }
+    .cap-num { font-family: var(--mono); font-size: 11px; color: var(--text-muted); margin-bottom: 12px; display: block; }
+    .cap-card p { font-size: 14px; }
+    .tech-line {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+      font-family: var(--mono); font-size: 11px; color: var(--text-muted);
+    }
+
+    /* Creative Direction / 04 */
+    .creative-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
+    .channel-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
+    .channel-list li {
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .channel-meta strong { display: block; font-size: 15px; color: var(--text); }
+    .channel-meta span { font-size: 13px; color: var(--text-muted); }
+
+    /* Qualifications / 05 */
+    .qual-table-wrap { overflow-x: auto; border: 1px solid var(--border); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-muted); background: var(--surface-2); font-weight: 500;
+    }
+    tr:last-child td { border-bottom: none; }
+    .cred-id { font-family: var(--mono); font-size: 12px; color: var(--text-muted); word-break: break-all; }
+    .verify-link {
+      font-family: var(--mono); font-size: 12px; color: var(--text);
+      border-bottom: 1px solid var(--border-strong); padding-bottom: 1px; white-space: nowrap;
+    }
+    .verify-link:hover { border-color: var(--text); }
+
+    /* About & Contact / 06-07 */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border); padding: 20px;
+      display: block; transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .contact-card:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .contact-card span { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 6px; }
+    .contact-card strong { font-size: 14px; color: var(--text); word-break: break-word; }
+
+    footer {
+      max-width: var(--max-w); margin: 0 auto; padding: 32px 24px 56px;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); font-family: var(--mono);
+    }
+
+    @media (max-width: 900px) {
+      .cap-grid { grid-template-columns: 1fr; }
+      .case-body, .creative-grid, .two-col, .gallery-grid { grid-template-columns: 1fr; }
+      .case-study { padding: 24px; }
+      section { padding: 60px 0; }
+      .hero { padding: 64px 0 60px; }
+      nav { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#intro">Jesse Wilson <span>UK · INDEPENDENT</span></a>
+      <nav aria-label="Primary">
+        <a href="#work">Selected Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#creative">Creative Direction</a>
+        <a href="#qualifications">Qualifications</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 01 — INTRODUCTION -->
+    <section id="intro" class="hero">
+      <div class="sec-kicker">01 — Introduction</div>
+      <div class="hero-positioning">Product Architecture · Software Engineering · Interactive 3D · Creative Direction</div>
+      <h1>Interactive 3D systems, practical software and technical product demonstrations.</h1>
+      <p class="hero-lead">
+        Independent UK-based multidisciplinary product developer building browser-based 3D visualisers,
+        React and TypeScript applications, Python automation pipelines, and original media formats.
+        Scoped clearly, engineered cleanly, and handed over with practical documentation.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">Inspect Selected Work</a>
+        <a class="btn" href="https://autoweigh-12-studio-preview.netlify.app/" target="_blank" rel="noopener noreferrer">Launch Autoweigh 12 Demo ↗</a>
+        <a class="btn" href="#contact">Direct Contact</a>
+      </div>
+
+      <dl class="meta-strip">
+        <div class="meta-item">
+          <dt>Operating Model</dt>
+          <dd>Independent UK Sole Trader (London)</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Primary Stack</dt>
+          <dd>React · TypeScript · WebGL · Python · SQL</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Verified Credentials</dt>
+          <dd>10 Individual Accreditations (Nov 2026)</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Availability</dt>
+          <dd>Remote Fixed-Price &amp; Contract Commissions</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 02 — SELECTED WORK -->
+    <section id="work">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 — Selected Work</div>
+          <h2>Flagship Technical Demonstration</h2>
+        </div>
+      </div>
+
+      <article class="case-study">
+        <div class="case-top">
+          <div>
+            <span class="case-tag">Independent Concept Study · Interactive 3D Product Demonstration</span>
+            <h3>Autoweigh 12 — Interactive Industrial Combination-Weighing Study</h3>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://autoweigh-12-studio-preview.netlify.app/" target="_blank" rel="noopener noreferrer">Live 3D Application ↗</a>
+            <a class="btn" href="https://autoweigh-12-studio-preview.netlify.app/product-page-mockup.html" target="_blank" rel="noopener noreferrer">Product-Page Integration ↗</a>
+          </div>
+        </div>
+
+        <figure class="hero-frame">
+          <img src="assets/autoweigh-12-hero-1920x1080.jpg" alt="Autoweigh 12 three-quarter view of the 12-head industrial combination weigher in browser-based 3D" width="1920" height="1080" loading="eager" />
+          <figcaption class="frame-caption">
+            <span><strong>01 / Main Machine</strong> — Real-time browser-based 3D render of the compact 12-head linear combination weigher concept.</span>
+            <span>1920 × 1080 · Live WebGL Capture</span>
+          </figcaption>
+        </figure>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img src="assets/autoweigh-12-architecture-1920x1080.jpg" alt="Autoweigh 12 feeding belts, upper holding boxes and twelve load-cell weigh pans" width="1920" height="1080" loading="lazy" />
+            <figcaption>
+              <strong>02 / Machine Architecture</strong>
+              Six independently driven servo feed belts supplying six upper holding boxes and twelve load-cell weigh pans.
+            </figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="assets/autoweigh-12-inspection-1920x1080.jpg" alt="Autoweigh 12 interactive component inspection mode" width="1920" height="1080" loading="lazy" />
+            <figcaption>
+              <strong>03 / Component Inspection</strong>
+              Interactive assembly inspection with callouts, structural separation and mechanical sub-assembly navigation.
+            </figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="assets/autoweigh-12-weighing-1920x1080.jpg" alt="Autoweigh 12 weighing simulation interface showing target weight and 4,095 combination evaluation" width="1920" height="1080" loading="lazy" />
+            <figcaption>
+              <strong>04 / Weighing Simulation (4,095 Subsets)</strong>
+              Deterministic combinatorial engine evaluating all 4,095 non-empty pan subsets against a configurable target weight.
+            </figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="assets/autoweigh-12-mockup-1920x1080.jpg" alt="Proposed manufacturer product page integration embedding the Autoweigh 12 3D studio" width="1920" height="1080" loading="lazy" />
+            <figcaption>
+              <strong>05 / Product-Page Integration Mockup</strong>
+              Proposed manufacturer product-page layout showing how the interactive 3D studio embeds alongside technical specifications.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="case-body">
+          <div>
+            <h3>Technical Overview</h3>
+            <p>
+              Developed an interactive browser-based visualisation of a compact industrial combination-weighing system.
+              The concept presents six independently driven feed belts supplying six upper holding boxes and twelve weigh pans.
+            </p>
+            <p>
+              Viewers can inspect the machine in real-time 3D, examine feeding and weighing stages, isolate mechanical components,
+              adjust target package weights, and run simulated weighing cycles directly in the browser without plugins.
+            </p>
+            <p>
+              The underlying selection engine evaluates all 4,095 non-empty combinations of twelve pans to identify suitable subsets
+              against the target weight, verified against an independent recursive reference implementation.
+            </p>
+          </div>
+          <div>
+            <ul class="spec-list">
+              <li><span>Role</span><span>Concept, 3D Visualisation &amp; Engineering</span></li>
+              <li><span>Architecture</span><span>6 Feed Belts · 6 Boxes · 12 Weigh Pans</span></li>
+              <li><span>Selection Engine</span><span>4,095 Non-Empty Subset Evaluation</span></li>
+              <li><span>Verification</span><span>Checked vs. Recursive Reference</span></li>
+              <li><span>Stack</span><span>TypeScript · React · Vite · WebGL</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="disclosure">
+          <strong>Provenance &amp; Scope Disclosure:</strong> Autoweigh 12 is an independent concept study and simulated engineering demonstration.
+          Simulated weights, load-cell behaviour, physical dimensions, tolerances and throughput are illustrative and have not been physically validated.
+          No manufacturer endorsement or commercial commissioning is implied.
+        </div>
+      </article>
+    </section>
+
+    <!-- 03 — TECHNICAL CAPABILITIES -->
+    <section id="capabilities">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 — Technical Capabilities</div>
+          <h2>Deliverable-Focused Engineering</h2>
+        </div>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-card">
+          <span class="cap-num">01</span>
+          <h3>Interactive 3D &amp; Product Visualisation</h3>
+          <p>Browser-based 3D industrial and mechanical visualisers, exploded assembly views, technical callouts, and interactive product demonstrations.</p>
+          <div class="tech-line">WebGL · Three.js · Blender · glTF</div>
+        </div>
+        <div class="cap-card">
+          <span class="cap-num">02</span>
+          <h3>React &amp; TypeScript Applications</h3>
+          <p>Production front-end engineering for technical interfaces, operational dashboards, interactive calculators, and responsive commercial web applications.</p>
+          <div class="tech-line">React · TypeScript · Vite · HTML/CSS</div>
+        </div>
+        <div class="cap-card">
+          <span class="cap-num">03</span>
+          <h3>Python Automation &amp; APIs</h3>
+          <p>Scheduled multi-source ingestion pipelines, REST API integrations, conditional HTTP caching, idempotent deduplication, and automated reporting.</p>
+          <div class="tech-line">Python · REST APIs · JSON Schema · CLI</div>
+        </div>
+        <div class="cap-card">
+          <span class="cap-num">04</span>
+          <h3>Data Processing &amp; Visualisation</h3>
+          <p>Structured data modelling, relational SQL workflows, deterministic validation pipelines, and clean analytical interfaces.</p>
+          <div class="tech-line">SQL · MySQL · Data Architecture · GIS</div>
+        </div>
+        <div class="cap-card">
+          <span class="cap-num">05</span>
+          <h3>AI-Assisted Engineering &amp; RAG</h3>
+          <p>Practical compound AI workflows, retrieval-augmented generation pipelines, agentic tool routing, and structured evaluation harnesses.</p>
+          <div class="tech-line">LLMs · RAG · MCP · Agent Evaluation</div>
+        </div>
+        <div class="cap-card">
+          <span class="cap-num">06</span>
+          <h3>Product Architecture &amp; Handover</h3>
+          <p>End-to-end technical scoping from brief to working software, paired with reproducible test checks and clear operational documentation.</p>
+          <div class="tech-line">Systems Design · Specs · Verification</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — CREATIVE DIRECTION -->
+    <section id="creative">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 — Creative Direction</div>
+          <h2>u1tramode &amp; u1traMAX</h2>
+        </div>
+      </div>
+
+      <div class="creative-grid">
+        <div>
+          <p>
+            Alongside software and product engineering, I direct and produce independent British documentary and character-led media formats.
+            Through <strong>u1tramode</strong> (Character &amp; Format Director, Jan 2025 – Sep 2026), I developed original concepts from initial writing
+            and performance through location direction, editorial finishing and cross-platform distribution.
+          </p>
+          <p>
+            I also co-created <strong>u1traMAX</strong> with Maxime Haydock-Wilson—a long-form YouTube documentary and public-encounter format built
+            around unscripted interaction, visual clarity and contemporary British social life.
+          </p>
+          <p>
+            Across platforms, these independent channels have generated tens of millions of organic views without paid distribution or agency backing.
+            Channel-level performance reflects collaborative production across each format.
+          </p>
+        </div>
+        <div>
+          <ul class="channel-list">
+            <li>
+              <div class="channel-meta">
+                <strong>u1traMAX (YouTube)</strong>
+                <span>Co-created long-form documentary &amp; public-encounter channel</span>
+              </div>
+              <a class="btn" href="https://www.youtube.com/@u1traMAXLive" target="_blank" rel="noopener noreferrer">Open Channel ↗</a>
+            </li>
+            <li>
+              <div class="channel-meta">
+                <strong>@u1tramode (TikTok)</strong>
+                <span>Original character-led &amp; short-form distribution</span>
+              </div>
+              <a class="btn" href="https://www.tiktok.com/@u1tramode" target="_blank" rel="noopener noreferrer">Open Profile ↗</a>
+            </li>
+            <li>
+              <div class="channel-meta">
+                <strong>@u1tramode (Instagram)</strong>
+                <span>Visual identity, short-form reels &amp; cultural fieldwork</span>
+              </div>
+              <a class="btn" href="https://www.instagram.com/u1tramode/" target="_blank" rel="noopener noreferrer">Open Profile ↗</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — QUALIFICATIONS -->
+    <section id="qualifications">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">05 — Qualifications</div>
+          <h2>10 Individually Verified Credentials</h2>
+        </div>
+      </div>
+
+      <div class="qual-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Qualification</th>
+              <th>Issuer</th>
+              <th>Issued</th>
+              <th>Credential ID</th>
+              <th>Verification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Certified Palantir Foundry Aware Professional</strong></td>
+              <td>Palantir Technologies</td>
+              <td>Nov 2026 (Exp Nov 2028)</td>
+              <td class="cred-id">77obheft8k9r</td>
+              <td><a class="verify-link" href="https://verify.skilljar.com/c/77obheft8k9r" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Enterprise Design Thinking Practitioner</strong></td>
+              <td>IBM</td>
+              <td>Nov 2026</td>
+              <td class="cred-id">fd84c68b-d771-4af1-93e1-e05404d6d323</td>
+              <td><a class="verify-link" href="https://www.credly.com/badges/fd84c68b-d771-4af1-93e1-e05404d6d323" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Cybersecurity Architecture</strong></td>
+              <td>IBM SkillsBuild</td>
+              <td>Nov 2026</td>
+              <td class="cred-id">714cfe00-364c-4fa5-9873-db4bec26bf20</td>
+              <td><a class="verify-link" href="https://www.credly.com/badges/714cfe00-364c-4fa5-9873-db4bec26bf20" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Make Agentic AI Work for You</strong></td>
+              <td>IBM SkillsBuild</td>
+              <td>Nov 2026</td>
+              <td class="cred-id">d553e14a-6b86-4f0d-b1cd-d20dac4b9707</td>
+              <td><a class="verify-link" href="https://www.credly.com/badges/d553e14a-6b86-4f0d-b1cd-d20dac4b9707" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Retrieval-Augmented Generation for Enhanced AI Outputs</strong></td>
+              <td>IBM SkillsBuild</td>
+              <td>Nov 2026</td>
+              <td class="cred-id">c4616fbd-6dd1-439d-9d3d-70952947134e</td>
+              <td><a class="verify-link" href="https://www.credly.com/badges/c4616fbd-6dd1-439d-9d3d-70952947134e" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Academy Accreditation – Generative AI Fundamentals</strong></td>
+              <td>Databricks</td>
+              <td>Nov 2026</td>
+              <td class="cred-id">2f2c9c9d-9352-4d24-9c9e-2385aedd8d71</td>
+              <td><a class="verify-link" href="https://credentials.databricks.com/2f2c9c9d-9352-4d24-9c9e-2385aedd8d71" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Academy Accreditation – Databricks Fundamentals</strong></td>
+              <td>Databricks</td>
+              <td>Nov 2026</td>
+              <td class="cred-id">e01184d3-acd5-4f8d-8eaa-301c31f3c214</td>
+              <td><a class="verify-link" href="https://credentials.databricks.com/e01184d3-acd5-4f8d-8eaa-301c31f3c214" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Academy Accreditation – AI Agent Fundamentals</strong></td>
+              <td>Databricks</td>
+              <td>Nov 2026</td>
+              <td class="cred-id">200470954</td>
+              <td><a class="verify-link" href="https://credentials.databricks.com/115a3e69-cdf9-4209-8d19-755f0cadbb4d" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Oracle MySQL HeatWave Explorer</strong></td>
+              <td>Oracle University</td>
+              <td>Nov 2026</td>
+              <td class="cred-id">—</td>
+              <td><a class="verify-link" href="https://mylearn.oracle.com/ou/learning-path/mysql-heatwave-explorer/100210" target="_blank" rel="noopener noreferrer">Curriculum ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Oracle MySQL Explorer</strong></td>
+              <td>Oracle University</td>
+              <td>Nov 2026</td>
+              <td class="cred-id">—</td>
+              <td><a class="verify-link" href="https://learn.oracle.com/ols/learning-path/mysql-explorer/132718/79674" target="_blank" rel="noopener noreferrer">Curriculum ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 06 — ABOUT -->
+    <section id="about">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">06 — About</div>
+          <h2>Independent Operating Model</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <p>
+            I operate as an independent UK-based sole trader in London, combining software engineering,
+            interactive 3D visualisation and creative direction without agency overhead.
+          </p>
+          <p>
+            My background spans real-world documentary production, systems thinking and hands-on technical delivery—allowing
+            me to translate complex industrial machinery, operational processes or software workflows into clear, inspectable
+            digital products.
+          </p>
+        </div>
+        <div>
+          <p>
+            Every commission begins with a concrete written brief, fixed-price or clearly bounded scope, and explicit
+            acceptance criteria. I use modern AI-assisted engineering workflows alongside established software and 3D tools
+            to deliver rapidly while maintaining verifiable quality and clean client-owned handovers.
+          </p>
+          <p>
+            Independent concept studies and simulated demonstrations are always explicitly labelled as such.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 — CONTACT -->
+    <section id="contact">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">07 — Contact</div>
+          <h2>Commission Enquiries &amp; Profiles</h2>
+        </div>
+      </div>
+      <p>Available for remote UK and international fixed-price commissions, interactive product visualisations, and software engineering contracts.</p>
+
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:jessmichaelwilson@gmail.com">
+          <span>Direct Email</span>
+          <strong>jessmichaelwilson@gmail.com</strong>
+        </a>
+        <a class="contact-card" href="https://www.linkedin.com/in/u1tramode" target="_blank" rel="noopener noreferrer">
+          <span>LinkedIn</span>
+          <strong>linkedin.com/in/u1tramode ↗</strong>
+        </a>
+        <a class="contact-card" href="https://www.twine.net/jessewilsonstudio" target="_blank" rel="noopener noreferrer">
+          <span>Twine Portfolio</span>
+          <strong>twine.net/jessewilsonstudio ↗</strong>
+        </a>
+        <a class="contact-card" href="https://www.airtasker.com/users/11139027/" target="_blank" rel="noopener noreferrer">
+          <span>Airtasker UK</span>
+          <strong>airtasker.com/users/11139027 ↗</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Jesse Wilson · Independent UK Sole Trader</span>
+    <span>London, United Kingdom</span>
+  </footer>
+</body>
+</html>

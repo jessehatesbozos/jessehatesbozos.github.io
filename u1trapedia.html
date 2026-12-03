@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>u1trapedia · Jesse Wilson</title>
+<meta name="description" content="An index of interactive 3D and engineering projects by Jesse Wilson.">
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:#f1f0e8;color:#262721;font:16px/1.55 Verdana,Arial,sans-serif}a{color:#203e8b}a:visited{color:#644377}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:2px solid #2855a0;outline-offset:3px}
+.layout{max-width:1200px;margin:auto;display:grid;grid-template-columns:177px minmax(0,1fr);padding:30px 24px 40px;gap:25px}.brand{display:block;color:#252620!important;font:32px Georgia,serif;text-decoration:none;letter-spacing:-1.5px}.brand b{color:#304f8d;font-weight:normal}.side small{font:italic 13px Georgia,serif}.side nav{margin:30px 0}.side nav a{display:block;font-size:13px;margin:7px 0}.side h2{font:12px Verdana,sans-serif;color:#55594d;border-bottom:1px solid #bdbfb3;padding-bottom:5px}.tabs{display:flex;gap:3px;margin:0;padding:0;list-style:none}.tabs a{display:block;padding:5px 13px;border:1px solid #afb6a8;border-bottom:0;background:linear-gradient(#fff,#e7ebe1);font-size:12px}.page{background:#fffefa;border:1px solid #afb6a8;padding:25px 32px 32px}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;color:#22251e}h1{font-size:clamp(30px,5vw,48px);margin:0;border-bottom:1px solid #aab1a1;line-height:1.15;padding-bottom:8px}h2{font-size:29px;margin:1.15em 0 .35em;border-bottom:1px solid #aab1a1}h3{font-size:22px;margin-bottom:0}.source{font-size:12px;color:#55594d}.index{background:#f6f6ee;border:1px solid #c3c8b6;padding:13px 18px;margin:22px 0}.index ul{margin:4px 0 0;padding-left:20px}.article{display:flow-root}.infobox{float:right;width:min(45%,340px);margin:5px 0 16px 24px;border:1px solid #acb3a0;background:#f6f6ee;padding:5px;font-size:13px}.infobox strong{display:block;text-align:center;background:#e0e7d6;padding:5px}.infobox img{display:block;width:100%;height:auto}.infobox p{margin:7px}.category{margin-top:32px;border:1px solid #c3c8b6;padding:5px 10px;background:#f6f6ee;font-size:12px}.category a{margin-left:8px}footer{font-size:12px;padding:12px 0}
+@media(max-width:690px){.layout{display:block;padding:12px}.side nav{margin:10px 0 16px;display:flex;gap:6px 15px;flex-wrap:wrap}.side h2{display:none}.page{padding:18px}.infobox{float:none;width:100%;margin:12px 0}}
+details{margin:12px 0;border:1px solid #c3c8b6;background:#f6f6ee;padding:8px 12px}summary{cursor:pointer;color:#203e8b;font-size:14px}
+</style>
+<div class="layout">
+<aside class="side"><a class="brand" href="./"><b>u1</b>trapedia</a><small>The independent project encyclopaedia</small>
+<nav aria-label="Site navigation"><h2>Navigation</h2><a href="#opening">Main page</a><a href="#autoweigh">Autoweigh 12</a><a href="#diamond">Spatial walkthroughs</a><a href="#capabilities">About the author</a><a href="#commissioning">Contact</a></nav></aside>
+<div>
+<nav aria-label="Page links"><ul class="tabs"><li><a href="#opening">Main page</a></li><li><a href="#contents">Contents</a></li><li><a href="#capabilities">About</a></li></ul></nav>
+<main class="page" id="opening">
+<h1>Welcome to u1trapedia</h1>
+<p class="source">From u1trapedia, the independent project encyclopaedia</p>
+<p>A record of interactive 3D, simulation and spatial interface projects by <a href="#capabilities">Jesse Wilson</a>.</p>
+<nav class="index" id="contents" aria-label="Article contents"><strong>Contents</strong><ul><li><a href="#autoweigh">Autoweigh 12</a></li><li><a href="#diamond">Diamond Dental · 360° walkthrough</a></li><li><a href="#capabilities">About the author</a></li></ul></nav>
+<section class="article" id="autoweigh" aria-labelledby="autoweigh-title">
+<h2 id="autoweigh-title">Autoweigh 12</h2>
+<aside class="infobox" aria-label="Autoweigh project facts"><strong>Autoweigh 12</strong><img src="./assets/autoweigh-12-hero-1920x1080.jpg" width="1920" height="1080" alt="3D render of the Autoweigh 12 machine"><p><b>Type</b> · Interactive engineering demonstrator</p><p><b>Weigh pans</b> · 12</p><p><a href="https://autoweigh-12-studio-preview.netlify.app/?target=168&amp;level=weighing">Open simulator →</a></p></aside>
+<p><b>Autoweigh 12</b> is a browser based demonstrator for a multihead weighing machine. Visitors can inspect the machine in 3D, set a target weight and see which combination of pans the simulator selects.</p>
+<h3>Mechanism</h3>
+<p>The simulator compares combinations of loaded pans against the target. The interface shows the selected combination alongside alternatives, so visitors can see how changing the target affects the result.</p>
+<details><summary>Inspection views and build notes</summary><p>The inspection views show three layers of the model: machine architecture, component inspection and the weighing stage.</p><ul><li><a href="./assets/autoweigh-12-architecture-1920x1080.jpg">Machine architecture</a></li><li><a href="./assets/autoweigh-12-inspection-1920x1080.jpg">Component inspection</a></li><li><a href="./assets/autoweigh-12-weighing-1920x1080.jpg">Weighing stage</a></li></ul></details>
+</section>
+<section class="article" id="diamond"><h2>Diamond Dental · 360° walkthrough</h2>
+<p>An independent spatial interface concept. The walkthrough connects a treatment room and reception and uses hotspots to explain equipment. An optional 3D anatomy viewer illustrates dental structures.</p>
+<p><strong><a href="./diamond-dental-care-concept/">Launch the interactive walkthrough →</a></strong></p><details><summary>About this concept</summary><p>The rooms are illustrative and do not represent the practice’s real premises. The anatomy viewer is educational.</p><p><a href="./diamond-dental-care-concept/">Visit the standalone project for the tour and its credits</a>.</p></details></section>
+<section id="capabilities"><h2>About the author</h2><p>Jesse Wilson builds browser based 3D experiences and engineering demonstrators in the UK. <a id="credentials" href="./assets/Jesse-Wilson-CV-Master.pdf">Download CV (PDF)</a></p><p id="commissioning"><a href="mailto:jessmichaelwilson@gmail.com">Discuss a project</a></p></section>
+<div class="category">Categories: <a href="#autoweigh">Engineering simulation</a> <a href="#diamond">Spatial interfaces</a></div>
+</main><footer>u1trapedia · <a href="https://github.com/jessehatesbozos/jessehatesbozos.github.io">Source code</a></footer>
+</div></div>
+</html>

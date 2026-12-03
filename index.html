@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Jesse Wilson — Interactive 3D &amp; Engineering Software</title>
   <meta name="description" content="Jesse Wilson builds interactive 3D product experiences, spatial walkthroughs and carefully verified engineering software in the UK." />
-  <meta name="theme-color" content="#101114" />
+  <meta name="theme-color" content="#dceaf7" />
   <meta property="og:title" content="Jesse Wilson — Interactive 3D &amp; Engineering Software" />
   <meta property="og:description" content="Selected work across interactive 3D product experiences, spatial walkthroughs and engineering software." />
   <meta property="og:type" content="website" />
@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/studio.css?v=20261203b" />
+  <link rel="stylesheet" href="./assets/retro.css?v=1" />
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -23,9 +24,9 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="#opening" class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-mark" aria-hidden="true">JW</span>
         <span class="brand-name">Jesse Wilson</span>
-        <span class="brand-meta">UK · Product Engineering</span>
+        <span class="brand-meta">Product Engineering</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
         <a href="#autoweigh">Work</a>
@@ -38,43 +39,39 @@
 
   <main id="main">
     <!-- 01 — CINEMATIC OPENING -->
-    <section id="opening" class="hero">
-      <div class="hero-backdrop" aria-hidden="true">
-        <img src="./assets/autoweigh-12-hero-1920x1080.jpg" alt="" />
+    <section id="opening" class="hero retro-window" aria-labelledby="home-title">
+      <div class="window-bar">
+        <span>Jesse Wilson · Home</span>
+        <span class="window-decoration" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
-      <div class="hero-grid-overlay" aria-hidden="true"></div>
-
       <div class="container hero-content">
-        <p class="eyebrow">Independent product engineering · London, UK</p>
-        <h1>I make complex products easier to see, test and use.</h1>
-        <p class="hero-lead">
-          Interactive 3D, spatial walkthroughs and verified software tools — built in the browser, scoped to the job and handed over cleanly.
-        </p>
-        <div class="hero-actions">
-          <a href="#autoweigh" class="btn btn-amber">View selected work</a>
-          <a href="#commissioning" class="btn">Discuss a project</a>
+        <div class="hero-message">
+          <p class="eyebrow">Independent product engineering · London, UK</p>
+          <h1 id="home-title">I make complex products easier to see, test and use.</h1>
+          <p class="hero-lead">Interactive 3D, spatial walkthroughs and engineering software for the browser. Available for fixed scope commissions.</p>
+          <div class="hero-actions">
+            <a href="#autoweigh" class="btn btn-amber">View selected work</a>
+            <a href="#commissioning" class="btn">Discuss a project</a>
+          </div>
         </div>
-
-        <dl class="telemetry-strip">
-          <div class="telemetry-cell">
-            <dt>Based in</dt>
-            <dd>London, United Kingdom</dd>
-          </div>
-          <div class="telemetry-cell">
-            <dt>Available for</dt>
-            <dd>Fixed-scope commissions</dd>
-          </div>
-          <div class="telemetry-cell">
-            <dt>Focus</dt>
-            <dd>3D · Software · Verification</dd>
-          </div>
-        </dl>
+        <figure class="hero-figure">
+          <div class="preview-title">Autoweigh 12 <span>Product visualisation</span></div>
+          <a href="#autoweigh"><img src="./assets/autoweigh-12-hero-1920x1080.jpg" alt="Autoweigh 12 machine with twelve weigh pans rendered in 3D" width="1920" height="1080" fetchpriority="high" /></a>
+          <figcaption>Interactive combination weighing demonstrator</figcaption>
+        </figure>
       </div>
+      <nav class="work-directory" aria-label="Project directory">
+        <span>Project directory</span>
+        <a href="#autoweigh">Autoweigh 12</a>
+        <a href="#diamond">Diamond Dental</a>
+        <a href="#paeio">Paeio</a>
+      </nav>
     </section>
 
     <!-- 02 — AUTOWEIGH 12 -->
-    <section id="autoweigh" class="band band-dark">
-      <div class="container reveal">
+    <section id="autoweigh" class="band retro-window">
+      <div class="window-bar"><span>Work / Autoweigh 12</span></div>
+      <div class="container">
         <div class="section-header">
           <div>
             <p class="eyebrow">Selected work · Industrial product visualisation</p>
@@ -153,12 +150,13 @@
     </section>
 
     <!-- 03 — DIAMOND DENTAL CARE -->
-    <section id="diamond" class="band band-dark">
-      <div class="container reveal">
+    <section id="diamond" class="band retro-window">
+      <div class="window-bar"><span>Work / Diamond Dental</span></div>
+      <div class="container">
         <div class="section-header">
           <div>
             <p class="eyebrow">Spatial case study · Independent concept</p>
-            <h2 class="section-title">A 360° environment, navigable in a browser.</h2>
+            <h2 class="section-title">Diamond Dental · 360° walkthrough</h2>
           </div>
           <p class="section-intro">
             A spatial walkthrough concept for a dental practice: connected rooms, equipment hotspots and an on-demand 3D anatomy view.
@@ -168,12 +166,12 @@
         <div class="spatial-case">
           <a class="spatial-cover" href="./diamond-dental-care-concept/" target="_blank" rel="noopener noreferrer" aria-label="Open the independent Diamond Dental spatial walkthrough">
             <img src="./assets/diamond-surgery-1440x900.png" alt="Illustrative dental treatment room shown inside a browser-based 360-degree walkthrough" />
-            <span class="spatial-cover-label">DIAMOND DENTAL CARE · CONCEPT STUDY</span>
+            <span class="spatial-cover-label">Diamond Dental · Concept study</span>
             <span class="spatial-cover-action">Explore the walkthrough</span>
           </a>
 
           <div class="spatial-copy">
-            <p class="spatial-kicker">Spatial interface · Browser-based</p>
+            <p class="spatial-kicker">Spatial interface</p>
             <h3>Make a space understandable before someone enters it.</h3>
             <p class="spatial-description">
               The walkthrough links a treatment room and reception, adds equipment hotspots, and loads the 3D anatomy viewer only when needed.
@@ -262,8 +260,9 @@
     </section>
 
     <!-- 04 — PAEIO SYSTEMS ARCHITECTURE -->
-    <section id="paeio" class="band band-dark">
-      <div class="container reveal">
+    <section id="paeio" class="band retro-window">
+      <div class="window-bar"><span>Work / Paeio</span></div>
+      <div class="container">
         <div class="section-header">
           <div>
             <p class="eyebrow">Systems architecture · Paeio</p>
@@ -326,8 +325,9 @@
     </section>
 
     <!-- 05 — TECHNICAL CAPABILITIES -->
-    <section id="capabilities" class="band band-graphite">
-      <div class="container reveal">
+    <section id="capabilities" class="band retro-window">
+      <div class="window-bar"><span>Services</span></div>
+      <div class="container">
         <div class="section-header">
           <div>
             <p class="eyebrow">Services</p>
@@ -368,8 +368,9 @@
     </section>
 
     <!-- 06 — QUALIFICATIONS & VERIFIED CREDENTIALS -->
-    <section id="credentials" class="band band-dark">
-      <div class="container reveal">
+    <section id="credentials" class="band retro-window">
+      <div class="window-bar"><span>About</span></div>
+      <div class="container">
         <div class="section-header">
           <div>
             <p class="eyebrow">Credentials &amp; original media</p>
@@ -475,8 +476,9 @@
     </section>
 
     <!-- 07 — ASYNCHRONOUS COMMISSIONING & WRITTEN ENQUIRY -->
-    <section id="commissioning" class="band band-dark">
-      <div class="container reveal">
+    <section id="commissioning" class="band retro-window">
+      <div class="window-bar"><span>Contact</span></div>
+      <div class="container">
         <div class="section-header">
           <div>
             <p class="eyebrow">Working together</p>

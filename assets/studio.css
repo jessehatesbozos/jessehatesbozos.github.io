@@ -1326,3 +1326,137 @@ body { background: var(--obsidian); }
   .btn { transition: none; }
   .btn:hover { transform: none; }
 }
+
+
+/* Spatial case study: present the dental walkthrough as part of the same product portfolio. */
+.spatial-case {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: stretch;
+}
+.spatial-cover {
+  position: relative;
+  display: block;
+  min-height: 360px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line-dark-strong);
+  border-radius: 4px;
+  background: #181a1e;
+}
+.spatial-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 34%;
+  filter: brightness(0.78) contrast(1.04) saturate(0.76);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+.spatial-cover:hover img {
+  transform: scale(1.025);
+  filter: brightness(0.88) contrast(1.04) saturate(0.84);
+}
+.spatial-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16,17,20,.40) 0%, transparent 38%, rgba(16,17,20,.76) 100%);
+  pointer-events: none;
+}
+.spatial-cover-label,
+.spatial-cover-action {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  color: #f0eee8;
+}
+.spatial-cover-label {
+  top: 20px;
+  font: 500 12px/1.2 var(--font-mono);
+  letter-spacing: .08em;
+}
+.spatial-cover-action {
+  bottom: 20px;
+  font: 600 17px/1.3 var(--font-body);
+}
+.spatial-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 0 24px clamp(0px, 1.5vw, 22px);
+}
+.spatial-kicker {
+  margin: 0 0 12px;
+  color: var(--amber);
+  font: 500 13px/1.3 var(--font-body);
+}
+.spatial-copy h3 {
+  max-width: 18ch;
+  margin: 0 0 14px;
+  color: var(--ivory);
+  font: 600 clamp(25px, 2.8vw, 36px)/1.12 var(--font-display);
+  letter-spacing: -.025em;
+}
+.spatial-description {
+  margin: 0 0 18px;
+  max-width: 48ch;
+  color: #c1c6ce;
+  font-size: 16px;
+}
+.spatial-features {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  color: #e5e3dd;
+  font-size: 14px;
+}
+.spatial-features li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 10px 2px 0;
+  border-radius: 50%;
+  background: var(--amber);
+}
+.spatial-copy .disclosure {
+  margin: 0 0 20px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.spatial-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+}
+.text-link {
+  color: #e5e3dd;
+  font: 500 14px/1.3 var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.text-link:hover { color: var(--amber); }
+.spatial-more { margin-top: 28px; }
+.spatial-more > .stage-frame,
+.spatial-more > .showcase-meta { margin-top: 20px; }
+.spatial-more > .showcase-meta { margin-bottom: 8px; }
+
+@media (max-width: 900px) {
+  .spatial-case { grid-template-columns: 1fr; }
+  .spatial-cover { min-height: 300px; }
+  .spatial-copy { padding: 4px 0 0; }
+  .spatial-copy h3 { max-width: 24ch; }
+}
+@media (max-width: 480px) {
+  .spatial-cover { min-height: 250px; aspect-ratio: 4 / 3; }
+  .spatial-cover-label { left: 16px; top: 16px; max-width: calc(100% - 32px); }
+  .spatial-cover-action { left: 16px; bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spatial-cover img,
+  .spatial-cover:hover img { transition: none; transform: none; }
+}

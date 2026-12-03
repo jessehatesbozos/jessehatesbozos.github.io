@@ -225,7 +225,18 @@ main {
 .stage-controls { background: #eaf3fc; }
 .stage-caption { color: var(--steel); }
 .stage-badge { background: #133263e8; color: #fff; }
-.spatial-cover { background: #d3e4f4; border-color: #829ebe; }
+.spatial-cover {
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: #d3e4f4;
+  border-color: #829ebe;
+}
+.spatial-cover img {
+  position: absolute;
+  inset: 0;
+}
 .spatial-cover img, .spatial-cover:hover img { filter: saturate(.86); }
 .spatial-cover-label, .spatial-cover-action { color: #fff; text-shadow: 0 1px 3px #0c203a; }
 

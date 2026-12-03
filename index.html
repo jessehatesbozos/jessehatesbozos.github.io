@@ -3,731 +3,558 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jesse Wilson — Product Architecture · Software Engineering · Interactive 3D · Creative Direction</title>
-  <meta name="description" content="Independent UK multidisciplinary product developer specialising in interactive browser-based 3D applications, React/TypeScript software engineering, Python automation, and creative direction." />
-  <meta name="theme-color" content="#0b0c0f" />
-  <style>
-    :root {
-      --bg: #0b0c0f;
-      --surface: #12141a;
-      --surface-2: #171a22;
-      --border: #232732;
-      --border-strong: #323847;
-      --text: #f3f4f6;
-      --text-secondary: #b4bcc9;
-      --text-muted: #7c8594;
-      --accent: #e5e7eb;
-      --accent-subtle: rgba(255, 255, 255, 0.06);
-      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --max-w: 1180px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-    body { margin: 0; line-height: 1.6; background: var(--bg); color: var(--text); }
-
-    a { color: var(--text); text-decoration: none; }
-    a:focus-visible, button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; border-radius: 2px; }
-
-    .skip-link {
-      position: absolute; left: -9999px; top: 8px; background: var(--text); color: var(--bg);
-      padding: 8px 14px; font-size: 13px; font-weight: 600; z-index: 1000;
-    }
-    .skip-link:focus { left: 16px; }
-
-    /* Navigation */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 12, 15, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: var(--max-w); margin: 0 auto; padding: 16px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    }
-    .brand { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; color: var(--text); white-space: nowrap; }
-    .brand span { color: var(--text-muted); font-weight: 400; margin-left: 8px; font-family: var(--mono); font-size: 12px; }
-    nav { display: flex; flex-wrap: wrap; gap: 22px; }
-    nav a { font-size: 13px; color: var(--text-secondary); transition: color 0.15s ease; }
-    nav a:hover { color: var(--text); }
-
-    /* Layout */
-    main { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
-    section { padding: 84px 0; border-bottom: 1px solid var(--border); }
-    section:last-of-type { border-bottom: none; }
-
-    .sec-head {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
-      margin-bottom: 40px; flex-wrap: wrap;
-    }
-    .sec-kicker {
-      font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
-    }
-    h1 {
-      font-size: clamp(34px, 5vw, 58px); line-height: 1.08; letter-spacing: -0.03em;
-      font-weight: 600; margin: 0 0 20px; max-width: 900px;
-    }
-    h2 {
-      font-size: clamp(24px, 3vw, 34px); line-height: 1.18; letter-spacing: -0.02em;
-      font-weight: 600; margin: 0;
-    }
-    h3 { font-size: 19px; line-height: 1.3; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.01em; }
-    p { margin: 0 0 16px; color: var(--text-secondary); }
-    p:last-child { margin-bottom: 0; }
-
-    /* Hero / 01 */
-    .hero { padding: 96px 0 84px; }
-    .hero-positioning {
-      font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--text-secondary); margin-bottom: 22px;
-    }
-    .hero-lead {
-      font-size: clamp(17px, 2vw, 20px); line-height: 1.6; color: var(--text-secondary);
-      max-width: 760px; margin-bottom: 32px;
-    }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 20px; font-size: 14px; font-weight: 500;
-      border: 1px solid var(--border-strong); background: transparent; color: var(--text);
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .btn:hover { background: var(--surface-2); border-color: #4b5563; }
-    .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-    .btn-primary:hover { background: #d1d5db; border-color: #d1d5db; color: var(--bg); }
-
-    .meta-strip {
-      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
-    }
-    .meta-item dt { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 4px; }
-    .meta-item dd { margin: 0; font-size: 14px; color: var(--text); }
-
-    /* Case Study / 02 */
-    .case-study {
-      background: var(--surface); border: 1px solid var(--border); padding: 36px; margin-bottom: 40px;
-    }
-    .case-study:last-child { margin-bottom: 0; }
-    .case-top {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-    .case-tag {
-      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--text-secondary); border: 1px solid var(--border-strong); padding: 4px 10px; display: inline-block; margin-bottom: 12px;
-    }
-    .hero-frame {
-      margin: 0 0 20px; border: 1px solid var(--border); background: #07080a; overflow: hidden;
-    }
-    .hero-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-    .frame-caption {
-      padding: 12px 16px; border-top: 1px solid var(--border); background: var(--surface-2);
-      font-size: 13px; color: var(--text-secondary); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    }
-    .gallery-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 28px;
-    }
-    .gallery-card {
-      margin: 0; border: 1px solid var(--border); background: #07080a;
-    }
-    .gallery-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-    .gallery-card figcaption {
-      padding: 10px 14px; border-top: 1px solid var(--border); background: var(--surface-2);
-      font-size: 12px; color: var(--text-secondary);
-    }
-    .gallery-card figcaption strong { color: var(--text); font-weight: 500; display: block; margin-bottom: 2px; }
-
-    .case-body { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; margin-top: 24px; }
-    .spec-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
-    .spec-list li {
-      padding: 12px 0; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; gap: 16px; font-size: 13px;
-    }
-    .spec-list li span:first-child { color: var(--text-muted); font-family: var(--mono); text-transform: uppercase; font-size: 11px; letter-spacing: 0.06em; }
-    .spec-list li span:last-child { color: var(--text); text-align: right; }
-
-    .disclosure {
-      margin-top: 24px; padding: 14px 16px; border-left: 2px solid var(--border-strong);
-      background: var(--surface-2); font-size: 13px; color: var(--text-secondary);
-    }
-
-    /* Capabilities / 03 */
-    .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .cap-card {
-      background: var(--surface); border: 1px solid var(--border); padding: 26px;
-    }
-    .cap-num { font-family: var(--mono); font-size: 11px; color: var(--text-muted); margin-bottom: 12px; display: block; }
-    .cap-card p { font-size: 14px; }
-    .tech-line {
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
-      font-family: var(--mono); font-size: 11px; color: var(--text-muted);
-    }
-
-    /* Creative Direction / 04 */
-    .creative-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
-    .doc-note {
-      margin-top: 20px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border);
-      font-size: 13px; color: var(--text-secondary);
-    }
-    .doc-note strong { color: var(--text); display: block; margin-bottom: 6px; font-size: 14px; }
-    .channel-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--border); }
-
-    /* Enquiry Form / 07 */
-    .enquiry-box {
-      margin-top: 28px; background: var(--surface); border: 1px solid var(--border); padding: 28px;
-    }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-    .field label {
-      display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 6px;
-    }
-    .field input, .field select, .field textarea {
-      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border-strong);
-      padding: 10px 12px; font-family: var(--sans); font-size: 14px;
-    }
-    .field textarea { min-height: 110px; resize: vertical; }
-    .form-status { font-family: var(--mono); font-size: 12px; color: var(--text-secondary); margin-left: 8px; }
-    .channel-list li {
-      padding: 16px 0; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-    }
-    .channel-meta strong { display: block; font-size: 15px; color: var(--text); }
-    .channel-meta span { font-size: 13px; color: var(--text-muted); }
-
-    /* Qualifications / 05 */
-    .qual-table-wrap { overflow-x: auto; border: 1px solid var(--border); background: var(--surface); }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
-    th, td { padding: 14px 18px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th {
-      font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--text-muted); background: var(--surface-2); font-weight: 500;
-    }
-    tr:last-child td { border-bottom: none; }
-    .cred-id { font-family: var(--mono); font-size: 12px; color: var(--text-muted); word-break: break-all; }
-    .verify-link {
-      font-family: var(--mono); font-size: 12px; color: var(--text);
-      border-bottom: 1px solid var(--border-strong); padding-bottom: 1px; white-space: nowrap;
-    }
-    .verify-link:hover { border-color: var(--text); }
-
-    /* About & Contact / 06-07 */
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
-    .contact-card {
-      background: var(--surface); border: 1px solid var(--border); padding: 20px;
-      display: block; transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .contact-card:hover { border-color: var(--border-strong); background: var(--surface-2); }
-    .contact-card span { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 6px; }
-    .contact-card strong { font-size: 14px; color: var(--text); word-break: break-word; }
-
-    footer {
-      max-width: var(--max-w); margin: 0 auto; padding: 32px 24px 56px;
-      border-top: 1px solid var(--border); display: flex; justify-content: space-between;
-      gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--text-muted); font-family: var(--mono);
-    }
-
-    @media (max-width: 900px) {
-      .nav-inner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 20px; }
-      .cap-grid { grid-template-columns: 1fr; }
-      .case-body, .creative-grid, .two-col, .gallery-grid, .form-grid { grid-template-columns: 1fr; }
-      .case-study { padding: 24px; }
-      section { padding: 60px 0; }
-      .hero { padding: 64px 0 60px; }
-      nav { gap: 14px; }
-    }
-  </style>
+  <title>Jesse Wilson — Independent Product Engineer · Interactive 3D · Systems Architecture</title>
+  <meta name="description" content="Independent UK product engineer building browser-based 3D visualisers, deterministic simulation engines, spatial web environments, and systems architecture." />
+  <meta name="theme-color" content="#101114" />
+  <meta property="og:title" content="Jesse Wilson — Independent Product Engineer · Interactive 3D · Systems Architecture" />
+  <meta property="og:description" content="Cinematic industrial and spatial web engineering: Autoweigh 12 interactive 3D solver, Diamond Dental Care 360° spatial concept, and Paeio systems architecture." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jessehatesbozos.github.io/" />
+  <meta property="og:image" content="https://jessehatesbozos.github.io/assets/autoweigh-12-hero-1920x1080.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/studio.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <header>
-    <div class="nav-inner">
-      <a class="brand" href="#intro">Jesse Wilson <span>UK · INDEPENDENT</span></a>
-      <nav aria-label="Primary">
-        <a href="#work">Selected Work</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#opening" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Jesse Wilson</span>
+        <span class="brand-meta">UK · Product Engineering</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#autoweigh">Autoweigh 12</a>
+        <a href="#diamond">Diamond Dental</a>
+        <a href="#paeio">Paeio</a>
         <a href="#capabilities">Capabilities</a>
-        <a href="#creative">Creative Direction</a>
-        <a href="#qualifications">Qualifications</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#commissioning" class="nav-cta">Commission</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- 01 — INTRODUCTION -->
-    <section id="intro" class="hero">
-      <div class="sec-kicker">01 — Introduction</div>
-      <div class="hero-positioning">Product Architecture · Software Engineering · Interactive 3D · Creative Direction</div>
-      <h1>Interactive 3D systems, practical software and technical product demonstrations.</h1>
-      <p class="hero-lead">
-        Independent UK-based multidisciplinary product developer building browser-based 3D visualisers,
-        React and TypeScript applications, Python automation pipelines, and original media formats.
-        Scoped clearly, engineered cleanly, and handed over with practical documentation.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#work">Inspect Selected Work</a>
-        <a class="btn" href="https://autoweigh-12-studio-preview.netlify.app/" target="_blank" rel="noopener noreferrer">Launch Autoweigh 12 Demo ↗</a>
-        <a class="btn" href="assets/Jesse-Wilson-CV-Master.pdf" target="_blank" rel="noopener noreferrer">Download CV (A4 PDF) ↗</a>
-        <a class="btn" href="#contact">Direct Contact</a>
+    <!-- 01 — CINEMATIC OPENING -->
+    <section id="opening" class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="./assets/autoweigh-12-hero-1920x1080.jpg" alt="" />
       </div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
 
-      <dl class="meta-strip">
-        <div class="meta-item">
-          <dt>Operating Model</dt>
-          <dd>Independent UK Sole Trader (London)</dd>
+      <div class="container hero-content">
+        <p class="eyebrow">01 · Independent Product Engineering Studio · London, UK</p>
+        <h1>Interactive 3D systems, spatial software &amp; deterministic engineering.</h1>
+        <p class="hero-lead">
+          Jesse Wilson is an independent UK product engineer designing and shipping browser-native 3D visualisers,
+          combinatorial simulation engines, architectural walkthroughs, and verifiable software systems — built to
+          written specifications and handed over cleanly.
+        </p>
+        <div class="hero-actions">
+          <a href="#autoweigh" class="btn btn-amber">Explore Flagship Work ↓</a>
+          <a href="#commissioning" class="btn">Send Written Brief</a>
+          <a href="./assets/Jesse-Wilson-CV-Master.pdf" target="_blank" rel="noopener noreferrer" class="btn">Download CV (PDF) ↗</a>
         </div>
-        <div class="meta-item">
-          <dt>Primary Stack</dt>
-          <dd>React · TypeScript · WebGL · Python · SQL</dd>
-        </div>
-        <div class="meta-item">
-          <dt>Verified Credentials</dt>
-          <dd>10 Individual Accreditations (Nov 2026)</dd>
-        </div>
-        <div class="meta-item">
-          <dt>Availability</dt>
-          <dd>Remote Fixed-Price &amp; Contract Commissions</dd>
-        </div>
-      </dl>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-cell">
+            <dt>Operating Model</dt>
+            <dd>Independent UK Sole Trader (London)</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt>Core Disciplines</dt>
+            <dd>WebGL / Three.js · TypeScript · Python · Systems</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt>Verified Credentials</dt>
+            <dd>10 Technical Accreditations (Nov 2026)</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt>Engagement Mode</dt>
+            <dd>Asynchronous Fixed-Price &amp; Scoped Contracts</dd>
+          </div>
+        </dl>
+      </div>
     </section>
 
-    <!-- 02 — SELECTED WORK -->
-    <section id="work">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">02 — Selected Work</div>
-          <h2>Flagship Technical Demonstration</h2>
-        </div>
-      </div>
-
-      <article class="case-study">
-        <div class="case-top">
+    <!-- 02 — AUTOWEIGH 12 -->
+    <section id="autoweigh" class="band band-dark">
+      <div class="container reveal">
+        <div class="section-header">
           <div>
-            <span class="case-tag">Independent Concept Study · Interactive 3D Product Demonstration</span>
-            <h3>Autoweigh 12 — Interactive Industrial Combination-Weighing Study</h3>
+            <p class="eyebrow">02 · Flagship Industrial Engineering Showcase</p>
+            <h2 class="section-title">Autoweigh 12 — Combination-Weighing Studio</h2>
           </div>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://autoweigh-12-studio-preview.netlify.app/" target="_blank" rel="noopener noreferrer">Live 3D Application ↗</a>
-            <a class="btn" href="https://autoweigh-12-studio-preview.netlify.app/product-page-mockup.html" target="_blank" rel="noopener noreferrer">Product-Page Integration ↗</a>
+          <p class="section-intro">
+            A real-time browser-based 3D industrial weighing demonstrator uniting precision mechanical inspection,
+            exploded sub-assembly views, and a deterministic 4,095-subset combinatorial solver running at 60 fps without plugins.
+          </p>
+        </div>
+
+        <div class="stage-frame" data-stage="autoweigh">
+          <div class="stage-viewport">
+            <span class="stage-badge">01 / Main Assembly · 1920 × 1080 Capture</span>
+            <img src="./assets/autoweigh-12-hero-1920x1080.jpg" alt="Autoweigh 12 — real-time 3D industrial combination weigher main assembly" />
+          </div>
+          <div class="stage-controls">
+            <div class="stage-tabs" role="group" aria-label="Autoweigh 12 views">
+              <button type="button" class="stage-tab" aria-pressed="true" data-mode="image" data-src="./assets/autoweigh-12-hero-1920x1080.jpg" data-alt="Autoweigh 12 main assembly" data-badge="01 / Main Assembly · 1920 × 1080 Capture" data-caption="Studio-lit 12-head linear combination weigher rendered in real-time WebGL.">01 Assembly</button>
+              <button type="button" class="stage-tab" aria-pressed="false" data-mode="image" data-src="./assets/autoweigh-12-architecture-1920x1080.jpg" data-alt="Autoweigh 12 mechanical architecture" data-badge="02 / Architecture · 6 Belts · 12 Pans" data-caption="Six independently driven servo feed belts supplying six holding boxes and twelve load-cell weigh pans.">02 Architecture</button>
+              <button type="button" class="stage-tab" aria-pressed="false" data-mode="image" data-src="./assets/autoweigh-12-inspection-1920x1080.jpg" data-alt="Autoweigh 12 component inspection" data-badge="03 / Component Inspection · Exploded View" data-caption="Interactive mechanical sub-assembly separation with precision callouts.">03 Inspection</button>
+              <button type="button" class="stage-tab" aria-pressed="false" data-mode="image" data-src="./assets/autoweigh-12-weighing-1920x1080.jpg" data-alt="Autoweigh 12 weighing simulation" data-badge="04 / Combinatorial Solver · 4,095 Subsets" data-caption="Exact subset-sum evaluation across all 4,095 non-empty pan combinations against target weight.">04 Solver</button>
+              <button type="button" class="stage-tab" aria-pressed="false" data-mode="image" data-src="./assets/autoweigh-12-mockup-1920x1080.jpg" data-alt="Autoweigh 12 product page integration mockup" data-badge="05 / Product-Page Integration Mockup" data-caption="Commercial manufacturer product-page embedding interactive 3D beside technical specifications.">05 Product Page</button>
+              <button type="button" class="stage-tab stage-tab-live" aria-pressed="false" data-mode="iframe" data-src="https://autoweigh-12-studio-preview.netlify.app/?target=168&amp;level=weighing" data-alt="Autoweigh 12 live interactive 3D application" data-badge="LIVE INTERACTIVE 3D STUDIO · DRAG TO ORBIT" data-caption="Live WebGL application running inline. Orbit, inspect components, or adjust target weight.">▶ Launch Live 3D</button>
+            </div>
+            <p class="stage-caption">Studio-lit 12-head linear combination weigher rendered in real-time WebGL.</p>
           </div>
         </div>
 
-        <figure class="hero-frame">
-          <img src="assets/autoweigh-12-hero-1920x1080.jpg" alt="Autoweigh 12 three-quarter view of the 12-head industrial combination weigher in browser-based 3D" width="1920" height="1080" loading="eager" />
-          <figcaption class="frame-caption">
-            <span><strong>01 / Main Machine</strong> — Real-time browser-based 3D render of the compact 12-head linear combination weigher concept.</span>
-            <span>1920 × 1080 · Live WebGL Capture</span>
-          </figcaption>
-        </figure>
-
-        <div class="gallery-grid">
-          <figure class="gallery-card">
-            <img src="assets/autoweigh-12-architecture-1920x1080.jpg" alt="Autoweigh 12 feeding belts, upper holding boxes and twelve load-cell weigh pans" width="1920" height="1080" loading="lazy" />
-            <figcaption>
-              <strong>02 / Machine Architecture</strong>
-              Six independently driven servo feed belts supplying six upper holding boxes and twelve load-cell weigh pans.
-            </figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/autoweigh-12-inspection-1920x1080.jpg" alt="Autoweigh 12 interactive component inspection mode" width="1920" height="1080" loading="lazy" />
-            <figcaption>
-              <strong>03 / Component Inspection</strong>
-              Interactive assembly inspection with callouts, structural separation and mechanical sub-assembly navigation.
-            </figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/autoweigh-12-weighing-1920x1080.jpg" alt="Autoweigh 12 weighing simulation interface showing target weight and 4,095 combination evaluation" width="1920" height="1080" loading="lazy" />
-            <figcaption>
-              <strong>04 / Weighing Simulation (4,095 Subsets)</strong>
-              Deterministic combinatorial engine evaluating all 4,095 non-empty pan subsets against a configurable target weight.
-            </figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="assets/autoweigh-12-mockup-1920x1080.jpg" alt="Proposed manufacturer product page integration embedding the Autoweigh 12 3D studio" width="1920" height="1080" loading="lazy" />
-            <figcaption>
-              <strong>05 / Product-Page Integration Mockup</strong>
-              Proposed manufacturer product-page layout showing how the interactive 3D studio embeds alongside technical specifications.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="case-body">
+        <div class="showcase-meta">
           <div>
-            <h3>Technical Overview</h3>
+            <div class="spec-metrics">
+              <div class="metric-box">
+                <span class="metric-val">4,095</span>
+                <span class="metric-label">Evaluated Pan Subsets</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">200</span>
+                <span class="metric-label">Deterministic Math Checks</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">12-Head</span>
+                <span class="metric-label">Interactive 3D Assembly</span>
+              </div>
+            </div>
             <p>
-              Developed an interactive browser-based visualisation of a compact industrial combination-weighing system.
-              The concept presents six independently driven feed belts supplying six upper holding boxes and twelve weigh pans.
+              Engineered in TypeScript, Vite, Three.js and Blender 5.4. The selection engine evaluates every non-empty
+              combination of twelve load-cell pans against a configurable target package weight and is verified against an
+              independent recursive reference implementation (`verify-math.mjs`, 200 seeded checks + 500 bounded simulation cycles)
+              alongside automated Playwright visual checks.
             </p>
-            <p>
-              Viewers can inspect the machine in real-time 3D, examine feeding and weighing stages, isolate mechanical components,
-              adjust target package weights, and run simulated weighing cycles directly in the browser without plugins.
-            </p>
-            <p>
-              The underlying selection engine evaluates all 4,095 non-empty combinations of twelve pans to identify suitable subsets
-              against the target weight, verified against an independent recursive reference implementation.
+            <p class="disclosure">
+              <strong>Disclosure:</strong> Independent synthetic-data concept study. Simulated weights, dimensions and
+              throughput are illustrative and not physically validated or manufacturer-commissioned.
             </p>
           </div>
           <div>
             <ul class="spec-list">
-              <li><span>Role</span><span>Concept, 3D Visualisation &amp; Engineering</span></li>
-              <li><span>Architecture</span><span>6 Feed Belts · 6 Boxes · 12 Weigh Pans</span></li>
-              <li><span>Selection Engine</span><span>4,095 Non-Empty Subset Evaluation</span></li>
-              <li><span>Verification</span><span>Checked vs. Recursive Reference</span></li>
-              <li><span>Stack</span><span>TypeScript · React · Vite · WebGL</span></li>
+              <li><strong>Stack</strong><span>TypeScript · Three.js · Vite · Blender 5.4</span></li>
+              <li><strong>Verification</strong><span>Recursive Reference Solver · Playwright</span></li>
+              <li><strong>Deliverables</strong><span>3D Studio + Product-Page Integration</span></li>
+              <li><strong>Status</strong><span>Live Interactive Browser Demo</span></li>
             </ul>
-          </div>
-        </div>
-
-        <div class="disclosure">
-          <strong>Provenance &amp; Scope Disclosure:</strong> Autoweigh 12 is an independent concept study and simulated engineering demonstration.
-          Simulated weights, load-cell behaviour, physical dimensions, tolerances and throughput are illustrative and have not been physically validated.
-          No manufacturer endorsement or commercial commissioning is implied.
-        </div>
-      </article>
-    </section>
-
-    <!-- 03 — TECHNICAL CAPABILITIES -->
-    <section id="capabilities">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">03 — Technical Capabilities</div>
-          <h2>Deliverable-Focused Engineering</h2>
-        </div>
-      </div>
-
-      <div class="cap-grid">
-        <div class="cap-card">
-          <span class="cap-num">01</span>
-          <h3>Interactive 3D &amp; Product Visualisation</h3>
-          <p>Browser-based 3D industrial and mechanical visualisers, exploded assembly views, technical callouts, and interactive product demonstrations.</p>
-          <div class="tech-line">WebGL · Three.js · Blender · glTF</div>
-        </div>
-        <div class="cap-card">
-          <span class="cap-num">02</span>
-          <h3>React &amp; TypeScript Applications</h3>
-          <p>Production front-end engineering for technical interfaces, operational dashboards, interactive calculators, and responsive commercial web applications.</p>
-          <div class="tech-line">React · TypeScript · Vite · HTML/CSS</div>
-        </div>
-        <div class="cap-card">
-          <span class="cap-num">03</span>
-          <h3>Python Automation &amp; APIs</h3>
-          <p>Scheduled multi-source ingestion pipelines, REST API integrations, conditional HTTP caching, idempotent deduplication, and automated reporting.</p>
-          <div class="tech-line">Python · REST APIs · JSON Schema · CLI</div>
-        </div>
-        <div class="cap-card">
-          <span class="cap-num">04</span>
-          <h3>Data Processing &amp; Visualisation</h3>
-          <p>Structured data modelling, relational SQL workflows, deterministic validation pipelines, and clean analytical interfaces.</p>
-          <div class="tech-line">SQL · MySQL · Data Architecture · GIS</div>
-        </div>
-        <div class="cap-card">
-          <span class="cap-num">05</span>
-          <h3>AI-Assisted Engineering &amp; RAG</h3>
-          <p>Practical compound AI workflows, retrieval-augmented generation pipelines, agentic tool routing, and structured evaluation harnesses.</p>
-          <div class="tech-line">LLMs · RAG · MCP · Agent Evaluation</div>
-        </div>
-        <div class="cap-card">
-          <span class="cap-num">06</span>
-          <h3>Product Architecture &amp; Handover</h3>
-          <p>End-to-end technical scoping from brief to working software, paired with reproducible test checks and clear operational documentation.</p>
-          <div class="tech-line">Systems Design · Specs · Verification</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 — CREATIVE DIRECTION -->
-    <section id="creative">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">04 — Creative Direction</div>
-          <h2>u1tramode &amp; u1traMAX</h2>
-        </div>
-      </div>
-
-      <div class="creative-grid">
-        <div>
-          <p>
-            Alongside software and product engineering, I direct and produce independent British documentary and character-led media formats.
-            Through <strong>u1tramode</strong> (Character &amp; Format Director, Jan 2025 – Sep 2026), I developed original concepts from initial writing
-            and performance through location direction, editorial finishing and cross-platform distribution.
-          </p>
-          <p>
-            I also co-created <strong>u1traMAX</strong> with Maxime Haydock-Wilson—a long-form YouTube documentary and public-encounter format built
-            around unscripted interaction, visual clarity and contemporary British social life.
-          </p>
-          <p>
-            Across platforms, these independent channels have generated tens of millions of organic views without paid distribution or agency backing.
-            Channel-level performance reflects collaborative production across each format.
-          </p>
-          <div class="doc-note">
-            <strong>Selected Documentary &amp; Fieldwork Context</strong>
-            Includes polarising on-the-ground UK fieldwork and satirical public encounters examining class, identity, faith, local governance,
-            and subcultures—such as the independent YouTube documentary <em>"I Tried to Join a Black Supremacist Cult. They Kicked Us Out."</em>
-            (u1tramode / u1traMAX). These pieces are observational cultural fieldwork rooted in satire and documentary inquiry rather than endorsement of any depicted group.
-          </div>
-        </div>
-        <div>
-          <ul class="channel-list">
-            <li>
-              <div class="channel-meta">
-                <strong>u1traMAX (YouTube)</strong>
-                <span>Co-created long-form documentary &amp; public-encounter channel</span>
-              </div>
-              <a class="btn" href="https://www.youtube.com/@u1traMAXLive" target="_blank" rel="noopener noreferrer">Open Channel ↗</a>
-            </li>
-            <li>
-              <div class="channel-meta">
-                <strong>@u1tramode (TikTok)</strong>
-                <span>Original character-led &amp; short-form distribution</span>
-              </div>
-              <a class="btn" href="https://www.tiktok.com/@u1tramode" target="_blank" rel="noopener noreferrer">Open Profile ↗</a>
-            </li>
-            <li>
-              <div class="channel-meta">
-                <strong>@u1tramode (Instagram)</strong>
-                <span>Visual identity, short-form reels &amp; cultural fieldwork</span>
-              </div>
-              <a class="btn" href="https://www.instagram.com/u1tramode/" target="_blank" rel="noopener noreferrer">Open Profile ↗</a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 — QUALIFICATIONS -->
-    <section id="qualifications">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">05 — Qualifications</div>
-          <h2>10 Individually Verified Credentials</h2>
-        </div>
-      </div>
-
-      <div class="qual-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Qualification</th>
-              <th>Issuer</th>
-              <th>Issued</th>
-              <th>Credential ID</th>
-              <th>Verification</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Certified Palantir Foundry Aware Professional</strong></td>
-              <td>Palantir Technologies</td>
-              <td>Nov 2026 (Exp Nov 2028)</td>
-              <td class="cred-id">77obheft8k9r</td>
-              <td><a class="verify-link" href="https://verify.skilljar.com/c/77obheft8k9r" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
-            </tr>
-            <tr>
-              <td><strong>Enterprise Design Thinking Practitioner</strong></td>
-              <td>IBM</td>
-              <td>Nov 2026</td>
-              <td class="cred-id">fd84c68b-d771-4af1-93e1-e05404d6d323</td>
-              <td><a class="verify-link" href="https://www.credly.com/badges/fd84c68b-d771-4af1-93e1-e05404d6d323" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
-            </tr>
-            <tr>
-              <td><strong>Cybersecurity Architecture</strong></td>
-              <td>IBM SkillsBuild</td>
-              <td>Nov 2026</td>
-              <td class="cred-id">714cfe00-364c-4fa5-9873-db4bec26bf20</td>
-              <td><a class="verify-link" href="https://www.credly.com/badges/714cfe00-364c-4fa5-9873-db4bec26bf20" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
-            </tr>
-            <tr>
-              <td><strong>Make Agentic AI Work for You</strong></td>
-              <td>IBM SkillsBuild</td>
-              <td>Nov 2026</td>
-              <td class="cred-id">d553e14a-6b86-4f0d-b1cd-d20dac4b9707</td>
-              <td><a class="verify-link" href="https://www.credly.com/badges/d553e14a-6b86-4f0d-b1cd-d20dac4b9707" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
-            </tr>
-            <tr>
-              <td><strong>Retrieval-Augmented Generation for Enhanced AI Outputs</strong></td>
-              <td>IBM SkillsBuild</td>
-              <td>Nov 2026</td>
-              <td class="cred-id">c4616fbd-6dd1-439d-9d3d-70952947134e</td>
-              <td><a class="verify-link" href="https://www.credly.com/badges/c4616fbd-6dd1-439d-9d3d-70952947134e" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
-            </tr>
-            <tr>
-              <td><strong>Academy Accreditation – Generative AI Fundamentals</strong></td>
-              <td>Databricks</td>
-              <td>Nov 2026</td>
-              <td class="cred-id">2f2c9c9d-9352-4d24-9c9e-2385aedd8d71</td>
-              <td><a class="verify-link" href="https://credentials.databricks.com/2f2c9c9d-9352-4d24-9c9e-2385aedd8d71" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
-            </tr>
-            <tr>
-              <td><strong>Academy Accreditation – Databricks Fundamentals</strong></td>
-              <td>Databricks</td>
-              <td>Nov 2026</td>
-              <td class="cred-id">e01184d3-acd5-4f8d-8eaa-301c31f3c214</td>
-              <td><a class="verify-link" href="https://credentials.databricks.com/e01184d3-acd5-4f8d-8eaa-301c31f3c214" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
-            </tr>
-            <tr>
-              <td><strong>Academy Accreditation – AI Agent Fundamentals</strong></td>
-              <td>Databricks</td>
-              <td>Nov 2026</td>
-              <td class="cred-id">200470954</td>
-              <td><a class="verify-link" href="https://credentials.databricks.com/115a3e69-cdf9-4209-8d19-755f0cadbb4d" target="_blank" rel="noopener noreferrer">Verify ↗</a></td>
-            </tr>
-            <tr>
-              <td><strong>Oracle MySQL HeatWave Explorer</strong></td>
-              <td>Oracle University</td>
-              <td>Nov 2026</td>
-              <td class="cred-id">—</td>
-              <td><a class="verify-link" href="https://mylearn.oracle.com/ou/learning-path/mysql-heatwave-explorer/100210" target="_blank" rel="noopener noreferrer">Curriculum ↗</a></td>
-            </tr>
-            <tr>
-              <td><strong>Oracle MySQL Explorer</strong></td>
-              <td>Oracle University</td>
-              <td>Nov 2026</td>
-              <td class="cred-id">—</td>
-              <td><a class="verify-link" href="https://learn.oracle.com/ols/learning-path/mysql-explorer/132718/79674" target="_blank" rel="noopener noreferrer">Curriculum ↗</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 06 — ABOUT -->
-    <section id="about">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">06 — About</div>
-          <h2>Independent Operating Model</h2>
-        </div>
-      </div>
-
-      <div class="two-col">
-        <div>
-          <p>
-            I operate as an independent UK-based sole trader in London, combining software engineering,
-            interactive 3D visualisation and creative direction without agency overhead.
-          </p>
-          <p>
-            My background spans real-world documentary production, systems thinking and hands-on technical delivery—allowing
-            me to translate complex industrial machinery, operational processes or software workflows into clear, inspectable
-            digital products.
-          </p>
-        </div>
-        <div>
-          <p>
-            Every commission begins with a concrete written brief, fixed-price or clearly bounded scope, and explicit
-            acceptance criteria. I use modern AI-assisted engineering workflows alongside established software and 3D tools
-            to deliver rapidly while maintaining verifiable quality and clean client-owned handovers.
-          </p>
-          <p>
-            Independent concept studies and simulated demonstrations are always explicitly labelled as such.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07 — CONTACT -->
-    <section id="contact">
-      <div class="sec-head">
-        <div>
-          <div class="sec-kicker">07 — Contact</div>
-          <h2>Commission Enquiries &amp; Profiles</h2>
-        </div>
-      </div>
-      <p>Available for remote UK and international fixed-price commissions, interactive product visualisations, and software engineering contracts.</p>
-
-      <div class="contact-grid">
-        <a class="contact-card" href="mailto:jessmichaelwilson@gmail.com">
-          <span>Direct Email</span>
-          <strong>jessmichaelwilson@gmail.com</strong>
-        </a>
-        <a class="contact-card" href="https://www.linkedin.com/in/u1tramode" target="_blank" rel="noopener noreferrer">
-          <span>LinkedIn</span>
-          <strong>linkedin.com/in/u1tramode ↗</strong>
-        </a>
-        <a class="contact-card" href="https://www.twine.net/jessewilsonstudio" target="_blank" rel="noopener noreferrer">
-          <span>Twine Portfolio</span>
-          <strong>twine.net/jessewilsonstudio ↗</strong>
-        </a>
-        <a class="contact-card" href="https://www.airtasker.com/users/f39677f7c4f3-p-36439063/" target="_blank" rel="noopener noreferrer">
-          <span>Airtasker UK</span>
-          <strong>airtasker.com/users/f39677f7c4f3-p-36439063 ↗</strong>
-        </a>
-      </div>
-
-      <div class="enquiry-box">
-        <h3>Start a Commission Enquiry</h3>
-        <p style="font-size: 14px; margin-bottom: 18px;">Outline your deliverable, target timeline and budget below to open a pre-filled direct email or copy a structured brief.</p>
-        <form id="enquiry-form" onsubmit="return false;">
-          <div class="form-grid">
-            <div class="field">
-              <label for="eq-name">Your Name / Organisation</label>
-              <input id="eq-name" type="text" placeholder="e.g. Jane Smith — Acme Engineering" required />
-            </div>
-            <div class="field">
-              <label for="eq-type">Deliverable Type</label>
-              <select id="eq-type">
-                <option>Interactive 3D / Product Visualisation</option>
-                <option>React / TypeScript Web Application</option>
-                <option>Python Automation / API Pipeline</option>
-                <option>Technical Documentation / Audit</option>
-                <option>Creative Direction / Video Format</option>
-              </select>
+            <div class="action-stack">
+              <a href="https://autoweigh-12-studio-preview.netlify.app/?target=168&amp;level=weighing" target="_blank" rel="noopener noreferrer" class="btn btn-amber">Open Full-Screen 3D Studio ↗</a>
+              <a href="https://autoweigh-12-studio-preview.netlify.app/product-page-mockup.html" target="_blank" rel="noopener noreferrer" class="btn">View Product-Page Integration ↗</a>
             </div>
           </div>
-          <div class="field" style="margin-bottom: 16px;">
-            <label for="eq-brief">Project Brief, Timeline &amp; Target Budget</label>
-            <textarea id="eq-brief" placeholder="Describe what you need built or fixed, target completion window, and budget range..." required></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — DIAMOND DENTAL CARE -->
+    <section id="diamond" class="band band-ivory">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">03 · Immersive Spatial Environment &amp; 3D Visualisation</p>
+            <h2 class="section-title">Diamond Dental Care — Spatial Practice Concept</h2>
           </div>
-          <div class="cta-row">
-            <button type="button" class="btn btn-primary" id="eq-send">Compose Direct Email ↗</button>
-            <button type="button" class="btn" id="eq-copy">Copy Brief</button>
-            <span class="form-status" id="eq-status" role="status" aria-live="polite"></span>
+          <p class="section-intro">
+            An architectural browser walkthrough combining Cycles-rendered 360° surgical and reception panoramas,
+            interactive equipment hotspots, and a lazy-loaded React Three Fiber dental anatomy explorer.
+          </p>
+        </div>
+
+        <div class="stage-frame" data-stage="diamond">
+          <div class="stage-viewport">
+            <span class="stage-badge">01 / Surgical Suite · 360° Equirectangular Panorama</span>
+            <img src="./assets/diamond-surgery-1440x900.png" alt="Diamond Dental Care — interactive 360-degree treatment room panorama" />
           </div>
-        </form>
+          <div class="stage-controls">
+            <div class="stage-tabs" role="group" aria-label="Diamond Dental Care views">
+              <button type="button" class="stage-tab" aria-pressed="true" data-mode="image" data-src="./assets/diamond-surgery-1440x900.png" data-alt="Diamond Dental Care surgical suite 360 panorama" data-badge="01 / Surgical Suite · 360° Equirectangular Panorama" data-caption="Cycles Metal GPU 360° treatment room with guided viewpoints and custom equipment hotspots.">01 Treatment Room</button>
+              <button type="button" class="stage-tab" aria-pressed="false" data-mode="image" data-src="./assets/diamond-reception-1440x900.png" data-alt="Diamond Dental Care reception and consultation panorama" data-badge="02 / Reception &amp; Consultation · Linked 360° Scene" data-caption="Seamless spatial transition between the surgical suite and pre-treatment consultation lounge.">02 Reception</button>
+              <button type="button" class="stage-tab" aria-pressed="false" data-mode="image" data-src="./assets/diamond-anatomy-1440x900.png" data-alt="Diamond Dental Care interactive 3D dental anatomy viewer" data-badge="03 / 3D Dental Anatomy · Transparency Mode" data-caption="Lazy-loaded R3F tooth selection, arch camera presets, and illustrative X-ray-style transparency.">03 3D Anatomy</button>
+              <button type="button" class="stage-tab stage-tab-live" aria-pressed="false" data-mode="iframe" data-src="./diamond-dental-care-concept/" data-alt="Diamond Dental Care live interactive 360-degree walkthrough" data-badge="LIVE 360° WALKTHROUGH · DRAG TO LOOK AROUND" data-caption="Live interactive Pannellum panorama and lazy-loaded 3D dental anatomy explorer running inline.">▶ Enter Live 360° Room</button>
+            </div>
+            <p class="stage-caption">Cycles Metal GPU 360° treatment room with guided viewpoints and custom equipment hotspots.</p>
+          </div>
+        </div>
+
+        <div class="showcase-meta">
+          <div>
+            <div class="spec-metrics">
+              <div class="metric-box">
+                <span class="metric-val">360° × 2</span>
+                <span class="metric-label">Cycles GPU Panoramas</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">27.5 kB</span>
+                <span class="metric-label">Gzipped Initial JS</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-val">Lazy R3F</span>
+                <span class="metric-label">On-Demand 3D Anatomy</span>
+              </div>
+            </div>
+            <p>
+              Built with React, TypeScript, Pannellum (MIT), Blender 5.4 Cycles and React Three Fiber. Initial page load
+              ships only the lightweight panoramic viewer while deferring Three.js and the 3D dental model until the visitor
+              activates anatomy inspection — preserving exact panoramic orientation across modal open/close cycles and
+              passing desktop (1440px), laptop (1024px) and mobile (390px) browser checks with zero console errors.
+            </p>
+            <p class="disclosure">
+              <strong>Disclosure:</strong> Independent design concept, not commissioned by or depicting Diamond Dental Care's
+              actual premises. The 3D dental model (BodyParts3D / Anatomography, CC BY-SA 2.1 Japan, adapted by OrganUI) and
+              transparency view are illustrative educational aids only, not diagnostic radiographs.
+            </p>
+          </div>
+          <div>
+            <ul class="spec-list">
+              <li><strong>Stack</strong><span>React · TypeScript · Pannellum · R3F · Cycles</span></li>
+              <li><strong>Assets</strong><span>CC0 Clinic Pack &amp; HDRI · CC BY-SA 2.1 JP Teeth</span></li>
+              <li><strong>Accessibility</strong><span>Keyboard Controls · Reduced-Motion Support</span></li>
+              <li><strong>Deployment</strong><span>Live on GitHub Pages Subpath</span></li>
+            </ul>
+            <div class="action-stack">
+              <a href="./diamond-dental-care-concept/" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Open Full-Screen Walkthrough ↗</a>
+              <a href="#commissioning" class="btn btn-outline-dark">Commission a Spatial Experience</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — PAEIO SYSTEMS ARCHITECTURE -->
+    <section id="paeio" class="band band-dark">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">04 · Systems Architecture &amp; Perception Technology</p>
+            <h2 class="section-title">Paeio — Deterministic Systems &amp; Spatial Tooling</h2>
+          </div>
+          <p class="section-intro">
+            Ongoing independent architecture work combining perception interfaces, strict schema contracts, isolated
+            multi-agent browser harnesses and reference-checked verification pipelines.
+          </p>
+        </div>
+
+        <div class="arch-layout">
+          <div class="arch-layers" role="group" aria-label="Paeio architecture layers">
+            <button type="button" class="arch-layer-btn" data-layer="perception" aria-pressed="true">
+              <span class="arch-layer-index">LAYER 01</span>
+              <h3>Perception &amp; Spatial Interface</h3>
+              <p>Browser-native 3D inspection, Cycles equirectangular pipelines and responsive spatial controls.</p>
+            </button>
+            <button type="button" class="arch-layer-btn" data-layer="contracts" aria-pressed="false">
+              <span class="arch-layer-index">LAYER 02</span>
+              <h3>Ontology &amp; Schema Contracts</h3>
+              <p>Strict JSON Schema validation, conditional HTTP ingestion, provenance tracking and secret redaction.</p>
+            </button>
+            <button type="button" class="arch-layer-btn" data-layer="orchestration" aria-pressed="false">
+              <span class="arch-layer-index">LAYER 03</span>
+              <h3>Multi-Agent Orchestration</h3>
+              <p>Isolated Playwright CDP execution profiles, bounded timeouts, retries and structured audit receipts.</p>
+            </button>
+            <button type="button" class="arch-layer-btn" data-layer="verification" aria-pressed="false">
+              <span class="arch-layer-index">LAYER 04</span>
+              <h3>Deterministic Verification</h3>
+              <p>Independent reference solvers, automated Playwright visual gates and client-owned handovers.</p>
+            </button>
+          </div>
+
+          <div class="arch-panel" aria-live="polite">
+            <div>
+              <p id="paeio-eyebrow" class="eyebrow">LAYER 01 · PERCEPTION &amp; SPATIAL INTERFACE</p>
+              <h3 id="paeio-title" style="margin:0 0 14px; font:600 26px/1.15 var(--font-display);">Spatial Capture &amp; Browser-Native Visualisation</h3>
+              <p id="paeio-body" style="margin:0; color:#c4cad2; font-size:15px;">
+                Real-time WebGL/Three.js inspection pipelines, equirectangular spatial walkthroughs and calibrated visual
+                state machines designed to make complex physical systems immediately inspectable in standard browsers.
+              </p>
+              <pre id="paeio-diagram" class="arch-diagram">[ Physical / Synthetic Asset ]
+        │  Blender / glTF / Equirectangular Cycles
+        ▼
+[ Browser Spatial Runtime ] ──▶ Deterministic Camera &amp; Raycast State
+        │
+        ▼
+[ Zero-Plugin Client Interface ] (Desktop 1440px + Mobile 390px)</pre>
+            </div>
+            <div id="paeio-tags" class="arch-tags">
+              <span>Three.js / WebGL</span>
+              <span>Blender 5.4 / GLB</span>
+              <span>Pannellum 360°</span>
+              <span>Spatial Telemetry</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — TECHNICAL CAPABILITIES -->
+    <section id="capabilities" class="band band-graphite">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">05 · Technical Capabilities</p>
+            <h2 class="section-title">Scoped Engineering Across Four Disciplines</h2>
+          </div>
+          <p class="section-intro">
+            Available for standalone fixed-price builds or bounded overflow capacity inside an existing Git, staging and QA workflow.
+          </p>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card">
+            <span class="cap-num">CAP / 01</span>
+            <h3>Interactive Software</h3>
+            <p>Responsive web applications, product demonstrators, editorial interfaces and component systems engineered for clarity and speed.</p>
+            <div class="cap-stack">TypeScript · React · Vite · HTML5 · CSS3 · Accessibility</div>
+          </article>
+          <article class="cap-card">
+            <span class="cap-num">CAP / 02</span>
+            <h3>Simulation &amp; Solvers</h3>
+            <p>Deterministic calculation engines, combinatorial logic and reference-verified state models running directly in browser or Python runtimes.</p>
+            <div class="cap-stack">TypeScript · Python · Reference Testing · JSON Schema · SQL</div>
+          </article>
+          <article class="cap-card">
+            <span class="cap-num">CAP / 03</span>
+            <h3>3D &amp; Spatial Web</h3>
+            <p>Real-time Three.js / WebGL product configurators, exploded assembly views, Cycles 360° panoramas and optimised glTF/GLB pipelines.</p>
+            <div class="cap-stack">Three.js · React Three Fiber · Blender 5.4 · Pannellum · GLB</div>
+          </article>
+          <article class="cap-card">
+            <span class="cap-num">CAP / 04</span>
+            <h3>Automation &amp; QA</h3>
+            <p>Isolated Playwright browser harnesses, multi-feed data ingestion, secret-redacted retrieval tooling and reproducible verification suites.</p>
+            <div class="cap-stack">Playwright CDP · Node.js · Python unittest · REST APIs · Git</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — QUALIFICATIONS & VERIFIED CREDENTIALS -->
+    <section id="credentials" class="band band-ivory">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">06 · Qualifications &amp; Verified Credentials</p>
+            <h2 class="section-title">10 Individual Accreditations &amp; Media Record</h2>
+          </div>
+          <p class="section-intro">
+            Every technical credential below links directly to its issuing platform for independent verification.
+          </p>
+        </div>
+
+        <div class="cred-table">
+          <div class="cred-row">
+            <span class="cred-issuer">Palantir Technologies</span>
+            <span class="cred-name">Certified Palantir Foundry Aware Professional (ID: 77obheft8k9r)</span>
+            <span class="cred-date">Nov 2026</span>
+            <a class="cred-link" href="https://verify.skilljar.com/c/77obheft8k9r" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </div>
+          <div class="cred-row">
+            <span class="cred-issuer">IBM</span>
+            <span class="cred-name">Enterprise Design Thinking Practitioner</span>
+            <span class="cred-date">Nov 2026</span>
+            <a class="cred-link" href="https://www.credly.com/badges/fd84c68b-d771-4af1-93e1-e05404d6d323" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </div>
+          <div class="cred-row">
+            <span class="cred-issuer">IBM SkillsBuild</span>
+            <span class="cred-name">Cybersecurity Architecture</span>
+            <span class="cred-date">Nov 2026</span>
+            <a class="cred-link" href="https://www.credly.com/badges/714cfe00-364c-4fa5-9873-db4bec26bf20" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </div>
+          <div class="cred-row">
+            <span class="cred-issuer">IBM SkillsBuild</span>
+            <span class="cred-name">Make Agentic AI Work for You</span>
+            <span class="cred-date">Nov 2026</span>
+            <a class="cred-link" href="https://www.credly.com/badges/d553e14a-6b86-4f0d-b1cd-d20dac4b9707" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </div>
+          <div class="cred-row">
+            <span class="cred-issuer">IBM SkillsBuild</span>
+            <span class="cred-name">RAG for Enhanced AI Outputs</span>
+            <span class="cred-date">Nov 2026</span>
+            <a class="cred-link" href="https://www.credly.com/badges/c4616fbd-6dd1-439d-9d3d-70952947134e" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </div>
+          <div class="cred-row">
+            <span class="cred-issuer">Databricks Academy</span>
+            <span class="cred-name">Generative AI Fundamentals</span>
+            <span class="cred-date">Nov 2026</span>
+            <a class="cred-link" href="https://credentials.databricks.com/2f2c9c9d-9352-4d24-9c9e-2385aedd8d71" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </div>
+          <div class="cred-row">
+            <span class="cred-issuer">Databricks Academy</span>
+            <span class="cred-name">Databricks Fundamentals</span>
+            <span class="cred-date">Nov 2026</span>
+            <a class="cred-link" href="https://credentials.databricks.com/e01184d3-acd5-4f8d-8eaa-301c31f3c214" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </div>
+          <div class="cred-row">
+            <span class="cred-issuer">Databricks Academy</span>
+            <span class="cred-name">AI Agent Fundamentals</span>
+            <span class="cred-date">Nov 2026</span>
+            <a class="cred-link" href="https://credentials.databricks.com/115a3e69-cdf9-4209-8d19-755f0cadbb4d" target="_blank" rel="noopener noreferrer">Verify ↗</a>
+          </div>
+          <div class="cred-row">
+            <span class="cred-issuer">Oracle University</span>
+            <span class="cred-name">Oracle MySQL HeatWave Explorer</span>
+            <span class="cred-date">Nov 2026</span>
+            <a class="cred-link" href="https://mylearn.oracle.com/ou/learning-path/mysql-heatwave-explorer/100210" target="_blank" rel="noopener noreferrer">Curriculum ↗</a>
+          </div>
+          <div class="cred-row">
+            <span class="cred-issuer">Oracle University</span>
+            <span class="cred-name">Oracle MySQL Explorer</span>
+            <span class="cred-date">Nov 2026</span>
+            <a class="cred-link" href="https://learn.oracle.com/ols/learning-path/mysql-explorer/132718/79674" target="_blank" rel="noopener noreferrer">Curriculum ↗</a>
+          </div>
+        </div>
+
+        <div class="creative-strip">
+          <div class="creative-card">
+            <p class="eyebrow" style="margin-bottom:10px;">Original Media · Character &amp; Format Direction</p>
+            <h3>u1tramode</h3>
+            <p>
+              Conceived, wrote, performed, directed and edited an independent British character-led and public-encounter
+              format generating tens of millions of organic views without paid distribution or agency backing.
+            </p>
+            <div class="inline-links">
+              <a href="https://www.tiktok.com/@u1tramode" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+              <a href="https://www.instagram.com/u1tramode/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            </div>
+          </div>
+          <div class="creative-card">
+            <p class="eyebrow" style="margin-bottom:10px;">Original Media · Long-Form Documentary</p>
+            <h3>u1traMAX</h3>
+            <p>
+              Co-created with Maxime Haydock-Wilson — directing long-form UK documentary episodes and observational
+              cultural fieldwork with full-cycle editorial pacing and art direction.
+            </p>
+            <div class="inline-links">
+              <a href="https://www.youtube.com/@u1traMAXLive" target="_blank" rel="noopener noreferrer">YouTube Channel ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 — ASYNCHRONOUS COMMISSIONING & WRITTEN ENQUIRY -->
+    <section id="commissioning" class="band band-dark">
+      <div class="container reveal">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">07 · Asynchronous Commissioning</p>
+            <h2 class="section-title">Written Briefs, Fixed Scope, Clean Handover</h2>
+          </div>
+          <p class="section-intro">
+            All engagements begin with a written specification, explicit acceptance criteria, agreed payment milestones
+            and clear ownership of the resulting repository and assets.
+          </p>
+        </div>
+
+        <div class="commission-grid">
+          <div>
+            <ol class="process-steps">
+              <li>
+                <span class="step-code">01</span>
+                <div>
+                  <h3>Send Written Brief</h3>
+                  <p>Share deliverables, target deadline, technical stack, AI-use policy and indicative budget by email.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-code">02</span>
+                <div>
+                  <h3>Fixed Quote &amp; Acceptance Criteria</h3>
+                  <p>Receive a written proposal confirming scope boundaries, milestones, turnaround and payment terms before work starts.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-code">03</span>
+                <div>
+                  <h3>Verified Delivery &amp; Handover</h3>
+                  <p>Tested source code, browser/QA verification receipts and concise handover documentation delivered directly to your team.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:jessmichaelwilson@gmail.com">
+                <span>Direct Email</span>
+                <strong>jessmichaelwilson@gmail.com</strong>
+              </a>
+              <a class="contact-link" href="./assets/Jesse-Wilson-CV-Master.pdf" target="_blank" rel="noopener noreferrer">
+                <span>Curriculum Vitae</span>
+                <strong>Master CV (A4 PDF) ↗</strong>
+              </a>
+              <a class="contact-link" href="https://www.linkedin.com/in/u1tramode" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn</span>
+                <strong>linkedin.com/in/u1tramode ↗</strong>
+              </a>
+              <a class="contact-link" href="https://github.com/jessehatesbozos" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <strong>github.com/jessehatesbozos ↗</strong>
+              </a>
+              <a class="contact-link" href="https://www.twine.net/jessewilsonstudio" target="_blank" rel="noopener noreferrer">
+                <span>Twine</span>
+                <strong>twine.net/jessewilsonstudio ↗</strong>
+              </a>
+              <a class="contact-link" href="https://www.airtasker.com/users/f39677f7c4f3-p-36439063/" target="_blank" rel="noopener noreferrer">
+                <span>Airtasker UK</span>
+                <strong>Public Profile ↗</strong>
+              </a>
+            </div>
+          </div>
+
+          <div class="enquiry-box">
+            <h3>Compose Written Enquiry</h3>
+            <p>Prepares a structured email brief in your mail client — no third-party tracking or form-server storage.</p>
+            <form id="written-enquiry-form">
+              <div class="field">
+                <label for="enq-name">Your Name</label>
+                <input id="enq-name" name="name" type="text" autocomplete="name" placeholder="Name" required />
+              </div>
+              <div class="field">
+                <label for="enq-org">Company / Agency (Optional)</label>
+                <input id="enq-org" name="org" type="text" autocomplete="organization" placeholder="Organisation" />
+              </div>
+              <div class="field">
+                <label for="enq-scope">Engagement Type</label>
+                <select id="enq-scope" name="scope">
+                  <option value="Interactive 3D / WebGL Product Visualiser">Interactive 3D / WebGL Product Visualiser</option>
+                  <option value="Spatial 360° Walkthrough / Architectural Experience">Spatial 360° Walkthrough / Architectural Experience</option>
+                  <option value="React / TypeScript Front-End Implementation">React / TypeScript Front-End Implementation</option>
+                  <option value="Python / Playwright Automation &amp; QA Harness">Python / Playwright Automation &amp; QA Harness</option>
+                  <option value="Agency Overflow / Fixed-Price Sprint">Agency Overflow / Fixed-Price Sprint</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="enq-budget">Indicative Budget &amp; Target Timeline</label>
+                <input id="enq-budget" name="budget" type="text" placeholder="e.g. £1,500–£2,500 · 2 weeks" />
+              </div>
+              <div class="field">
+                <label for="enq-brief">Written Specification</label>
+                <textarea id="enq-brief" name="brief" placeholder="Outline the deliverables, repository/staging workflow, and acceptance criteria..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-amber" style="width:100%;">Open Structured Email Brief ↗</button>
+              <p class="form-note">Direct UK sole-trader correspondence · Asynchronous written workflow · London (GMT / BST).</p>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <script>
-    (function () {
-      var nameEl = document.getElementById('eq-name');
-      var typeEl = document.getElementById('eq-type');
-      var briefEl = document.getElementById('eq-brief');
-      var statusEl = document.getElementById('eq-status');
-      function buildPayload() {
-        var who = (nameEl.value || '').trim() || 'Prospective Client';
-        var kind = typeEl.value;
-        var brief = (briefEl.value || '').trim() || '(Please describe scope, timeline and budget)';
-        var subject = 'Commission Enquiry: ' + kind + ' — ' + who;
-        var body = 'Hi Jesse,\n\nName / Organisation: ' + who + '\nDeliverable: ' + kind + '\n\nBrief:\n' + brief + '\n\nSent via jessehatesbozos.github.io';
-        return { subject: subject, body: body };
-      }
-      document.getElementById('eq-send').addEventListener('click', function () {
-        var p = buildPayload();
-        window.location.href = 'mailto:jessmichaelwilson@gmail.com?subject=' + encodeURIComponent(p.subject) + '&body=' + encodeURIComponent(p.body);
-        statusEl.textContent = 'Opening your email client with pre-filled brief.';
-      });
-      document.getElementById('eq-copy').addEventListener('click', function () {
-        var p = buildPayload();
-        var text = 'To: jessmichaelwilson@gmail.com\nSubject: ' + p.subject + '\n\n' + p.body;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            statusEl.textContent = 'Brief copied to clipboard.';
-          });
-        } else {
-          statusEl.textContent = 'Copy email: jessmichaelwilson@gmail.com';
-        }
-      });
-    })();
-  </script>
-
-  <footer>
-    <span>© 2026 Jesse Wilson · Independent UK Sole Trader</span>
-    <span>London, United Kingdom</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Jesse Wilson · Independent UK Product Engineer (London)</span>
+      <span>Autoweigh 12 &amp; Diamond Dental Care are independent concept studies · Zero fabricated testimonials</span>
+    </div>
   </footer>
+
+  <script src="./assets/studio.js" defer></script>
 </body>
 </html>

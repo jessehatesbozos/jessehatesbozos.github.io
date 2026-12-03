@@ -84,7 +84,7 @@
   // 4. Paeio Systems Architecture Interactive Layer Inspector
   const PAEIO_LAYERS = {
     perception: {
-      eyebrow: 'LAYER 01 · PERCEPTION & SPATIAL INTERFACE',
+      eyebrow: 'PERCEPTION & SPATIAL INTERFACE',
       title: 'Spatial Capture & Browser-Native Visualisation',
       body: 'Real-time WebGL/Three.js inspection pipelines, equirectangular spatial walkthroughs and calibrated visual state machines designed to make complex physical systems immediately inspectable in standard browsers.',
       diagram:
@@ -98,7 +98,7 @@
       tags: ['Three.js / WebGL', 'Blender 5.4 / GLB', 'Pannellum 360°', 'Spatial Telemetry'],
     },
     contracts: {
-      eyebrow: 'LAYER 02 · ONTOLOGY & SCHEMA CONTRACTS',
+      eyebrow: 'DATA CONTRACTS',
       title: 'Strict Data Contracts & Provenance Boundaries',
       body: 'Ontology-aligned relational modelling and strict JSON Schema validation (additionalProperties: false) separating verified observations from unconfirmed estimates, with atomic state persistence and secret redaction.',
       diagram:
@@ -112,7 +112,7 @@
       tags: ['JSON Schema', 'Palantir Foundry Ontology', 'SQL / MySQL', 'Provenance Ledgers'],
     },
     orchestration: {
-      eyebrow: 'LAYER 03 · MULTI-AGENT ORCHESTRATION',
+      eyebrow: 'ORCHESTRATION',
       title: 'Bounded Local Execution & Isolated Tooling',
       body: 'Coordinated multi-agent execution separating read-only research, isolated Playwright CDP browser automation, deterministic code verification and human-approved commercial actions under strict safety boundaries.',
       diagram:
@@ -123,7 +123,7 @@
       tags: ['Playwright CDP', 'MCP Tooling', 'Multi-Agent Routing', 'Isolated Environments'],
     },
     verification: {
-      eyebrow: 'LAYER 04 · DETERMINISTIC VERIFICATION',
+      eyebrow: 'VERIFICATION',
       title: 'Reference-Checked Solvers & Automated QA',
       body: 'Every critical algorithm and user-facing interface is backed by automated verification: independent reference implementations, headless browser assertions, zero-overflow layout checks and reproducible handover notes.',
       diagram:

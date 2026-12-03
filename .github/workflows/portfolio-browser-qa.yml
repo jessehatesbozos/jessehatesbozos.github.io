@@ -1,0 +1,77 @@
+name: Portfolio browser QA
+on:
+  push:
+    branches:
+      - portfolio/cinematic-industrial-editorial-v2
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install isolated browser test tools
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install chromium
+      - name: Test desktop and mobile
+        run: |
+          node --check assets/editorial-v2.js
+          python -m http.server 8080 --bind 127.0.0.1 > /tmp/portfolio-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          import pathlib
+          pathlib.Path("qa-receipts").mkdir(exist_ok=True)
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              for width,height in [(1440,900),(390,844),(320,720)]:
+                  page=browser.new_page(viewport={"width":width,"height":height},reduced_motion="reduce")
+                  errors=[]
+                  page.on("pageerror",lambda e: errors.append(str(e)))
+                  page.goto("http://127.0.0.1:8080/",wait_until="domcontentloaded")
+                  page.locator("h1").wait_for()
+                  page.evaluate("document.fonts.ready")
+                  assert page.locator("main section[id]").count()==7
+                  assert page.locator(".cred-row").count()==10
+                  for image in page.locator("main img").all():
+                      image.scroll_into_view_if_needed()
+                      image.evaluate("(el) => el.decode()")
+                      assert image.evaluate("(el) => el.naturalWidth > 0")
+                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),f"Horizontal overflow at {width}"
+                  for stage in page.locator("[data-stage]").all():
+                      buttons=stage.locator(".stage-tab[data-mode=image]")
+                      for button in buttons.all():
+                          button.click()
+                          assert button.get_attribute("aria-pressed")=="true"
+                          stage.locator(".stage-viewport img").evaluate("(el) => el.decode()")
+                          assert stage.locator(".stage-viewport img").get_attribute("src")==button.get_attribute("data-src")
+                      buttons.first.click()
+                      live=stage.locator(".stage-tab[data-mode=iframe]")
+                      # Verify the activation contract without depending on a third-party host.
+                      page.route("https://autoweigh-12-studio-preview.netlify.app/**",lambda route: route.fulfill(status=200,body="<p>External demo network stub</p>"))
+                      live.click()
+                      assert stage.locator("iframe").get_attribute("src")==live.get_attribute("data-src")
+                      assert live.get_attribute("aria-pressed")=="true"
+                      buttons.first.click()
+                      assert stage.locator("iframe").count()==0
+                  for step in page.locator(".system-step").all():
+                      step.click()
+                      assert step.get_attribute("aria-pressed")=="true"
+                  assert page.locator("#written-enquiry-form").count()==1
+                  assert not errors,errors
+                  page.evaluate("window.scrollTo(0,0)")
+                  page.screenshot(path=f"qa-receipts/portfolio-{width}.png",full_page=True)
+                  print(f"PASS: {width}x{height}; seven sections, ten credentials, images, stage switches, architecture controls, enquiry form, no horizontal overflow or page errors")
+                  page.close()
+              browser.close()
+          PY
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-browser-receipts
+          path: qa-receipts/
+          retention-days: 1

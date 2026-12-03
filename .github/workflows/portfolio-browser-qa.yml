@@ -40,7 +40,7 @@ jobs:
                       image.scroll_into_view_if_needed()
                       image.evaluate("(el) => el.decode()")
                       assert image.evaluate("(el) => el.naturalWidth > 0")
-                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),f"Horizontal overflow at {width}"
+                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.evaluate("JSON.stringify({viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,cls:typeof e.className==='string'?e.className:'svg',right:Math.round(e.getBoundingClientRect().right),left:Math.round(e.getBoundingClientRect().left),scroll:e.scrollWidth,width:e.clientWidth})).filter(e=>e.right>innerWidth+1||e.left< -1).slice(0,30)})")
                   for stage in page.locator("[data-stage]").all():
                       buttons=stage.locator(".stage-tab[data-mode=image]")
                       for button in buttons.all():

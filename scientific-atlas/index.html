@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06080a">
+  <meta name="description" content="A synthetic, interactive demonstration of spatially grounded evidence and independent time in the Paeio Scientific Atlas.">
+  <title>Scientific Atlas — Paeio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --obsidian: #06080a;
+      --surface: #0b0e13;
+      --surface-raised: #11161d;
+      --ivory: #f3f4f0;
+      --muted: #7c8592;
+      --hairline: #303741;
+      --amber: #e5a93b;
+      --red: #e04f44;
+      --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+      --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--obsidian); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--obsidian);
+      color: var(--ivory);
+      font: 15px/1.5 var(--sans);
+      letter-spacing: .005em;
+    }
+    a { color: inherit; text-underline-offset: 4px; }
+    button, input { font: inherit; }
+    button:focus-visible, input:focus-visible, a:focus-visible, [role="button"]:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 4px;
+    }
+    .wrap { width: min(1540px, calc(100% - 64px)); margin: 0 auto; }
+    .topbar {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--muted);
+      font: 11px/1.2 var(--mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .wordmark { display: flex; gap: 14px; align-items: center; }
+    .mark { width: 18px; height: 18px; border: 1px solid var(--ivory); position: relative; }
+    .mark::before, .mark::after { content: ""; position: absolute; background: var(--ivory); }
+    .mark::before { width: 1px; height: 26px; left: 8px; top: -5px; }
+    .mark::after { width: 26px; height: 1px; top: 8px; left: -5px; }
+    .wordmark strong { color: var(--ivory); font-weight: 500; }
+    .topbar a { color: var(--ivory); text-decoration: none; }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 430px);
+      align-items: end;
+      gap: 48px;
+      padding: clamp(48px, 7vw, 92px) 0 42px;
+    }
+    .eyebrow, .label, .micro {
+      color: var(--muted);
+      font: 10px/1.35 var(--mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .eyebrow { margin: 0 0 12px; }
+    h1 {
+      margin: 0;
+      font: 500 clamp(58px, 9vw, 126px)/.82 var(--display);
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+    }
+    .intro-note { padding-bottom: 4px; color: #c5c9c8; max-width: 410px; }
+    .intro-note p { margin: 0 0 18px; font-size: 16px; line-height: 1.55; }
+    .quickfacts { display: flex; gap: 22px; flex-wrap: wrap; }
+    .quickfacts span { color: var(--muted); font: 10px/1.4 var(--mono); text-transform: uppercase; }
+    .quickfacts b { color: var(--ivory); font-weight: 500; }
+    .instrument {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(310px, .78fr);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+    }
+    .spatial { min-width: 0; border-right: 1px solid var(--hairline); }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-height: 48px; padding: 0 18px; border-bottom: 1px solid var(--hairline);
+    }
+    .panel-head .micro { margin: 0; }
+    .live-state { display: flex; align-items: center; gap: 8px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .live-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #c4c9c8; }
+    .map-stage {
+      position: relative;
+      min-height: 460px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 49% 46%, rgba(82, 96, 112, .13), transparent 60%),
+        #080b10;
+    }
+    .map-stage::after {
+      content: "";
+      pointer-events: none;
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(6,8,10,.4), transparent 20%, transparent 80%, rgba(6,8,10,.3));
+    }
+    .plan { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .plan-label { fill: #9aa3ad; font: 11px var(--mono); letter-spacing: 1.4px; }
+    .plan-small { fill: #68727f; font: 9px var(--mono); letter-spacing: 1px; }
+    .actor { cursor: pointer; }
+    .actor circle { fill: #d9ddd9; stroke: #06080a; stroke-width: 3; transition: r .18s ease, fill .18s ease; }
+    .actor:hover circle, .actor.selected circle { r: 10px; fill: var(--amber); }
+    .actor:focus-visible { outline: none; }
+    .actor:focus-visible circle { stroke: var(--amber); stroke-width: 3; }
+    .map-caption {
+      position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 15px;
+      display: flex; justify-content: space-between; gap: 16px; align-items: end;
+      color: var(--muted); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    }
+    .map-caption strong { color: var(--ivory); font-weight: 500; }
+    .entity-readout { min-height: 45px; padding: 10px 18px; border-top: 1px solid var(--hairline); color: var(--muted); font: 10px/1.5 var(--mono); }
+    .entity-readout strong { color: var(--ivory); font-weight: 500; }
+    .controls { min-width: 0; padding: 0 20px 20px; }
+    .control-section { padding: 20px 0; border-bottom: 1px solid var(--hairline); }
+    .control-section:last-child { border-bottom: 0; padding-bottom: 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+    .section-head h2 { margin: 0; font: 500 24px/.95 var(--display); letter-spacing: .035em; text-transform: uppercase; }
+    .section-head span { color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
+    .clock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .clock {
+      min-height: 106px; padding: 13px 12px 10px;
+      border: 1px solid var(--hairline); background: #080b10;
+    }
+    .clock .label { display: block; }
+    .clock output { display: block; margin-top: 11px; color: var(--ivory); font: 500 clamp(21px, 2.2vw, 30px)/1 var(--mono); letter-spacing: -.065em; white-space: nowrap; }
+    .clock small { display: block; margin-top: 8px; color: var(--muted); font: 9px var(--mono); text-transform: uppercase; }
+    .clock.asof { border-color: #59616b; }
+    .clock.asof output { transition: color .2s ease; }
+    .clock.asof.is-late output { color: var(--amber); }
+    .range-wrap { margin-top: 17px; }
+    input[type="range"] {
+      display: block; width: 100%; height: 18px; margin: 0;
+      background: transparent; appearance: none; cursor: ew-resize;
+    }
+    input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--amber) var(--fill, 0%), #444b55 var(--fill, 0%)); }
+    input[type="range"]::-moz-range-track { height: 2px; background: #444b55; }
+    input[type="range"]::-moz-range-progress { height: 2px; background: var(--amber); }
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none; width: 12px; height: 12px; margin-top: -5px;
+      border: 2px solid var(--obsidian); border-radius: 50%; background: var(--ivory); box-shadow: 0 0 0 1px var(--ivory);
+    }
+    input[type="range"]::-moz-range-thumb { width: 9px; height: 9px; border: 2px solid var(--obsidian); border-radius: 50%; background: var(--ivory); box-shadow: 0 0 0 1px var(--ivory); }
+    .range-ends { display: flex; justify-content: space-between; margin-top: 3px; color: var(--muted); font: 9px var(--mono); }
+    .clinic-record {
+      margin-top: 15px; min-height: 76px; padding: 12px;
+      border-left: 2px solid var(--hairline); background: #080b10; transition: border-color .25s ease, background .25s ease;
+    }
+    .clinic-record.admitted { border-color: var(--amber); background: rgba(229,169,59,.055); animation: reveal .35s ease-out both; }
+    .clinic-record .label { display: block; }
+    .clinic-main { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-top: 7px; }
+    .clinic-main strong { font-size: 13px; font-weight: 500; }
+    .clinic-main span { color: var(--muted); font: 9px var(--mono); text-align: right; }
+    .clinic-meta { margin-top: 7px; color: var(--muted); font: 9px var(--mono); }
+    .clinic-meta b { color: var(--amber); font-weight: 500; }
+    .dependency { padding-top: 18px; }
+    .dep-row { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; align-items: center; gap: 5px; }
+    .dep-node { min-width: 0; min-height: 60px; padding: 9px 8px; border: 1px solid var(--hairline); background: #080b10; }
+    .dep-node .label { display: block; font-size: 8px; letter-spacing: .06em; }
+    .dep-node strong { display: block; margin-top: 5px; overflow-wrap: anywhere; font-size: 11px; font-weight: 500; line-height: 1.25; }
+    .dep-node .state { display: block; margin-top: 5px; color: var(--muted); font: 8px var(--mono); text-transform: uppercase; }
+    .dep-node.finding strong { font-size: 10px; }
+    .dep-node.withdrawn { border-color: var(--red); }
+    .dep-node.suspended { border-color: var(--red); background: rgba(224,79,68,.08); }
+    .dep-node.suspended .state, .source-state.suspended { color: var(--red); }
+    .dep-arrow { color: #68727f; text-align: center; font: 17px var(--mono); }
+    .dep-arrow.broken { color: var(--red); }
+    .source-state.restored { color: var(--ivory); }
+    .finding-state.reinstated { color: var(--ivory); }
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 13px; }
+    .action {
+      min-height: 38px; padding: 0 11px; border: 1px solid #59616b;
+      background: transparent; color: var(--ivory); cursor: pointer;
+      font: 9px var(--mono); letter-spacing: .045em; text-transform: uppercase;
+      transition: background .16s ease, border-color .16s ease;
+    }
+    .action:hover { border-color: var(--ivory); background: rgba(243,244,240,.06); }
+    .action.primary { border-color: var(--ivory); background: var(--ivory); color: var(--obsidian); }
+    .action.primary:hover { background: #d9dcd6; }
+    .action:disabled { opacity: .4; cursor: default; }
+    .response { min-height: 17px; margin: 9px 0 0; color: var(--muted); font: 9px/1.5 var(--mono); }
+    .principle {
+      display: grid; grid-template-columns: minmax(180px, .7fr) 1.3fr; gap: 32px;
+      margin: 56px 0 44px; padding: 22px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+    }
+    .principle h2 { margin: 0; font: 500 32px/.95 var(--display); letter-spacing: .015em; text-transform: uppercase; }
+    .principle p { max-width: 760px; margin: 0; color: #c5c9c8; font-size: 14px; }
+    .disclosure {
+      display: grid; grid-template-columns: 160px 1fr; gap: 24px;
+      padding: 0 0 44px; color: var(--muted); font-size: 11px; line-height: 1.6;
+    }
+    .disclosure p { max-width: 900px; margin: 0; }
+    .disclosure strong { color: var(--ivory); font-weight: 500; }
+    footer {
+      min-height: 60px; border-top: 1px solid var(--hairline);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      color: var(--muted); font: 9px var(--mono); letter-spacing: .07em; text-transform: uppercase;
+    }
+    footer a { color: var(--ivory); text-decoration: none; }
+    @keyframes reveal { from { opacity: .45; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 900px) {
+      .instrument { grid-template-columns: 1fr; }
+      .spatial { border-right: 0; border-bottom: 1px solid var(--hairline); }
+      .map-stage { min-height: min(62vw, 460px); }
+      .controls { padding: 0 18px 18px; }
+      .clock output { font-size: 27px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar { min-height: 52px; font-size: 9px; }
+      .topbar .back-label { display: none; }
+      .intro { grid-template-columns: 1fr; gap: 22px; padding: 48px 0 28px; }
+      h1 { font-size: clamp(62px, 18vw, 94px); }
+      .intro-note p { font-size: 14px; }
+      .quickfacts { gap: 12px 18px; }
+      .map-stage { min-height: 300px; }
+      .plan-label { font-size: 14px; }
+      .plan-small { font-size: 11px; }
+      .map-caption { left: 11px; right: 11px; bottom: 10px; font-size: 8px; }
+      .panel-head { min-height: 43px; padding: 0 12px; }
+      .controls { padding: 0 12px 14px; }
+      .clock { min-height: 96px; padding: 11px 9px; }
+      .clock output { font-size: clamp(19px, 7vw, 27px); }
+      .dep-row { grid-template-columns: minmax(0,1fr) 20px minmax(0,1fr) 20px minmax(0,1fr); gap: 3px; }
+      .dep-node { padding: 8px 6px; min-height: 65px; }
+      .dep-node .label { font-size: 7px; }
+      .dep-node strong { font-size: 10px; }
+      .dep-node.finding strong { font-size: 9px; }
+      .dep-arrow { font-size: 13px; }
+      .principle { grid-template-columns: 1fr; gap: 12px; margin: 38px 0 28px; }
+      .principle h2 { font-size: 28px; }
+      .disclosure { grid-template-columns: 1fr; gap: 8px; padding-bottom: 28px; }
+      footer { align-items: flex-start; flex-direction: column; justify-content: center; padding: 14px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="wordmark"><span class="mark" aria-hidden="true"></span><strong>PAEIO</strong><span>Scientific Atlas</span></div>
+      <a class="back-label" href="/#paeio">Jesse Wilson / Project index ↗</a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Spatial evidence / synthetic scenario / demonstrator</p>
+          <h1 id="page-title">Scientific<br>Atlas</h1>
+        </div>
+        <div class="intro-note">
+          <p>A place. Two clocks. One evidence chain. Explore how observations can be grounded in a shared spatial model while the world-time and known-time remain distinct.</p>
+          <div class="quickfacts" aria-label="Demonstrator contents">
+            <span><b>16</b> synthetic actors</span>
+            <span><b>02</b> independent clocks</span>
+            <span><b>01</b> dependent finding</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="instrument" aria-label="Interactive Scientific Atlas demonstrator">
+        <div class="spatial">
+          <div class="panel-head">
+            <p class="micro">01 / Shared spatial frame</p>
+            <span class="live-state">Fixture view</span>
+          </div>
+          <div class="map-stage">
+            <svg class="plan" viewBox="0 0 1000 600" role="img" aria-labelledby="plan-title plan-desc" preserveAspectRatio="xMidYMid meet">
+              <title id="plan-title">Synthetic spatial model with sixteen actor markers</title>
+              <desc id="plan-desc">A schematic facility plan. Select any marker to inspect its synthetic entity identifier. No real facility is represented.</desc>
+              <defs>
+                <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+                  <path d="M36 0H0V36" fill="none" stroke="#1b222c" stroke-width="1"/>
+                </pattern>
+                <linearGradient id="floor" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#171e27"/>
+                  <stop offset="1" stop-color="#0c1118"/>
+                </linearGradient>
+                <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="10"/>
+                </filter>
+              </defs>
+              <rect width="1000" height="600" fill="url(#grid)"/>
+              <ellipse cx="503" cy="300" rx="340" ry="205" fill="#6b7b8e" opacity=".08" filter="url(#soft)"/>
+              <g transform="translate(0 2)">
+                <path d="M112 95 165 62h687l46 33v414l-46 30H165l-53-30z" fill="#0a0e14" stroke="#68727f" stroke-width="1.5"/>
+                <path d="M148 119 188 92h637l39 27v365l-39 26H188l-40-26z" fill="url(#floor)" stroke="#38424e" stroke-width="1"/>
+                <path d="M148 270H864v68H148z" fill="#0a0e14" stroke="#68727f" stroke-width="1.4"/>
+                <path d="M148 304H864" stroke="#38424e" stroke-width="1" stroke-dasharray="5 8"/>
+                <text x="174" y="290" class="plan-small">CENTRAL PASSAGE / SHARED REFERENCE</text>
+                <text x="174" y="145" class="plan-label">NORTH WING</text>
+                <text x="174" y="450" class="plan-label">SOUTH WING</text>
+                <text x="486" y="563" class="plan-small">SYNTHETIC FACILITY MODEL · NOT A REAL SITE</text>
+                <path d="M174 164H838M174 427H838" stroke="#38424e" stroke-width="1"/>
+                <g fill="#101720" stroke="#56616d" stroke-width="1">
+                  <rect x="174" y="164" width="77" height="92"/><rect x="257" y="164" width="77" height="92"/>
+                  <rect x="340" y="164" width="77" height="92"/><rect x="423" y="164" width="77" height="92"/>
+                  <rect x="506" y="164" width="77" height="92"/><rect x="589" y="164" width="77" height="92"/>
+                  <rect x="672" y="164" width="77" height="92"/><rect x="755" y="164" width="77" height="92"/>
+                  <rect x="174" y="352" width="77" height="75"/><rect x="257" y="352" width="77" height="75"/>
+                  <rect x="340" y="352" width="77" height="75"/><rect x="423" y="352" width="77" height="75"/>
+                  <rect x="506" y="352" width="77" height="75"/><rect x="589" y="352" width="77" height="75"/>
+                  <rect x="672" y="352" width="77" height="75"/><rect x="755" y="352" width="77" height="75"/>
+                </g>
+                <g stroke="#29323d" stroke-width="1">
+                  <path d="M191 178v64M274 178v64M357 178v64M440 178v64M523 178v64M606 178v64M689 178v64M772 178v64"/>
+                  <path d="M191 364v50M274 364v50M357 364v50M440 364v50M523 364v50M606 364v50M689 364v50M772 364v50"/>
+                </g>
+                <path d="M130 297h18m716 0h18" stroke="#e5a93b" stroke-width="2"/>
+                <text x="101" y="286" class="plan-small">IN</text><text x="870" y="286" class="plan-small">OUT</text>
+                <g class="actors" aria-label="Sixteen synthetic actor markers">
+                  <g class="actor" data-id="A-01" transform="translate(212 202)" role="button" tabindex="0" aria-label="Select synthetic actor A-01"><circle r="6"/><title>Actor A-01</title></g>
+                  <g class="actor" data-id="A-02" transform="translate(295 202)" role="button" tabindex="0" aria-label="Select synthetic actor A-02"><circle r="6"/><title>Actor A-02</title></g>
+                  <g class="actor" data-id="A-03" transform="translate(378 202)" role="button" tabindex="0" aria-label="Select synthetic actor A-03"><circle r="6"/><title>Actor A-03</title></g>
+                  <g class="actor" data-id="A-04" transform="translate(461 202)" role="button" tabindex="0" aria-label="Select synthetic actor A-04"><circle r="6"/><title>Actor A-04</title></g>
+                  <g class="actor" data-id="A-05" transform="translate(544 202)" role="button" tabindex="0" aria-label="Select synthetic actor A-05"><circle r="6"/><title>Actor A-05</title></g>
+                  <g class="actor" data-id="A-06" transform="translate(627 202)" role="button" tabindex="0" aria-label="Select synthetic actor A-06"><circle r="6"/><title>Actor A-06</title></g>
+                  <g class="actor" data-id="A-07" transform="translate(710 202)" role="button" tabindex="0" aria-label="Select synthetic actor A-07"><circle r="6"/><title>Actor A-07</title></g>
+                  <g class="actor" data-id="A-08" transform="translate(793 202)" role="button" tabindex="0" aria-label="Select synthetic actor A-08"><circle r="6"/><title>Actor A-08</title></g>
+                  <g class="actor" data-id="A-09" transform="translate(212 388)" role="button" tabindex="0" aria-label="Select synthetic actor A-09"><circle r="6"/><title>Actor A-09</title></g>
+                  <g class="actor" data-id="A-10" transform="translate(295 388)" role="button" tabindex="0" aria-label="Select synthetic actor A-10"><circle r="6"/><title>Actor A-10</title></g>
+                  <g class="actor" data-id="A-11" transform="translate(378 388)" role="button" tabindex="0" aria-label="Select synthetic actor A-11"><circle r="6"/><title>Actor A-11</title></g>
+                  <g class="actor" data-id="A-12" transform="translate(461 388)" role="button" tabindex="0" aria-label="Select synthetic actor A-12"><circle r="6"/><title>Actor A-12</title></g>
+                  <g class="actor" data-id="A-13" transform="translate(544 388)" role="button" tabindex="0" aria-label="Select synthetic actor A-13"><circle r="6"/><title>Actor A-13</title></g>
+                  <g class="actor" data-id="A-14" transform="translate(627 388)" role="button" tabindex="0" aria-label="Select synthetic actor A-14"><circle r="6"/><title>Actor A-14</title></g>
+                  <g class="actor" data-id="A-15" transform="translate(710 388)" role="button" tabindex="0" aria-label="Select synthetic actor A-15"><circle r="6"/><title>Actor A-15</title></g>
+                  <g class="actor" data-id="A-16" transform="translate(793 388)" role="button" tabindex="0" aria-label="Select synthetic actor A-16"><circle r="6"/><title>Actor A-16</title></g>
+                </g>
+                <g transform="translate(810 65)">
+                  <path d="M0 18V0M-5 5l5-5 5 5" fill="none" stroke="#7c8592" stroke-width="1"/>
+                  <text x="-4" y="32" class="plan-small">N</text>
+                </g>
+              </g>
+            </svg>
+            <div class="map-caption"><span><strong>01—16</strong> synthetic actor fixtures</span><span>Shared spatial reference / level 02</span></div>
+          </div>
+          <div id="entity-readout" class="entity-readout" aria-live="polite">ENTITY / <strong>SELECT A MARKER</strong> &nbsp; POSITION / synthetic fixture</div>
+        </div>
+
+        <aside class="controls" aria-label="Scenario controls">
+          <section class="control-section" aria-labelledby="time-title">
+            <div class="section-head"><h2 id="time-title">Temporal record</h2><span>02 clocks</span></div>
+            <div class="clock-grid">
+              <div class="clock">
+                <span class="label">World / environmental time</span>
+                <output id="world-clock">10:43:00</output>
+                <small>Fixed in this scenario</small>
+              </div>
+              <div id="asof-panel" class="clock asof">
+                <label class="label" for="asof-slider">As-of / epistemic time</label>
+                <output id="asof-clock" for="asof-slider">10:43:00</output>
+                <small id="asof-state">What is known now</small>
+              </div>
+            </div>
+            <div class="range-wrap">
+              <input id="asof-slider" type="range" min="0" max="17" step="1" value="0" aria-label="Advance AS-OF time from 10:43 to 11:00">
+              <div class="range-ends"><span>10:43</span><span>10:50</span><span>10:57</span><span>11:00</span></div>
+            </div>
+            <div id="clinic-record" class="clinic-record" aria-live="polite">
+              <span class="label" id="clinic-label">Observation / pending admission</span>
+              <div class="clinic-main"><strong id="clinic-title">Clinic list</strong><span id="clinic-state">Not yet known<br>at this query time</span></div>
+              <div class="clinic-meta" id="clinic-meta">Advance AS-OF to <b>11:00</b> to admit OBS-03.</div>
+            </div>
+          </section>
+
+          <section class="control-section dependency" aria-labelledby="evidence-title">
+            <div class="section-head"><h2 id="evidence-title">Evidence dependency</h2><span>OBS-02 → F1</span></div>
+            <div class="dep-row" aria-label="Regime Log is a dependency of finding F1">
+              <div id="source-node" class="dep-node">
+                <span class="label">OBS-02 / source</span>
+                <strong>Regime Log</strong>
+                <span id="source-state" class="state source-state restored">ADMITTED</span>
+              </div>
+              <span id="arrow-one" class="dep-arrow" aria-hidden="true">→</span>
+              <div id="derivation-node" class="dep-node">
+                <span class="label">Dependency</span>
+                <strong>Derivation</strong>
+                <span id="derivation-state" class="state">ACTIVE</span>
+              </div>
+              <span id="arrow-two" class="dep-arrow" aria-hidden="true">→</span>
+              <div id="finding-node" class="dep-node finding">
+                <span class="label">Finding / F1</span>
+                <strong>Expected escort call absent from available regime logs</strong>
+                <span id="finding-state" class="state finding-state reinstated">SUPPORTED</span>
+              </div>
+            </div>
+            <div class="action-row">
+              <button id="withdraw-button" class="action" type="button">Withdraw Regime Log</button>
+              <button id="restore-button" class="action primary" type="button" disabled>Restore source</button>
+            </div>
+            <p id="evidence-response" class="response" aria-live="polite">Source admitted · derivation active · F1 supported.</p>
+          </section>
+        </aside>
+      </section>
+
+      <section class="principle" aria-labelledby="principle-title">
+        <h2 id="principle-title">Time changes what can be known.</h2>
+        <p>The world remains fixed at 10:43. The AS-OF query advances independently. OBS-03 describes an event valid at 10:33, but the record only becomes available when it is known at 11:00. Withdrawing OBS-02 suspends F1; restoring the source allows its dependent derivation to be reinstated.</p>
+      </section>
+
+      <section class="disclosure" aria-label="Demonstrator limits">
+        <span class="label">Demonstrator limits</span>
+        <p><strong>Synthetic fixture demonstration.</strong> This page runs its interactions in the browser; it is not connected to live sources, a facility or a production PAEIO runtime. The source artifact reports 18/18 checks across projection invariants and view-model contracts; application integration is not established. Actor positions and the facility plan are illustrative.</p>
+      </section>
+    </main>
+
+    <footer><span>PAEIO / Pro-Abductive Epistemic Inference Ontology</span><a href="/#paeio">Return to project index ↗</a></footer>
+  </div>
+
+  <script>
+    (() => {
+      const slider = document.getElementById("asof-slider");
+      const asofClock = document.getElementById("asof-clock");
+      const asofPanel = document.getElementById("asof-panel");
+      const asofState = document.getElementById("asof-state");
+      const record = document.getElementById("clinic-record");
+      const clinicLabel = document.getElementById("clinic-label");
+      const clinicState = document.getElementById("clinic-state");
+      const clinicMeta = document.getElementById("clinic-meta");
+      const withdrawButton = document.getElementById("withdraw-button");
+      const restoreButton = document.getElementById("restore-button");
+      const sourceNode = document.getElementById("source-node");
+      const sourceState = document.getElementById("source-state");
+      const derivationNode = document.getElementById("derivation-node");
+      const derivationState = document.getElementById("derivation-state");
+      const findingNode = document.getElementById("finding-node");
+      const findingState = document.getElementById("finding-state");
+      const arrowOne = document.getElementById("arrow-one");
+      const arrowTwo = document.getElementById("arrow-two");
+      const response = document.getElementById("evidence-response");
+      let sourceAdmitted = true;
+
+      function formatTime(offset) {
+        const total = (10 * 60) + 43 + Number(offset);
+        const hour = String(Math.floor(total / 60)).padStart(2, "0");
+        const minute = String(total % 60).padStart(2, "0");
+        return hour + ":" + minute + ":00";
+      }
+
+      function updateTime() {
+        const offset = Number(slider.value);
+        const isKnown = offset === 17;
+        const time = formatTime(offset);
+        asofClock.textContent = time;
+        slider.style.setProperty("--fill", ((offset / 17) * 100) + "%");
+        asofPanel.classList.toggle("is-late", isKnown);
+        asofState.textContent = isKnown ? "17 min after world-time" : "What is known now";
+        record.classList.toggle("admitted", isKnown);
+        clinicLabel.textContent = isKnown ? "OBS-03 / admitted at AS-OF 11:00" : "Observation / pending admission";
+        clinicState.innerHTML = isKnown ? "Valid 10:33<br>Known 11:00" : "Not yet known<br>at this query time";
+        clinicMeta.innerHTML = isKnown ? "Clinic list admitted. <b>17 min</b> after WORLD time." : "Advance AS-OF to <b>11:00</b> to admit OBS-03.";
+      }
+
+      function updateEvidence() {
+        const suspended = !sourceAdmitted;
+        sourceNode.classList.toggle("withdrawn", suspended);
+        sourceState.classList.toggle("suspended", suspended);
+        sourceState.classList.toggle("restored", !suspended);
+        sourceState.textContent = suspended ? "WITHDRAWN" : "ADMITTED";
+        derivationNode.classList.toggle("suspended", suspended);
+        derivationState.classList.toggle("suspended", suspended);
+        derivationState.textContent = suspended ? "INVALIDATED" : "ACTIVE";
+        findingNode.classList.toggle("suspended", suspended);
+        findingState.classList.toggle("suspended", suspended);
+        findingState.classList.toggle("reinstated", !suspended);
+        findingState.textContent = suspended ? "SUSPENDED" : (restoreButton.dataset.restored === "true" ? "REINSTATED" : "SUPPORTED");
+        arrowOne.classList.toggle("broken", suspended);
+        arrowTwo.classList.toggle("broken", suspended);
+        withdrawButton.disabled = suspended;
+        restoreButton.disabled = !suspended;
+        response.textContent = suspended
+          ? "OBS-02 withdrawn · dependent derivation invalidated · F1 suspended."
+          : (restoreButton.dataset.restored === "true"
+            ? "OBS-02 restored · derivation recomputed · F1 reinstated."
+            : "Source admitted · derivation active · F1 supported.");
+      }
+
+      slider.addEventListener("input", updateTime);
+      withdrawButton.addEventListener("click", () => {
+        sourceAdmitted = false;
+        restoreButton.dataset.restored = "false";
+        updateEvidence();
+      });
+      restoreButton.addEventListener("click", () => {
+        sourceAdmitted = true;
+        restoreButton.dataset.restored = "true";
+        updateEvidence();
+      });
+
+      const actors = [...document.querySelectorAll(".actor")];
+      const readout = document.getElementById("entity-readout");
+      function selectActor(actor) {
+        actors.forEach(item => item.classList.toggle("selected", item === actor));
+        readout.innerHTML = "ENTITY / <strong>" + actor.dataset.id + "</strong> &nbsp; POSITION / synthetic fixture · shared spatial frame";
+      }
+      actors.forEach(actor => {
+        actor.addEventListener("click", () => selectActor(actor));
+        actor.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectActor(actor);
+          }
+        });
+      });
+      updateTime();
+      updateEvidence();
+    })();
+  </script>
+</body>
+</html>

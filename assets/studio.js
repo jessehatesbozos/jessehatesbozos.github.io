@@ -190,7 +190,7 @@
           brief || '(Please attach or paste your specification here.)',
         ].join('\n'),
       );
-      window.location.href = `mailto:jessmichaelwilson@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:jesse@paeio.com?subject=${subject}&body=${body}`;
     });
   }
 })();

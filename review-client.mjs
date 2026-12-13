@@ -1,0 +1,3 @@
+// In-memory per page, never shared via cookies, localStorage, URLs or default headers.
+const session=fetch(new URL('./review-session',import.meta.url),{method:'POST',headers:{'X-Review-Open':'1'},cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('Unable to open isolated review');return (await r.json()).key;});
+export async function reviewFetch(endpoint,init={}){if(!['state','command','equipment-review'].includes(endpoint))throw Error('Invalid review endpoint');return fetch(new URL('./'+endpoint,import.meta.url),{...init,cache:'no-store',headers:{...init.headers,'X-Wing-Review':await session}});}

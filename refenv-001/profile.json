@@ -1,0 +1,47 @@
+{
+  "schema": "paeio.reference-environment/1",
+  "id": "PAEIO-REFENV-001",
+  "profileRevision": "0.1.0",
+  "scope": "SYNTHETIC_QUALIFICATION_ONLY",
+  "runtime": {
+    "commit": "7783fe85e0efa2e5e1274f81d21cd2fcae8cb0c6",
+    "compositeSha256": "05bad2057dcb85b230498853928ceba84c6f68ad06a3fd87cb81975f4510b4b9",
+    "node": "v24.22.3",
+    "outputDigest": "17adf535f05488cec4752690a44e487a716b80cc810a4e02ed82ed19aa034c48",
+    "sourceDigest": "f87f37721bf6d8360eb1c0933e56a59b427f7260d32e55c46f6997158652ba03"
+  },
+  "components": {
+    "programme1": { "scope": "STATEFUL_WORKSTATION_AND_REVIEW", "owner": "Programme 1" },
+    "programme2": { "adapterCommit": "3b1ff7fd9e7b952b62c974f4c5be1735ee2508e9", "evidenceCommit": "7349275cea7dbe7a5a9aca0c8d2e1295a08ac477", "scope": "READ_ONLY_COGNITIVE_ADAPTER", "owner": "Programme 2" },
+    "spatial": { "commit": "0b576381649d79f7606ddc7c843ae4bb4bd50c68", "scope": "SOURCE_ASSETS_AND_PRESENTATION", "owner": "Sculta spatial production" }
+  },
+  "spatial": {
+    "testRegistration": {
+      "class": "SYNTHETIC_TEST_DATUM_ONLY",
+      "crs": "WGS84",
+      "headingDegrees": 27,
+      "origin": { "latitude": 0, "longitude": 0, "altitude": 0 },
+      "maxRoundTripErrorMetres": 0.000001
+    },
+    "wingFrameId": "paeio-wing-local-v1",
+    "siteRegistration": "UNQUALIFIED",
+    "mapToSceneContinuity": "UNQUALIFIED"
+  },
+  "time": {
+    "clockDomain": "PX18_SIMULATION_ELAPSED_MS",
+    "unit": "ms",
+    "utcMapping": null,
+    "scenarioEpochMapping": null,
+    "worldMs": 28000,
+    "asOfMs": [20000, 28000]
+  },
+  "equipment": {
+    "status": "UNQUALIFIED",
+    "forecastDisplay": "ABSTAIN",
+    "knownSubjects": ["equip-hvac-wing-a", "equip-hvac-wing-b", "equip-plenum-main"],
+    "approvedBinding": null,
+    "measurementUnit": null,
+    "approvedTemporalMapping": null,
+    "admittedForecastSource": null
+  }
+}

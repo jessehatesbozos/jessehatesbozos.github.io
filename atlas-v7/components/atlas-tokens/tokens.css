@@ -1,0 +1,61 @@
+/* paeio :: Scientific Atlas design tokens · atlas-tokens/1
+   Values are the approved V6 baseline (artifact version 1796863973-3571). Semantic names are the contract;
+   hex values may be re-themed without touching components. No data dependencies.
+
+   Colour carries exactly one meaning each:
+     ink        primary information and active controls
+     structure  records, structure, modelled coverage (slate)
+     evidence   observations, provisional states, synthetic/rendered marking (amber)
+     critical   critical exceptions and significant gaps (coral)
+     select     selection and keyboard focus only (ice) — never used for data
+*/
+:root {
+  /* surfaces */
+  --atl-bg: #121417;
+  --atl-surface: #1a1d21;
+  --atl-surface-2: #22262c;
+  --atl-stage: #15181b;
+  --atl-glass: rgba(15, 19, 25, .76);
+  --atl-glass-blur: blur(14px) saturate(1.1);
+
+  /* lines */
+  --atl-line: #363c44;
+  --atl-line-2: #272c32;
+  --atl-hair: rgba(220, 228, 237, .08);
+
+  /* text */
+  --atl-ink: #dce4ed;
+  --atl-muted: #a3adb8;
+  --atl-dim: #75808c;
+  --atl-faint: #4a535d;
+
+  /* semantic */
+  --atl-structure: #7891a9;
+  --atl-evidence: #d6ab57;
+  --atl-critical: #e15d5d;
+  --atl-select: #7fd4e6;
+  --atl-critical-wash: rgba(225, 93, 93, .08);
+  --atl-evidence-wash: rgba(214, 171, 87, .14);
+
+  /* type families */
+  --atl-font-display: 'Aldrich', 'Orbitron', 'Eurostile', var(--atl-font-sans);
+  --atl-font-sans: "Myriad Pro", "Myriad Set Pro", Myriad, "Source Sans 3", system-ui, sans-serif;
+  --atl-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* type scale (px) — roles, not sizes, are the contract */
+  --atl-size-hero: 40px;     /* viewport title */
+  --atl-size-figure: 30px;   /* headline figure */
+  --atl-size-title: 15px;    /* panel / dossier title */
+  --atl-size-heading: 14px;  /* card heading */
+  --atl-size-body: 13px;
+  --atl-size-small: 12px;
+  --atl-size-label: 9.5px;   /* mono uppercase labels */
+  --atl-size-notation: 9px;  /* mono namespaces, time qualifiers, tags */
+  --atl-track-label: .12em;
+  --atl-track-notation: .08em;
+
+  /* geometry */
+  --atl-gap: 14px;
+  --atl-radius: 0;           /* Technical Editorial: square corners throughout */
+  --atl-stroke: 1px;
+}

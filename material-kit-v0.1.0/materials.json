@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "description": "Original procedural test materials; not scanned or photorealism-qualified.",
+  "materials": {
+    "cloth-slate": {
+      "baseColor": "assets/cloth-slate/basecolor.png",
+      "normal": "assets/cloth-slate/normal.png",
+      "orm": "assets/cloth-slate/orm.png",
+      "normalScale": 0.85,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    "cloth-navy": {
+      "baseColor": "assets/cloth-navy/basecolor.png",
+      "normal": "assets/cloth-navy/normal.png",
+      "orm": "assets/cloth-navy/orm.png",
+      "normalScale": 0.85,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    "concrete": {
+      "baseColor": "assets/concrete/basecolor.png",
+      "normal": "assets/concrete/normal.png",
+      "orm": "assets/concrete/orm.png",
+      "normalScale": 0.65,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    "painted-steel": {
+      "baseColor": "assets/painted-steel/basecolor.png",
+      "normal": "assets/painted-steel/normal.png",
+      "orm": "assets/painted-steel/orm.png",
+      "normalScale": 0.65,
+      "repeat": [
+        1,
+        1
+      ]
+    },
+    "brushed-metal": {
+      "baseColor": "assets/brushed-metal/basecolor.png",
+      "normal": "assets/brushed-metal/normal.png",
+      "orm": "assets/brushed-metal/orm.png",
+      "normalScale": 0.65,
+      "repeat": [
+        1,
+        1
+      ]
+    }
+  }
+}

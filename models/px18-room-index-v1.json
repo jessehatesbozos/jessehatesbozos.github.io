@@ -1,0 +1,3016 @@
+{
+  "schema": "paeio.room-index/1",
+  "indexId": "px18-room-index-v1",
+  "frameId": "paeio-wing-local-v1",
+  "units": "metres",
+  "axes": {
+    "x": "east/across-wing",
+    "y": "up",
+    "z": "south/along-wing"
+  },
+  "dataOrigin": "SYNTHETIC",
+  "geometryClass": "SYNTHETIC_DERIVED",
+  "geometryClasses": {
+    "MEASURED": "Real-world survey or capture. None present in this index.",
+    "SYNTHETIC_DERIVED": "Bounds measured from an existing synthetic asset (px18-wing-v1.glb) and its runtime contact surfaces.",
+    "SYNTHETIC_AUTHORED": "Hand-authored synthetic geometry. None present in this index."
+  },
+  "registration": "SYNTHETIC_LOCAL_ONLY",
+  "disclaimer": "Representative synthetic wing. Not a reconstruction of HMP High Down or any operational establishment. No controlled-access arrangements are indexed.",
+  "source": {
+    "asset": "px18-wing-v1.glb",
+    "sha256": "2817783cbc40a749db7e4f2d35e5be66b1a24f1b81d75777f6efe82109fb8603",
+    "bytes": 7755724,
+    "doorsRead": 70
+  },
+  "template": {
+    "templateId": "arch02-galleried-wing-v1",
+    "storeys": 3,
+    "note": "arch02 template and px18-wing-v1.glb disagree (storeys, bay count, service layout); overlaps below record the drift and are not a correspondence."
+  },
+  "excluded": [
+    {
+      "what": "L3 visual-only storey (createHighDownL3Group)",
+      "reason": "VISUAL_ONLY, zero simulation anchors; indexing it would imply occupiable space."
+    },
+    {
+      "what": "Gate hub and its doors",
+      "reason": "Controlled-access arrangements are out of scope for the synthetic template."
+    }
+  ],
+  "measured": {
+    "sourceToWingDz": -26.5,
+    "storeyDy": 3,
+    "clearH": 2.75,
+    "xFront": 3.5,
+    "xBack": 6.7,
+    "bay": 2.5,
+    "bay0": 9.1,
+    "bayClear": 2.3,
+    "bays": 15,
+    "southZ0": 0.3,
+    "southZ1": 8.9,
+    "southEastSplitZ0": 4.5,
+    "southEastSplitZ1": 4.7,
+    "northZ0": 46.6,
+    "northZ1": 52.2,
+    "atriumHalf": 3.3,
+    "voidHalf": 1.73,
+    "landingZ0": 3.7,
+    "landingZ1": 51.8
+  },
+  "rooms": [
+    {
+      "roomId": "A-1-01",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 0,
+      "label": "Room A-1-01",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-01",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          -17.4
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          -15.1
+        ]
+      },
+      "node": "ROOM_A_1_01",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-west-healthcare-2",
+          "function": "healthcare",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        -16.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-02",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 1,
+      "label": "Room A-1-02",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-02",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          -14.9
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          -12.6
+        ]
+      },
+      "node": "ROOM_A_1_02",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-west-administration-3",
+          "function": "administration",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        -13.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-03",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 2,
+      "label": "Room A-1-03",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-03",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          -12.4
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          -10.1
+        ]
+      },
+      "node": "ROOM_A_1_03",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-west-administration-3",
+          "function": "administration",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        -11.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-04",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 3,
+      "label": "Room A-1-04",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-04",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          -9.9
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          -7.6
+        ]
+      },
+      "node": "ROOM_A_1_04",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-west-administration-4",
+          "function": "administration",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        -8.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-05",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 4,
+      "label": "Room A-1-05",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-05",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          -7.4
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          -5.1
+        ]
+      },
+      "node": "ROOM_A_1_05",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-west-cleaning-5",
+          "function": "cleaning",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        -6.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-06",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 5,
+      "label": "Room A-1-06",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-06",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          -4.9
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          -2.6
+        ]
+      },
+      "node": "ROOM_A_1_06",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-001",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        -3.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-07",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 6,
+      "label": "Room A-1-07",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-07",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          -2.4
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          -0.1
+        ]
+      },
+      "node": "ROOM_A_1_07",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-002",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        -1.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-08",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 7,
+      "label": "Room A-1-08",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-08",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          0.1
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          2.4
+        ]
+      },
+      "node": "ROOM_A_1_08",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-003",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        1.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-09",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 8,
+      "label": "Room A-1-09",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-09",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          2.6
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          4.9
+        ]
+      },
+      "node": "ROOM_A_1_09",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-004",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        3.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-10",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 9,
+      "label": "Room A-1-10",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-10",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          5.1
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          7.4
+        ]
+      },
+      "node": "ROOM_A_1_10",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-005",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        6.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-11",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 10,
+      "label": "Room A-1-11",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-11",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          7.6
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          9.9
+        ]
+      },
+      "node": "ROOM_A_1_11",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-006",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        8.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-12",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 11,
+      "label": "Room A-1-12",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-12",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          10.1
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          12.4
+        ]
+      },
+      "node": "ROOM_A_1_12",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-007",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        11.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-13",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 12,
+      "label": "Room A-1-13",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-13",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          12.6
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          14.9
+        ]
+      },
+      "node": "ROOM_A_1_13",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-008",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        13.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-14",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 13,
+      "label": "Room A-1-14",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-14",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          15.1
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          17.4
+        ]
+      },
+      "node": "ROOM_A_1_14",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-009",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        16.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-15",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "bay": 14,
+      "label": "Room A-1-15",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-15",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          17.6
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          19.9
+        ]
+      },
+      "node": "ROOM_A_1_15",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-010",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        18.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-R-SERVERY",
+      "kind": "service",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "label": "servery",
+      "function": "catering",
+      "functionBasis": "door label DOOR_A-1-R-SERVERY",
+      "doorNode": "DOOR_A-1-R-SERVERY",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          -26.2
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          -17.6
+        ]
+      },
+      "node": "ROOM_A_1_R_SERVERY",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-west-healthcare-1",
+          "function": "healthcare",
+          "fraction": 0.527
+        },
+        {
+          "spaceId": "l1-west-healthcare-2",
+          "function": "healthcare",
+          "fraction": 0.253
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        -21.9
+      ],
+      "areaM2": 27.52,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-R-LAUNDRY-FW",
+      "kind": "service",
+      "storey": 0,
+      "level": "L1",
+      "side": "west",
+      "label": "laundry fw",
+      "function": "unmapped",
+      "functionBasis": "door label DOOR_A-1-R-LAUNDRY-FW",
+      "doorNode": "DOOR_A-1-R-LAUNDRY-FW",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          0,
+          20.1
+        ],
+        "max": [
+          -3.5,
+          2.75,
+          25.7
+        ]
+      },
+      "node": "ROOM_A_1_R_LAUNDRY_FW",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-012",
+          "function": "residential",
+          "fraction": 0.405
+        },
+        {
+          "spaceId": "cell-011",
+          "function": "residential",
+          "fraction": 0.388
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        1.375,
+        22.9
+      ],
+      "areaM2": 17.92,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-30",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 0,
+      "label": "Room A-1-30",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-30",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          -17.4
+        ],
+        "max": [
+          6.7,
+          2.75,
+          -15.1
+        ]
+      },
+      "node": "ROOM_A_1_30",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-east-catering-2",
+          "function": "catering",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        -16.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-29",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 1,
+      "label": "Room A-1-29",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-29",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          -14.9
+        ],
+        "max": [
+          6.7,
+          2.75,
+          -12.6
+        ]
+      },
+      "node": "ROOM_A_1_29",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-east-catering-2",
+          "function": "catering",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        -13.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-28",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 2,
+      "label": "Room A-1-28",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-28",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          -12.4
+        ],
+        "max": [
+          6.7,
+          2.75,
+          -10.1
+        ]
+      },
+      "node": "ROOM_A_1_28",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-east-hygiene-3",
+          "function": "hygiene",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        -11.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-27",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 3,
+      "label": "Room A-1-27",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-27",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          -9.9
+        ],
+        "max": [
+          6.7,
+          2.75,
+          -7.6
+        ]
+      },
+      "node": "ROOM_A_1_27",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-east-hygiene-3",
+          "function": "hygiene",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        -8.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-26",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 4,
+      "label": "Room A-1-26",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-26",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          -7.4
+        ],
+        "max": [
+          6.7,
+          2.75,
+          -5.1
+        ]
+      },
+      "node": "ROOM_A_1_26",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-east-recreation-4",
+          "function": "recreation",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        -6.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-25",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 5,
+      "label": "Room A-1-25",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-25",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          -4.9
+        ],
+        "max": [
+          6.7,
+          2.75,
+          -2.6
+        ]
+      },
+      "node": "ROOM_A_1_25",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-east-recreation-4",
+          "function": "recreation",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        -3.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-24",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 6,
+      "label": "Room A-1-24",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-24",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          -2.4
+        ],
+        "max": [
+          6.7,
+          2.75,
+          -0.1
+        ]
+      },
+      "node": "ROOM_A_1_24",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-east-cleaning-5",
+          "function": "cleaning",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        -1.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-23",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 7,
+      "label": "Room A-1-23",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-23",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          0.1
+        ],
+        "max": [
+          6.7,
+          2.75,
+          2.4
+        ]
+      },
+      "node": "ROOM_A_1_23",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-013",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        1.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-22",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 8,
+      "label": "Room A-1-22",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-22",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          2.6
+        ],
+        "max": [
+          6.7,
+          2.75,
+          4.9
+        ]
+      },
+      "node": "ROOM_A_1_22",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-014",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        3.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-21",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 9,
+      "label": "Room A-1-21",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-21",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          5.1
+        ],
+        "max": [
+          6.7,
+          2.75,
+          7.4
+        ]
+      },
+      "node": "ROOM_A_1_21",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-015",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        6.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-20",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 10,
+      "label": "Room A-1-20",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-20",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          7.6
+        ],
+        "max": [
+          6.7,
+          2.75,
+          9.9
+        ]
+      },
+      "node": "ROOM_A_1_20",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-016",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        8.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-19",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 11,
+      "label": "Room A-1-19",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-19",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          10.1
+        ],
+        "max": [
+          6.7,
+          2.75,
+          12.4
+        ]
+      },
+      "node": "ROOM_A_1_19",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-017",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        11.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-18",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 12,
+      "label": "Room A-1-18",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-18",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          12.6
+        ],
+        "max": [
+          6.7,
+          2.75,
+          14.9
+        ]
+      },
+      "node": "ROOM_A_1_18",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-018",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        13.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-17",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 13,
+      "label": "Room A-1-17",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-17",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          15.1
+        ],
+        "max": [
+          6.7,
+          2.75,
+          17.4
+        ]
+      },
+      "node": "ROOM_A_1_17",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-019",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        16.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-16",
+      "kind": "cell",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "bay": 14,
+      "label": "Room A-1-16",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-1-16",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          17.6
+        ],
+        "max": [
+          6.7,
+          2.75,
+          19.9
+        ]
+      },
+      "node": "ROOM_A_1_16",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-020",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        18.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-R-OFFICE",
+      "kind": "service",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "label": "office",
+      "function": "administration",
+      "functionBasis": "door label DOOR_A-1-R-OFFICE",
+      "doorNode": "DOOR_A-1-R-OFFICE",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          -26.2
+        ],
+        "max": [
+          6.7,
+          2.75,
+          -22
+        ]
+      },
+      "node": "ROOM_A_1_R_OFFICE",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-east-catering-1",
+          "function": "catering",
+          "fraction": 0.647
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        -24.1
+      ],
+      "areaM2": 13.44,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-R-INTERVIEW",
+      "kind": "service",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "label": "interview",
+      "function": "administration",
+      "functionBasis": "door label DOOR_A-1-R-INTERVIEW",
+      "doorNode": "DOOR_A-1-R-INTERVIEW",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          -21.8
+        ],
+        "max": [
+          6.7,
+          2.75,
+          -17.6
+        ]
+      },
+      "node": "ROOM_A_1_R_INTERVIEW",
+      "templateOverlap": [
+        {
+          "spaceId": "l1-east-catering-1",
+          "function": "catering",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        -19.7
+      ],
+      "areaM2": 13.44,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-R-STORE-FE",
+      "kind": "service",
+      "storey": 0,
+      "level": "L1",
+      "side": "east",
+      "label": "store fe",
+      "function": "unmapped",
+      "functionBasis": "door label DOOR_A-1-R-STORE-FE",
+      "doorNode": "DOOR_A-1-R-STORE-FE",
+      "boundsWing": {
+        "min": [
+          3.5,
+          0,
+          20.1
+        ],
+        "max": [
+          6.7,
+          2.75,
+          25.7
+        ]
+      },
+      "node": "ROOM_A_1_R_STORE_FE",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-022",
+          "function": "residential",
+          "fraction": 0.405
+        },
+        {
+          "spaceId": "cell-021",
+          "function": "residential",
+          "fraction": 0.388
+        }
+      ],
+      "centreWing": [
+        5.1,
+        1.375,
+        22.9
+      ],
+      "areaM2": 17.92,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-01",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 0,
+      "label": "Room A-2-01",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-01",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          -17.4
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          -15.1
+        ]
+      },
+      "node": "ROOM_A_2_01",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-025",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        -16.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-02",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 1,
+      "label": "Room A-2-02",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-02",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          -14.9
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          -12.6
+        ]
+      },
+      "node": "ROOM_A_2_02",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-026",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        -13.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-03",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 2,
+      "label": "Room A-2-03",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-03",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          -12.4
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          -10.1
+        ]
+      },
+      "node": "ROOM_A_2_03",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-027",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        -11.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-04",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 3,
+      "label": "Room A-2-04",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-04",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          -9.9
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          -7.6
+        ]
+      },
+      "node": "ROOM_A_2_04",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-028",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        -8.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-05",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 4,
+      "label": "Room A-2-05",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-05",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          -7.4
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          -5.1
+        ]
+      },
+      "node": "ROOM_A_2_05",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-029",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        -6.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-06",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 5,
+      "label": "Room A-2-06",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-06",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          -4.9
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          -2.6
+        ]
+      },
+      "node": "ROOM_A_2_06",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-030",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        -3.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-07",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 6,
+      "label": "Room A-2-07",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-07",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          -2.4
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          -0.1
+        ]
+      },
+      "node": "ROOM_A_2_07",
+      "templateOverlap": [
+        {
+          "spaceId": "l2-west-hygiene-9",
+          "function": "hygiene",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        -1.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-08",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 7,
+      "label": "Room A-2-08",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-08",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          0.1
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          2.4
+        ]
+      },
+      "node": "ROOM_A_2_08",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-031",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        1.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-09",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 8,
+      "label": "Room A-2-09",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-09",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          2.6
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          4.9
+        ]
+      },
+      "node": "ROOM_A_2_09",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-032",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        3.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-10",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 9,
+      "label": "Room A-2-10",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-10",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          5.1
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          7.4
+        ]
+      },
+      "node": "ROOM_A_2_10",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-033",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        6.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-11",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 10,
+      "label": "Room A-2-11",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-11",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          7.6
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          9.9
+        ]
+      },
+      "node": "ROOM_A_2_11",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-034",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        8.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-12",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 11,
+      "label": "Room A-2-12",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-12",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          10.1
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          12.4
+        ]
+      },
+      "node": "ROOM_A_2_12",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-035",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        11.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-13",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 12,
+      "label": "Room A-2-13",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-13",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          12.6
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          14.9
+        ]
+      },
+      "node": "ROOM_A_2_13",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-036",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        13.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-14",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 13,
+      "label": "Room A-2-14",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-14",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          15.1
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          17.4
+        ]
+      },
+      "node": "ROOM_A_2_14",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-037",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        16.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-15",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "bay": 14,
+      "label": "Room A-2-15",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-15",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          17.6
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          19.9
+        ]
+      },
+      "node": "ROOM_A_2_15",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-038",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        18.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-R-SHOWERS",
+      "kind": "service",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "label": "showers",
+      "function": "hygiene",
+      "functionBasis": "door label DOOR_A-2-R-SHOWERS",
+      "doorNode": "DOOR_A-2-R-SHOWERS",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          -26.2
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          -17.6
+        ]
+      },
+      "node": "ROOM_A_2_R_SHOWERS",
+      "templateOverlap": [
+        {
+          "spaceId": "l2-west-cleaning",
+          "function": "cleaning",
+          "fraction": 0.263
+        },
+        {
+          "spaceId": "cell-023",
+          "function": "residential",
+          "fraction": 0.263
+        },
+        {
+          "spaceId": "cell-024",
+          "function": "residential",
+          "fraction": 0.253
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        -21.9
+      ],
+      "areaM2": 27.52,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-R-STORE-FW",
+      "kind": "service",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "label": "store fw",
+      "function": "unmapped",
+      "functionBasis": "door label DOOR_A-2-R-STORE-FW",
+      "doorNode": "DOOR_A-2-R-STORE-FW",
+      "boundsWing": {
+        "min": [
+          -6.7,
+          3,
+          20.1
+        ],
+        "max": [
+          -3.5,
+          5.75,
+          25.7
+        ]
+      },
+      "node": "ROOM_A_2_R_STORE_FW",
+      "templateOverlap": [
+        {
+          "spaceId": "l2-west-hygiene-19",
+          "function": "hygiene",
+          "fraction": 0.405
+        },
+        {
+          "spaceId": "cell-039",
+          "function": "residential",
+          "fraction": 0.388
+        }
+      ],
+      "centreWing": [
+        -5.1,
+        4.375,
+        22.9
+      ],
+      "areaM2": 17.92,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-30",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 0,
+      "label": "Room A-2-30",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-30",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          -17.4
+        ],
+        "max": [
+          6.7,
+          5.75,
+          -15.1
+        ]
+      },
+      "node": "ROOM_A_2_30",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-043",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        -16.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-29",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 1,
+      "label": "Room A-2-29",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-29",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          -14.9
+        ],
+        "max": [
+          6.7,
+          5.75,
+          -12.6
+        ]
+      },
+      "node": "ROOM_A_2_29",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-044",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        -13.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-28",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 2,
+      "label": "Room A-2-28",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-28",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          -12.4
+        ],
+        "max": [
+          6.7,
+          5.75,
+          -10.1
+        ]
+      },
+      "node": "ROOM_A_2_28",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-045",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        -11.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-27",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 3,
+      "label": "Room A-2-27",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-27",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          -9.9
+        ],
+        "max": [
+          6.7,
+          5.75,
+          -7.6
+        ]
+      },
+      "node": "ROOM_A_2_27",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-046",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        -8.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-26",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 4,
+      "label": "Room A-2-26",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-26",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          -7.4
+        ],
+        "max": [
+          6.7,
+          5.75,
+          -5.1
+        ]
+      },
+      "node": "ROOM_A_2_26",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-047",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        -6.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-25",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 5,
+      "label": "Room A-2-25",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-25",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          -4.9
+        ],
+        "max": [
+          6.7,
+          5.75,
+          -2.6
+        ]
+      },
+      "node": "ROOM_A_2_25",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-048",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        -3.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-24",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 6,
+      "label": "Room A-2-24",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-24",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          -2.4
+        ],
+        "max": [
+          6.7,
+          5.75,
+          -0.1
+        ]
+      },
+      "node": "ROOM_A_2_24",
+      "templateOverlap": [
+        {
+          "spaceId": "l2-east-hygiene-9",
+          "function": "hygiene",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        -1.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-23",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 7,
+      "label": "Room A-2-23",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-23",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          0.1
+        ],
+        "max": [
+          6.7,
+          5.75,
+          2.4
+        ]
+      },
+      "node": "ROOM_A_2_23",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-049",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        1.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-22",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 8,
+      "label": "Room A-2-22",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-22",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          2.6
+        ],
+        "max": [
+          6.7,
+          5.75,
+          4.9
+        ]
+      },
+      "node": "ROOM_A_2_22",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-050",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        3.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-21",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 9,
+      "label": "Room A-2-21",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-21",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          5.1
+        ],
+        "max": [
+          6.7,
+          5.75,
+          7.4
+        ]
+      },
+      "node": "ROOM_A_2_21",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-051",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        6.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-20",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 10,
+      "label": "Room A-2-20",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-20",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          7.6
+        ],
+        "max": [
+          6.7,
+          5.75,
+          9.9
+        ]
+      },
+      "node": "ROOM_A_2_20",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-052",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        8.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-19",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 11,
+      "label": "Room A-2-19",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-19",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          10.1
+        ],
+        "max": [
+          6.7,
+          5.75,
+          12.4
+        ]
+      },
+      "node": "ROOM_A_2_19",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-053",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        11.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-18",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 12,
+      "label": "Room A-2-18",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-18",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          12.6
+        ],
+        "max": [
+          6.7,
+          5.75,
+          14.9
+        ]
+      },
+      "node": "ROOM_A_2_18",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-054",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        13.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-17",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 13,
+      "label": "Room A-2-17",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-17",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          15.1
+        ],
+        "max": [
+          6.7,
+          5.75,
+          17.4
+        ]
+      },
+      "node": "ROOM_A_2_17",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-055",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        16.25
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-16",
+      "kind": "cell",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "bay": 14,
+      "label": "Room A-2-16",
+      "function": "residential",
+      "functionBasis": "cell bay geometry",
+      "doorNode": "DOOR_A-2-16",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          17.6
+        ],
+        "max": [
+          6.7,
+          5.75,
+          19.9
+        ]
+      },
+      "node": "ROOM_A_2_16",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-056",
+          "function": "residential",
+          "fraction": 0.906
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        18.75
+      ],
+      "areaM2": 7.36,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-R-KITSTORE",
+      "kind": "service",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "label": "kitstore",
+      "function": "unmapped",
+      "functionBasis": "door label DOOR_A-2-R-KITSTORE",
+      "doorNode": "DOOR_A-2-R-KITSTORE",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          -26.2
+        ],
+        "max": [
+          6.7,
+          5.75,
+          -22
+        ]
+      },
+      "node": "ROOM_A_2_R_KITSTORE",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-040",
+          "function": "residential",
+          "fraction": 0.539
+        },
+        {
+          "spaceId": "cell-041",
+          "function": "residential",
+          "fraction": 0.108
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        -24.1
+      ],
+      "areaM2": 13.44,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-R-ACTIVITY",
+      "kind": "service",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "label": "activity",
+      "function": "recreation",
+      "functionBasis": "door label DOOR_A-2-R-ACTIVITY",
+      "doorNode": "DOOR_A-2-R-ACTIVITY",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          -21.8
+        ],
+        "max": [
+          6.7,
+          5.75,
+          -17.6
+        ]
+      },
+      "node": "ROOM_A_2_R_ACTIVITY",
+      "templateOverlap": [
+        {
+          "spaceId": "cell-042",
+          "function": "residential",
+          "fraction": 0.518
+        },
+        {
+          "spaceId": "cell-041",
+          "function": "residential",
+          "fraction": 0.388
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        -19.7
+      ],
+      "areaM2": 13.44,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-R-SERVICES-FE",
+      "kind": "service",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "label": "services fe",
+      "function": "unmapped",
+      "functionBasis": "door label DOOR_A-2-R-SERVICES-FE",
+      "doorNode": "DOOR_A-2-R-SERVICES-FE",
+      "boundsWing": {
+        "min": [
+          3.5,
+          3,
+          20.1
+        ],
+        "max": [
+          6.7,
+          5.75,
+          25.7
+        ]
+      },
+      "node": "ROOM_A_2_R_SERVICES_FE",
+      "templateOverlap": [
+        {
+          "spaceId": "l2-east-hygiene-19",
+          "function": "hygiene",
+          "fraction": 0.405
+        },
+        {
+          "spaceId": "cell-057",
+          "function": "residential",
+          "fraction": 0.388
+        }
+      ],
+      "centreWing": [
+        5.1,
+        4.375,
+        22.9
+      ],
+      "areaM2": 17.92,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-1-ASSOCIATION",
+      "kind": "open",
+      "storey": 0,
+      "level": "L1",
+      "side": "centre",
+      "label": "association floor",
+      "function": "recreation",
+      "functionBasis": "runtime ground-floor contact surface",
+      "doorNode": null,
+      "boundsWing": {
+        "min": [
+          -3.3,
+          0,
+          -26.2
+        ],
+        "max": [
+          3.3,
+          2.75,
+          25.7
+        ]
+      },
+      "node": "ROOM_A_1_ASSOCIATION",
+      "templateOverlap": [
+        {
+          "spaceId": "atrium-association",
+          "function": "recreation",
+          "fraction": 0.963
+        }
+      ],
+      "centreWing": [
+        0,
+        1.375,
+        -0.25
+      ],
+      "areaM2": 342.54,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-LANDING-W",
+      "kind": "open",
+      "storey": 1,
+      "level": "L2",
+      "side": "west",
+      "label": "L2 landing west",
+      "function": "circulation",
+      "functionBasis": "runtime gallery contact surface",
+      "doorNode": null,
+      "boundsWing": {
+        "min": [
+          -3.3,
+          3,
+          -22.8
+        ],
+        "max": [
+          -1.73,
+          5.75,
+          25.3
+        ]
+      },
+      "node": "ROOM_A_2_LANDING_W",
+      "templateOverlap": [
+        {
+          "spaceId": "l2-landing-west",
+          "function": "circulation",
+          "fraction": 0.994
+        }
+      ],
+      "centreWing": [
+        -2.515,
+        4.375,
+        1.25
+      ],
+      "areaM2": 75.517,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    },
+    {
+      "roomId": "A-2-LANDING-E",
+      "kind": "open",
+      "storey": 1,
+      "level": "L2",
+      "side": "east",
+      "label": "L2 landing east",
+      "function": "circulation",
+      "functionBasis": "runtime gallery contact surface",
+      "doorNode": null,
+      "boundsWing": {
+        "min": [
+          1.73,
+          3,
+          -22.8
+        ],
+        "max": [
+          3.3,
+          5.75,
+          25.3
+        ]
+      },
+      "node": "ROOM_A_2_LANDING_E",
+      "templateOverlap": [
+        {
+          "spaceId": "l2-landing-east",
+          "function": "circulation",
+          "fraction": 0.994
+        }
+      ],
+      "centreWing": [
+        2.515,
+        4.375,
+        1.25
+      ],
+      "areaM2": 75.517,
+      "dataOrigin": "SYNTHETIC",
+      "geometryClass": "SYNTHETIC_DERIVED"
+    }
+  ]
+}

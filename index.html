@@ -744,4 +744,37 @@ if(new URLSearchParams(location.search).get('materialKit')!=='0' && visual?.getS
 window.livingWing={materialLab,spatialState,characters,environment,getVisualStatus,getSnapshot:()=>snapshot,command,setView,select,focusSelected,inspector,cam,camera,setMode,setTab,setInspector,get arch(){return arch;},get view(){return view;},intel:{getPerson:id=>buildPersonIntelligence(id??selected,snapshot,arch?.template?.binding??null),getGraph:id=>buildRelationshipGraph(id??selected,snapshot,arch?.template?.binding??null),getMatrix:()=>buildWingMatrix(snapshot,arch?.template?.binding??null),openMatrix,closeMatrix,setRelView:v=>{relView=v;renderSelection(true);}}};
 const fillR=()=>{for(const i of document.querySelectorAll('.timeline input[type=range]'))i.style.setProperty('--p',(i.value/i.max*100)+'%');};setInterval(fillR,200);
 </script><script type="module" src="./unified-shell.mjs"></script><script type="module" src="./fractal-nav.mjs"></script><script type="module" src="./atlas-stage.mjs"></script>
+<style id="phone-layer">
+@media (max-width:700px){
+  #left,#right,#fn-nav{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:108px!important;width:auto!important;max-height:46dvh!important;overflow:auto!important;z-index:30!important;border-radius:10px!important}
+  #fn-nav{display:none!important}
+  body.nav-open #fn-nav{display:block!important}
+  #reopen-inspector,#phone-nav-btn{position:fixed!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 60px)!important;z-index:31!important;min-height:36px;padding:0 14px}
+  #reopen-inspector{right:8px!important}
+  #phone-nav-btn{left:8px;background:rgba(8,12,20,.85);color:#eef3f6;border:1px solid #50647a;border-radius:2px}
+  body:not(.collapsed-left):not(.collapsed-right) #right{display:none!important}
+  #temporal-events,#semantic-zoom{display:none!important}
+  #timeline-toggle{background:rgba(8,12,20,.9)!important;border:1px solid #50647a!important;color:#eef3f6!important;z-index:32!important;min-height:32px}
+  #bot{max-height:46dvh;overflow:auto}
+  #bot:not(.collapsed){left:8px!important;right:8px!important;bottom:8px!important;width:auto!important}
+  body:has(#bot:not(.collapsed)) :is(#phone-nav-btn,#reopen-inspector){display:none!important}
+  #bot.collapsed{left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;height:44px!important;min-height:0!important;padding:0!important;overflow:visible!important}
+  #bot.collapsed #timeline-toggle{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;top:0!important;right:0!important;bottom:0!important;font-size:14px}
+}
+@media (min-width:701px){#phone-nav-btn{display:none}}
+</style>
+<button id="phone-nav-btn" type="button">Navigation</button>
+<script id="phone-layer-js">
+(()=>{const mq=matchMedia('(max-width:700px)');if(!mq.matches)return;const b=document.body,$=i=>document.getElementById(i);let ready=false,touched=false;
+const showR=()=>{const r=$('reopen-inspector');if(r)r.hidden=false;};
+const keepOne=()=>{if(!ready)return;const L=!b.classList.contains('collapsed-left'),R=!b.classList.contains('collapsed-right');
+ if(L){b.classList.remove('nav-open');if(R){b.classList.add('collapsed-right');showR();}}
+ else if(R){b.classList.remove('nav-open');b.classList.add('collapsed-left');}};
+new MutationObserver(keepOne).observe(b,{attributes:true,attributeFilter:['class']});
+const r0=$('reopen-inspector');if(r0)r0.addEventListener('click',()=>setTimeout(()=>{b.classList.remove('nav-open');b.classList.add('collapsed-left')},0),true);
+$('phone-nav-btn').addEventListener('click',()=>{touched=true;const open=!b.classList.contains('nav-open');b.classList.toggle('nav-open',open);if(open){b.classList.add('collapsed-left','collapsed-right');showR();}});
+addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#rail,#reopen-inspector,#phone-nav-btn'))touched=true;},true);
+const start=()=>{if(touched)return;b.classList.add('collapsed-left','collapsed-right');b.classList.remove('nav-open');showR();const t=$('timeline-toggle');if(t&&t.getAttribute('aria-expanded')!=='false'&&!ready)t.click();ready=true;};
+addEventListener('load',()=>{setTimeout(start,1800);setTimeout(start,5000);});})();
+</script>
 </body></html>

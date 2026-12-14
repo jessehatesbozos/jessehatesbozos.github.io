@@ -90,6 +90,26 @@ body.epistemic-guide-active #scene > :is(#temporal-events, #reopen-inspector, #e
 #epistemic-guide .ge-primary:hover { background: #c1ecd9; }
 #epistemic-guide .ge-primary[aria-disabled="true"] { background: #303935; color: #d1d8d2; cursor: default; }
 #epistemic-guide .ge-close-note { color: var(--ge-muted); font-size: .78rem; }
+#epistemic-guide h1:focus { outline: none !important; }
+#epistemic-guide .ge-brief { margin: -.25rem 0 .75rem; color: var(--ge-muted); font-size: .86rem; line-height: 1.45; max-width: 40ch; }
+#epistemic-guide .ge-brief b { color: var(--ge-ink); font-weight: 600; }
+#epistemic-guide .ge-tl { margin: .9rem 0 1rem; border: 1px solid var(--ge-rule); background: #111517; padding: .6rem .6rem .45rem; }
+#epistemic-guide .ge-tl h3 { margin: 0 0 .35rem; }
+#epistemic-guide .ge-tl svg { display: block; width: 100%; height: auto; overflow: visible; }
+#epistemic-guide .ge-tl svg text { font: 500 9.5px ui-monospace, monospace; fill: var(--ge-muted); }
+#epistemic-guide .ge-tl svg text.lbl { font: 500 10.5px system-ui, sans-serif; fill: var(--ge-ink); }
+#epistemic-guide .ge-tl svg text.dim { fill: #737a74; }
+#epistemic-guide .ge-tl-key { display: flex; flex-wrap: wrap; gap: .2rem .8rem; margin-top: .4rem; color: var(--ge-muted); font: 500 .66rem/1.3 ui-monospace, monospace; }
+#epistemic-guide .ge-tl-key i { display: inline-block; width: .55rem; height: .55rem; margin-right: .3rem; vertical-align: -1px; border-radius: 50%; }
+#epistemic-guide .ge-end { display: flex; gap: .5rem; }
+#epistemic-guide .ge-end button { flex: 1; min-height: 2.6rem; border-radius: 2px; font: 650 .86rem/1.2 system-ui, sans-serif; cursor: pointer; }
+#epistemic-guide .ge-end .ge-replay { background: transparent; color: var(--ge-ink); border: 1px solid #66716b; }
+#epistemic-guide .ge-end .ge-explore { background: var(--ge-mint); color: #10201a; border: 1px solid var(--ge-mint); }
+#ge-scene-note { position: fixed; z-index: 79; left: 1rem; top: 1rem; max-width: min(30rem, calc(100vw - var(--ge-rail) - 2rem));
+  padding: .55rem .75rem; background: #101415d9; backdrop-filter: blur(10px); border: 1px solid #3b4341; border-left: 2px solid #a9decb;
+  color: #e9e5dc; font: 500 .8rem/1.4 system-ui, sans-serif; pointer-events: none; }
+#ge-scene-note b { color: #a9decb; font: 650 .7rem/1 ui-monospace, monospace; letter-spacing: .08em; display: block; margin-bottom: .2rem; }
+@media (max-width: 760px) { #ge-scene-note { left: .5rem; top: .5rem; right: .5rem; max-width: none; font-size: .72rem; padding: .4rem .55rem; } #epistemic-guide .ge-brief { font-size: .74rem; line-height: 1.35; margin-bottom: .35rem; } #epistemic-guide .ge-meta { display: none; } }
 @media (max-width: 760px) {
   body.epistemic-guide-active > #scene { inset: 0 0 var(--ge-sheet) 0; }
   #epistemic-guide { inset: auto 0 0; width: 100%; height: var(--ge-sheet); border-inline-start: 0; border-top: 1px solid #667269; box-shadow: 0 -8px 28px #0006; }
@@ -315,6 +335,89 @@ function renderRecords(model, host, openEffect) {
   return effectSummary;
 }
 
+const SVG = 'http://www.w3.org/2000/svg';
+function svg(tag, attrs = {}, text) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+const ROLE_STYLE = {
+  support: ['#a9decb', 'Independent support'],
+  copy: ['#8d948e', 'Copy · no vote'],
+  annotation: ['#d5c4ef', 'Annotation · no vote'],
+  contradiction: ['#ffd19e', 'Contradiction'],
+};
+/** Draw each admitted record twice on one axis: when it describes (valid time) and when it arrived (receipt). */
+function drawTimeline(host, model, snapshot, phase, seenContradiction) {
+  scrubChildren(host);
+  const world = snapshot.worldTimeMs;
+  const asOf = snapshot.livingWing.knowledgeTimeMs;
+  const rows = [
+    ...model.support.map((r) => [r, 'support']),
+    ...model.copies.map((r) => [r, 'copy']),
+    ...(model.annotation ? [[model.annotation, 'annotation']] : []),
+    ...(model.contradiction ? [[model.contradiction, 'contradiction']] : []),
+  ].sort((a, b) => a[0].receivedTime - b[0].receivedTime);
+  const withdrawn = phase === 'withdrawn' && seenContradiction ? seenContradiction : null;
+  const W = 360, L = 132, R = 14, top = 20, rowH = 19;
+  const n = rows.length + (withdrawn ? 1 : 0);
+  const H = top + n * rowH + 26;
+  const t0 = 8_000, t1 = 32_000;
+  const x = (ms) => L + ((ms - t0) / (t1 - t0)) * (W - L - R);
+  const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img',
+    'aria-label': `Evidence timeline. ${rows.length} records received by AS-OF ${clockTime(asOf)}; world held at ${clockTime(world)}.` });
+  const defs = svg('defs');
+  const pat = svg('pattern', { id: 'ge-hatch', width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+  pat.append(svg('line', { x1: 0, y1: 0, x2: 0, y2: 5, stroke: '#3b4341', 'stroke-width': 2 }));
+  defs.append(pat);
+  root.append(defs);
+  const bottom = top + n * rowH + 4;
+  // Unknown region beyond the cutoff.
+  root.append(svg('rect', { x: x(asOf), y: top - 6, width: Math.max(0, W - R - x(asOf)), height: bottom - top + 6, fill: 'url(#ge-hatch)', opacity: .9 }));
+  if (asOf < t1 - 9000) root.append(svg('text', { x: x(asOf) + 9, y: top + 3, class: 'dim' }, 'not yet received'));
+  // Axis.
+  root.append(svg('line', { x1: L, x2: W - R, y1: bottom, y2: bottom, stroke: '#3b4341' }));
+  for (let t = 10_000; t <= 30_000; t += 5_000) {
+    root.append(svg('line', { x1: x(t), x2: x(t), y1: bottom, y2: bottom + 4, stroke: '#59625c' }));
+    root.append(svg('text', { x: x(t), y: bottom + 14, 'text-anchor': 'middle' }, clockTime(t).slice(3)));
+  }
+  // Clocks.
+  root.append(svg('line', { x1: x(world), x2: x(world), y1: top - 10, y2: bottom, stroke: '#a9decb', 'stroke-width': 1.2, 'stroke-dasharray': '2 2' }));
+  root.append(svg('line', { x1: x(asOf), x2: x(asOf), y1: top - 8, y2: bottom, stroke: '#d5c4ef', 'stroke-width': 1.6 }));
+  if (asOf === world) {
+    root.append(svg('text', { x: x(world), y: top - 11, 'text-anchor': 'end', style: 'fill:#d5c4ef' }, 'AS-OF = WORLD'));
+  } else {
+    root.append(svg('text', { x: x(world), y: top - 11, 'text-anchor': 'middle', style: 'fill:#a9decb' }, 'WORLD'));
+    root.append(svg('text', { x: x(asOf), y: top - 11, 'text-anchor': 'middle', style: 'fill:#d5c4ef' }, 'AS-OF'));
+  }
+  const drawRow = (record, role, i, ghost) => {
+    const y = top + i * rowH + rowH / 2;
+    const [colour] = ROLE_STYLE[role];
+    const [from, to] = record.observedInterval;
+    const g = svg('g', ghost ? { opacity: .38 } : {});
+    g.dataset.guideTimelineRow = ghost ? 'withdrawn' : role;
+    const title = record.measurement.title;
+    const label = ghost ? `${title} (withdrawn)` : title;
+    g.append(svg('text', { x: 0, y: y + 3.5, class: 'lbl' }, label.length > 24 ? label.slice(0, 23) + '…' : label));
+    g.append(svg('line', { x1: x(to), x2: x(record.receivedTime), y1: y, y2: y, stroke: colour, 'stroke-width': 1, 'stroke-dasharray': '1.5 2.5' }));
+    g.append(svg('rect', { x: x(from) - 1.5, y: y - 3.5, width: Math.max(3, x(to) - x(from) + 3), height: 7, fill: 'none', stroke: colour, 'stroke-width': 1.2 }));
+    g.append(svg('circle', { cx: x(record.receivedTime), cy: y, r: 3.6, fill: ghost ? 'none' : colour, stroke: colour }));
+    root.append(g);
+  };
+  rows.forEach(([record, role], i) => drawRow(record, role, i, false));
+  if (withdrawn) drawRow(withdrawn, 'contradiction', rows.length, true);
+  host.append(el('h3', 'Evidence timeline', 'ge-kicker'), root);
+  const key = el('div', undefined, 'ge-tl-key');
+  key.append(el('span', '▭ when it happened'), el('span', '● when it arrived'));
+  for (const role of new Set(rows.map(([, r]) => r))) {
+    const item = el('span', ROLE_STYLE[role][1]);
+    const dot = el('i'); dot.style.background = ROLE_STYLE[role][0];
+    item.prepend(dot); key.append(item);
+  }
+  host.append(key);
+}
+
 function buildGuide() {
   const wrapper = el('aside');
   wrapper.id = 'epistemic-guide';
@@ -341,7 +444,10 @@ function buildGuide() {
     clocks.append(block);
     clockValues.push(value);
   }
-  header.append(topline, title, meta, clocks);
+  const brief = el('p', undefined, 'ge-brief');
+  brief.append('Synthetic case. ', el('b', 'Was an appointment confirmed, or only requested?'),
+    ' Paper records about it arrive late and out of order. The wing is frozen at one moment; only the evidence cutoff moves.');
+  header.append(topline, title, brief, meta, clocks);
 
   const scroll = el('div', undefined, 'ge-scroll');
   scroll.setAttribute('role', 'region');
@@ -368,20 +474,27 @@ function buildGuide() {
   cue.setAttribute('aria-atomic', 'true');
   const records = el('div');
   records.dataset.guideRecords = '';
-  scroll.append(progressLine, rating, claim, votes, cue, records);
+  const timeline = el('section', undefined, 'ge-tl');
+  timeline.dataset.guideTimeline = '';
+  scroll.append(progressLine, rating, claim, votes, cue, timeline, records);
 
   const footer = el('footer', undefined, 'ge-dock');
   const primary = button('Admit later records', 'ge-primary');
   primary.setAttribute('aria-disabled', 'true');
   const note = el('p', 'Continue in the same session with the workstation above.', 'ge-close-note');
   note.hidden = true;
-  footer.append(primary, note);
+  const end = el('div', undefined, 'ge-end');
+  const replay = button('Replay review', 'ge-replay');
+  const explore = button('Explore the wing', 'ge-explore');
+  end.append(replay, explore);
+  end.hidden = true;
+  footer.append(primary, note, end);
   wrapper.append(header, scroll, footer);
   return { wrapper, handoff, title, pause, clockValues, scroll, progressLabel, marks,
-    status, claim, votes, cue, records, primary, note };
+    status, claim, votes, cue, records, primary, note, timeline, end, replay, explore };
 }
 
-export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation }) {
+export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation, onReplay }) {
   const view = document.getElementById('view');
   if (!view || document.getElementById('epistemic-guide')) throw new Error('A single Living Wing scene is required.');
   const before = document.activeElement;
@@ -391,6 +504,12 @@ export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation }
   document.head.append(style);
   document.body.append(ui.wrapper);
   document.body.classList.add(ACTIVE);
+  const sceneNote = el('div');
+  sceneNote.id = 'ge-scene-note';
+  sceneNote.setAttribute('aria-hidden', 'true');
+  sceneNote.append(el('b', 'WORLD HELD · 08:00:28'), 'The wing and everyone in it stay frozen at this moment. Only the evidence cutoff moves.');
+  document.body.append(sceneNote);
+  let seenContradiction = null;
 
   let phase = 'early';
   let inspected = false;
@@ -435,6 +554,7 @@ export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation }
     text(ui.status, 'Unavailable');
     text(ui.cue, message);
     ui.primary.setAttribute('aria-disabled', 'true');
+    scrubChildren(ui.timeline);
   }
 
   function render(openEffect = false) {
@@ -453,7 +573,8 @@ export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation }
     for (const [i, mark] of ui.marks.entries()) mark.classList.toggle('is-reached', i < number);
     const hasAction = Boolean(action);
     ui.primary.hidden = !hasAction;
-    ui.note.hidden = hasAction;
+    ui.note.hidden = true;
+    ui.end.hidden = hasAction;
     text(ui.primary, action);
     if (action === 'Inspect effect') ui.primary.setAttribute('aria-controls', 'epistemic-guide-effect');
     else ui.primary.removeAttribute('aria-controls');
@@ -476,6 +597,8 @@ export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation }
     text(ui.votes, `${model.votes} independent supporting votes`);
     text(ui.cue, BASE_CUES[phase === 'admitted' && inspected ? 'inspected' : phase]);
     ui.primary.setAttribute('aria-disabled', 'false');
+    if (model.contradiction) seenContradiction = model.contradiction;
+    drawTimeline(ui.timeline, model, snapshot, phase, seenContradiction);
     // A redraw of the same effective review should not close a reader's open disclosure.
     const visible = [...model.support, ...model.copies, model.annotation, model.contradiction].filter(Boolean);
     const signature = JSON.stringify([model.scope, model.disposition.proposition,
@@ -497,6 +620,7 @@ export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation }
     lastRecords = '';
     scrubChildren(ui.wrapper);
     ui.wrapper.remove();
+    sceneNote.remove();
     style.remove();
     const focus = before instanceof HTMLElement && before !== document.body && before.getClientRects().length
       ? before : document.getElementById('paperfinch-toggle');
@@ -562,6 +686,13 @@ export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation }
     }
   });
   ui.handoff.addEventListener('click', handoff);
+  ui.explore.addEventListener('click', handoff);
+  ui.replay.hidden = typeof onReplay !== 'function';
+  ui.replay.addEventListener('click', async () => {
+    if (closed || inFlight) return;
+    close();
+    await onReplay();
+  });
   render();
   ui.title.focus({ preventScroll: true });
   return { update() { render(); } };

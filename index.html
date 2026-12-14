@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><script src="./hosted-server.js"></script><link rel="icon" href="data:,"/><meta name="viewport" content="width=device-width,initial-scale=1"><title>PAEIO · Living Wing</title><meta name="claude:search" content="An interactive 3D simulation replay of a synthetic custodial living wing, with a navigable building model, animated synthetic residents and staff, and side panels for resident overviews, activity and evidence. Viewers play, pause and step a timeline to compare world time with what was known at each moment. Resembles an operations console or digital twin.">
+<!doctype html><html lang="en"><meta charset="utf-8"><script src="./hosted-server.js"></script><link rel="icon" href="data:,"/><meta name="viewport" content="width=device-width,initial-scale=1"><title>paeio · Living Wing — what happened, and when did we know it?</title><meta name="description" content="Interactive, fully synthetic demonstrator: a 3D wing held at one moment while later records arrive, showing how a conclusion moves from supported to disputed. Every record carries when it happened and when it arrived. Prototype by Jesse Wilson."><meta property="og:type" content="website"><meta property="og:url" content="https://jessehatesbozos.github.io/"><meta property="og:title" content="paeio · Living Wing — what happened, and when did we know it?"><meta property="og:description" content="A fully synthetic 3D wing held still while the evidence cutoff moves. Watch a conclusion go from supported to disputed and back. Interactive prototype by Jesse Wilson."><meta property="og:image" content="https://jessehatesbozos.github.io/assets/og-living-wing.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="claude:search" content="An interactive 3D simulation replay of a synthetic custodial living wing, with a navigable building model, animated synthetic residents and staff, and side panels for resident overviews, activity and evidence. Viewers play, pause and step a timeline to compare world time with what was known at each moment. Resembles an operations console or digital twin.">
 <style>
 :root{color-scheme:dark;--bg:#0b1219;--panel:#111b23;--panel2:#16222c;--line:#2a3a45;--ink:#e4ecee;--muted:#93a6b0;--accent:#9fe0c8;--warn:#efc77d;--bad:#ef9d8c;--unk:#c3b6e8}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -269,9 +269,23 @@ body:not(.collapsed-left) #drawings{left:0} #drawings{position:fixed;inset:40px 
 #equipment-review{max-width:min(34rem,90vw);background:#16212a;color:#eef3f6;border:1px solid #6a828d;border-radius:5px;padding:1.3rem} #equipment-review::backdrop{background:#1119} #equipment-review :is(select,button){margin:0.25rem;padding:.45rem;color:inherit;background:#243743;border:1px solid #8194a0} #equipment-status{min-height:3em;line-height:1.5}
 /* Compact evidence controls use the existing Atlas surfaces and typography. */
 .review-context h3{font-size:13px;margin:0 0 6px;color:#eef3f6}.review-context p{margin:6px 0}.review-meta,.review-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.review-actions button{min-height:30px}.review-context dl{display:grid;grid-template-columns:minmax(5rem,auto) minmax(0,1fr);gap:4px 8px;margin:9px 0}.review-context dt{color:#a9b7c3}.review-context dd{margin:0;overflow-wrap:anywhere}.observation-link>.t,.observation-link>.s{display:block;text-align:left}.event-review-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}.event-review-row .observation-link{overflow-wrap:anywhere}.event-review-row>button:last-child{font-size:10px}.review-context :focus-visible,.observation-link:focus-visible,.review-context h3:focus{outline:2px solid #90e1ff;outline-offset:2px}#command-status:empty{display:none}#command-status:not(:empty){padding:4px 10px;color:#f5bf75;margin:0;font-size:12px}
+
+/* demo front-door states */
+#load-state{left:50%!important;top:50%!important;display:grid;gap:.55rem;width:min(20rem,80vw);padding:1.1rem 1.2rem!important;background:#101415e8!important;border:1px solid #3b4341!important;border-left:2px solid #a9decb!important;color:#f1eee4;font:500 13px/1.35 system-ui,sans-serif}
+#load-state .ls-k{font:600 .66rem/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#b9bab2}
+#load-state .ls-t{font:400 1.25rem/1.15 Georgia,serif}
+#load-state .ls-bar{height:2px;background:#2b3230;overflow:hidden}#load-state .ls-bar i{display:block;height:100%;width:4%;background:#a9decb;transition:width .25s}
+#load-state .ls-n{font:500 .7rem/1.3 ui-monospace,monospace;color:#9aa19b}
+.no-webgl #load-state{display:none!important}
+#no-webgl{position:fixed;inset:0;z-index:200;display:grid;align-content:center;gap:.8rem;padding:2rem clamp(1.2rem,8vw,6rem);background:#15191b;color:#f1eee4;font:15px/1.5 system-ui,sans-serif}
+#no-webgl b{font:600 .7rem/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#a9decb}#no-webgl h1{margin:0;font:400 clamp(1.6rem,4vw,2.6rem)/1.1 Georgia,serif;max-width:22ch}#no-webgl p{margin:0;max-width:36rem;color:#d9d6cc}#no-webgl .f{font-size:.78rem;color:#a9aaa2}#no-webgl a{color:#f1eee4}
 </style>
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/","maplibre-gl":"./assets/maplibre/maplibre-gl.mjs"}}</script>
 <body class="collapsed-left">
+<script>(function(){var ok=false;try{var c=document.createElement('canvas');ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
+if(ok)return;window.__paeioNoGL=true;document.documentElement.classList.add('no-webgl');
+document.addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='no-webgl';d.setAttribute('role','alert');
+d.innerHTML='<b>paeio · Living Wing</b><h1>This demonstrator needs 3D graphics (WebGL).</h1><p>Your browser or device has WebGL turned off or unavailable, so the synthetic wing cannot be drawn. Try a recent Chrome, Safari, Edge or Firefox with hardware acceleration enabled, or open this link on another device.</p><p class="f">Fully synthetic demonstrator. Interface and research prototype by Jesse Wilson · <a href="./assets/Jesse-Wilson-CV-Master.pdf">CV</a></p>';document.body.append(d);});})();</script>
 <header id="top">
   <div class="brand">paeio</div><span class="eyebrow">SIMULATION / REPLAY</span>
   <nav id="crumbs" aria-label="Breadcrumb"></nav>
@@ -337,7 +351,7 @@ body:not(.collapsed-left) #drawings{left:0} #drawings{position:fixed;inset:40px 
   <button id="enter-wing" hidden>Enter representative wing →</button>
   <div id="opening-caption" role="status" hidden></div>
   <button id="reopen-inspector" hidden title="Open inspector">Inspector</button>
-  <div id="load-state">Loading wing…</div>
+  <div id="load-state" role="status" aria-live="polite"><span class="ls-k">paeio · Living Wing</span><span class="ls-t">Building the synthetic wing</span><span class="ls-bar"><i id="load-bar"></i></span><span class="ls-n" id="load-note">Preparing 3D assets</span></div>
 </main>
 <aside id="right" aria-label="Inspector">
   <div id="insp-head"><button class="x" id="insp-close" title="Collapse inspector">›</button><div class="eyebrow" id="selected-role">—</div><h2 id="selected-name">Living wing</h2><div class="note" id="selected-activity"></div></div>
@@ -436,7 +450,8 @@ import {reviewFetch} from "./review-client.mjs";
 import {mountConvergencePanel} from './convergence-panel.mjs';
 import {createObservationReview} from './observation-review.mjs';
 import {mountReplayAudio} from './replay-audio.mjs';
-import * as THREE from 'three';import{EffectComposer}from'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from'three/addons/postprocessing/RenderPass.js';import{SSAOPass}from'three/addons/postprocessing/SSAOPass.js';import{OutputPass}from'three/addons/postprocessing/OutputPass.js';import{createArch02Camera,installArch02}from'./living-wing-arch02.mjs';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{clone}from'three/addons/utils/SkeletonUtils.js';
+import * as THREE from 'three';import{EffectComposer}from'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from'three/addons/postprocessing/RenderPass.js';import{SSAOPass}from'three/addons/postprocessing/SSAOPass.js';import{OutputPass}from'three/addons/postprocessing/OutputPass.js';import{createArch02Camera,installArch02}from'./living-wing-arch02.mjs';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{clone}from'three/addons/utils/SkeletonUtils.js';import{showDemoIntro,addTopGuideButton}from'./demo-intro.mjs';
+THREE.DefaultLoadingManager.onProgress=(u,l,t)=>{const b=document.getElementById('load-bar');if(b)b.style.width=Math.max(4,Math.round(100*l/Math.max(t,1)))+'%';const n=document.getElementById('load-note');if(n)n.textContent=`Loading 3D assets · ${l} of ${t}`;};
 import{createLivingWingEnvironment}from'./living-wing-environment.mjs';import{createLivingCharacter}from'./living-wing-characters.mjs';import{applyCharacterSnapshot}from'./render-adapter.mjs';
 import{EPISTEMIC_META,ENTITY_CLASS_META,buildPersonIntelligence,buildRelationshipGraph,renderRelationshipGraphSVG,buildWingMatrix}from'./living-wing-intel.mjs';
 const container=document.querySelector('#view'),scene=new THREE.Scene();scene.background=new THREE.Color('#070A0E');scene.fog=null;
@@ -668,13 +683,28 @@ try{environment=await createLivingWingEnvironment({THREE,loader,scene});
  await draw(initial);
  const identity=await(await fetch('./identity')).json();byId('identity').textContent='Commit '+identity.head+' · source '+identity.sourceDigest;
  arch=await installArch02({THREE,scene,cam,camera,characters,environment,getSnapshot:()=>snapshot,select,command,byId,setView,showTab:setTab,onLayer:l=>{layer=l;byId('cam-chip').textContent=l==='gis'?'SITE MAP · PUBLIC WGS84':camLabel[view]??'';}});renderSelection();
- if(guided){
+ const mountGuide=async()=>{
    const {mountGuidedEpistemic}=await import('./guided-epistemic.mjs');
    guidedEpistemic=mountGuidedEpistemic({getSnapshot:()=>snapshot,command:c=>command(c,true),onOpenWorkstation:()=>{
      const url=new URL(location.href);url.searchParams.delete('guide');url.searchParams.set('opening','0');
      history.replaceState(history.state,'',url);guidedEpistemic=undefined;
-   }});
- }else if(qs.get('opening')==='1')arch.opening.start({fast:qs.has('fast')});
+   },onReplay:()=>{guidedEpistemic=undefined;return startGuide();}});
+ };
+ // In-page start: prepare the same review session the ?guide=1 link prepares, then mount.
+ let guideStarting=null;
+ const startGuide=()=>guideStarting??=(async()=>{
+   if(guidedEpistemic||document.getElementById('epistemic-guide'))return;
+   arch?.opening?.cancel?.('guide');byId('demo-intro')?.remove();
+   for(const c of [{action:'pause'},{action:'seek',timeMs:28000},{action:'knowledge',timeMs:20000}])await command(c,true);
+   const url=new URL(location.href);url.searchParams.set('guide','1');url.searchParams.delete('opening');history.replaceState(history.state,'',url);
+   await mountGuide();
+ })().finally(()=>{guideStarting=null;});
+ const showIntro=()=>{if(!guidedEpistemic)showDemoIntro({onOpen:()=>setInspector(false),onExplore:()=>setInspector(true),onGuide:()=>startGuide().catch(e=>{byId('error').textContent=e.message;})});};
+ window.paeioDemo={startGuide,showIntro};
+ addTopGuideButton({onGuide:()=>startGuide().catch(e=>{byId('error').textContent=e.message;}),onAbout:showIntro});
+ if(guided)await mountGuide();
+ else if(qs.get('opening')==='1')arch.opening.start({fast:qs.has('fast')});
+ else if(qs.get('intro')!=='0')showIntro();
  byId('load-state').remove();}catch(e){byId('load-state').textContent='Load error: '+e.message;byId('error').textContent=e.stack;}
 setInterval(()=>{if(snapshot&&!snapshot.paused&&snapshot.worldTimeMs<120000)command({action:'step',deltaMs:100*Number(byId('speed').value)});},100);
 setInterval(()=>renderLab(),1000);

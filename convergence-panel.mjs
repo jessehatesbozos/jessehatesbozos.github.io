@@ -97,7 +97,7 @@ function renderDecision(p, originals) {
 
 function renderMatrix(p, originals) {
   const table = element('table');
-  table.setAttribute('aria-label', 'Paperfinch claims and effective basis');
+  table.setAttribute('aria-label', 'Case file claims and effective basis');
   const header = table.createTHead().insertRow();
   for (const title of ['Claim / basis', 'Status', 'Origins for / against']) {
     const th = element('th', title); th.scope = 'col'; header.append(th);
@@ -281,13 +281,13 @@ export function mountConvergencePanel({ getSnapshot, command, counterfactual }) 
   const anchor = document.getElementById('visual-status');
   if (!anchor) throw new Error('Paperfinch needs the primary scene toolbar');
   const style = element('style', sheet);
-  const trigger = button('Paperfinch'); trigger.id = 'paperfinch-toggle';
-  trigger.title = 'Review synthetic Paperfinch filings in this scene';
+  const trigger = button('Case file'); trigger.id = 'paperfinch-toggle';
+  trigger.title = 'Review the synthetic appointment case file in this scene';
   trigger.setAttribute('aria-haspopup', 'dialog'); trigger.setAttribute('aria-controls', 'paperfinch');
   trigger.setAttribute('aria-expanded', 'false');
   const dialog = element('dialog'); dialog.id = 'paperfinch'; dialog.setAttribute('aria-labelledby', 'paperfinch-title');
   const header = element('header');
-  const heading = element('div'); const title = element('h2', 'Paperfinch'); title.id = 'paperfinch-title';
+  const heading = element('div'); const title = element('h2', 'Appointment confirmation · synthetic case'); title.id = 'paperfinch-title';
   heading.append(element('div', 'Synthetic case / evidence review', 'pf-kicker'), title);
   const close = button('Close review'); header.append(heading, close);
   const body = element('div', undefined, 'pf-body');

@@ -17,11 +17,58 @@ const CAST_RESIDENTS = [
   { uri: null, avatar: 'Rocketbox Male_Adult_10 (PX-18)' },
   { uri: './models/rbx-resident-m03.glb', avatar: 'Rocketbox Adults/Male_Adult_03' },
 ];
-function castFor(id, role, requested) {
+const SKIN_PALETTE = [
+  [1.00, 0.96, 0.92],
+  [0.95, 0.87, 0.81],
+  [0.87, 0.72, 0.60],
+  [0.79, 0.61, 0.47],
+  [0.65, 0.47, 0.34],
+  [0.53, 0.36, 0.25],
+  [0.42, 0.27, 0.19],
+  [0.91, 0.84, 0.79],
+];
+const HAIR_PALETTE = [
+  [0.09, 0.08, 0.08],
+  [0.18, 0.12, 0.09],
+  [0.28, 0.18, 0.12],
+  [0.42, 0.26, 0.16],
+  [0.54, 0.40, 0.26],
+  [0.34, 0.33, 0.32],
+  [0.62, 0.61, 0.59],
+];
+const RESIDENT_TOPS = [
+  [0.28, 0.30, 0.32], // charcoal
+  [0.39, 0.40, 0.42], // heather grey
+  [0.27, 0.33, 0.39], // slate blue-grey
+  [0.31, 0.35, 0.30], // muted olive-grey
+  [0.23, 0.27, 0.35], // dark navy-grey
+  [0.44, 0.42, 0.38], // warm stone
+];
+const RESIDENT_BOTTOMS = [
+  [0.18, 0.19, 0.21],
+  [0.22, 0.23, 0.25],
+  [0.19, 0.22, 0.26],
+];
+const RESIDENT_CAST_PARITY = new Map([
+  ['resident-morrison', 0],
+  ['resident-blake', 0],
+  ['resident-lw-004', 1],
+  ['resident-lw-003', 0],
+  ['resident-lw-005', 1],
+  ['resident-lw-006', 0],
+  ['resident-lw-007', 1],
+  ['resident-lw-008', 0],
+  ['resident-lw-009', 1],
+  ['resident-lw-010', 0],
+  ['resident-lw-011', 1],
+  ['resident-lw-012', 0],
+]);
+function castFor(id, role, requested, variation = 0) {
   if (/character-healthcare\.glb$/.test(requested) || /nurse|healthcare/.test(role)) return { ...CAST_HEALTHCARE, reason: 'contract GLB (MakeHuman Human.rig) anatomically malformed; presentation renders Rocketbox Medical_Female_01' };
   if (/officer/.test(requested)) return { uri: requested, avatar: 'Rocketbox Police_Male_05 (PX-18)', native: false, reason: null };
-  // Deterministic per-actor pick from the cast pool so residents do not share one head.
-  const pick = CAST_RESIDENTS[[...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % CAST_RESIDENTS.length];
+  // Alternate between the two resident GLBs across adjacent pairs so neighbours never share a base mesh.
+  const parity = RESIDENT_CAST_PARITY.has(id) ? RESIDENT_CAST_PARITY.get(id) : (variation % CAST_RESIDENTS.length);
+  const pick = CAST_RESIDENTS[parity % CAST_RESIDENTS.length];
   return { uri: pick.uri ?? requested, avatar: pick.avatar, native: false, reason: pick.uri ? 'cast pool: distinct resident model' : null };
 }
 
@@ -42,9 +89,16 @@ export async function createLivingCharacter({ THREE, loader, clone, actor, model
   // names character-healthcare.glb (tested); the substitution is disclosed via
   // requestedModel / renderedModel / fallbackReason.
   const requested = modelUri ?? (resident || healthcare ? './models/px18-resident.glb' : './models/px18-officer.glb');
-  const cast = castFor(id, role, requested);
+  const cast = castFor(id, role, requested, variation);
   const uri = cast.uri;
   const native = cast.native;
+  const profileSeed = hash(id);
+  const skinIdx = (variation * 3 + (profileSeed % 5)) % SKIN_PALETTE.length;
+  const hairIdx = (variation * 5 + (profileSeed % 3)) % HAIR_PALETTE.length;
+  const skinRgb = SKIN_PALETTE[skinIdx];
+  const hairRgb = HAIR_PALETTE[hairIdx];
+  const skinVec = `vec3(${skinRgb.map(n => n.toFixed(3)).join(', ')})`;
+  const hairVec = `vec3(${hairRgb.map(n => n.toFixed(3)).join(', ')})`;
   if (!templateCache.has(uri)) templateCache.set(uri, loader.loadAsync(uri));
   const template = await templateCache.get(uri);
   const model = clone(template.scene);
@@ -68,43 +122,54 @@ export async function createLivingCharacter({ THREE, loader, clone, actor, model
       const name = String(mat.name ?? '');
       mat.roughness = Math.max(0.7, mat.roughness ?? 0.8);
       if (/opacity|hair|eyelash/i.test(name)) {
-        // Hair/lash cards carry coverage in texture alpha; cut out instead of
-        // rendering the card as an opaque grey shell.
+        // Hair/lash cards carry coverage in texture alpha; cut out cleanly without halo seams.
         mat.transparent = false;
         mat.alphaTest = 0.08;
         mat.alphaToCoverage = true;
         mat.side = THREE.DoubleSide;
         if (!mat.map && !mat.alphaMap) mat.visible = false;
-        // The card texture is a greyscale coverage mask; tint it to hair colour.
-        // Rocketbox cast opacity maps already carry hair colour; only tint legacy masks.
-        if (!/\/rbx-/.test(uri)) mat.color.setHex(0x221811);
-        mat.roughness = 0.75;
+        if (!native && !/\/rbx-/.test(uri)) {
+          mat.color.setRGB(hairRgb[0], hairRgb[1], hairRgb[2]);
+        }
+        mat.roughness = 0.78;
         return mat;
       }
       if (!native && (resident || (healthcare && !officer)) && /body|clothing/i.test(name)) {
         mat.color.set(0xffffff);
-        // Recolour the cloned body in the shader: prison-issue heather-grey
-        // sweatshirt over darker joggers; orderlies get an orange polo top.
-        // Garment split uses the bind-pose height so it follows skinning.
-        // Original textures and asset files remain byte-identical.
+        // Recolour the cloned body in the shader: varied muted resident sweatshirts
+        // over darker joggers; orderlies get subtly varied orange tops; skin matches head.
         object.geometry.computeBoundingBox();
         const gb = object.geometry.boundingBox, ext = gb.max.clone().sub(gb.min);
         const upAxis = ext.z > ext.y * 1.2 ? 'z' : 'y';
         const waist = (gb.min[upAxis] + ext[upAxis] * (orderly ? 0.565 : 0.555)).toFixed(4);
-        const v = variation % 6;
-        const top = healthcare && !resident ? 'vec3(0.36, 0.58, 0.60)' : orderly ? 'vec3(0.86, 0.36, 0.09)' : `vec3(${(0.30 + v * 0.022).toFixed(3)}, ${(0.31 + v * 0.022).toFixed(3)}, ${(0.33 + v * 0.02).toFixed(3)})`;
-        const bottom = healthcare && !resident ? 'vec3(0.16, 0.22, 0.32)' : `vec3(${(0.20 + (v % 3) * 0.025).toFixed(3)}, ${(0.21 + (v % 3) * 0.025).toFixed(3)}, ${(0.23 + (v % 3) * 0.024).toFixed(3)})`;
+        const v = variation % RESIDENT_TOPS.length;
+        const topArr = healthcare && !resident
+          ? [0.36, 0.58, 0.60]
+          : orderly
+            ? (variation % 2 ? [0.84, 0.35, 0.10] : [0.76, 0.31, 0.11])
+            : RESIDENT_TOPS[v];
+        const botArr = healthcare && !resident ? [0.16, 0.22, 0.32] : RESIDENT_BOTTOMS[v % RESIDENT_BOTTOMS.length];
+        const top = `vec3(${topArr.map(n => n.toFixed(3)).join(', ')})`;
+        const bottom = `vec3(${botArr.map(n => n.toFixed(3)).join(', ')})`;
         mat.onBeforeCompile = shader => {
           shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying float vLivingUp;').replace('#include <begin_vertex>', `#include <begin_vertex>\nvLivingUp = position.${upAxis};`);
-          shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLivingUp;').replace('#include <map_fragment>', `#include <map_fragment>\nfloat livingGrey = clamp(dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);\nfloat livingTop = smoothstep(${waist} - 0.01 * ${ext[upAxis].toFixed(4)}, ${waist} + 0.01 * ${ext[upAxis].toFixed(4)}, vLivingUp);\nvec3 livingSrc = diffuseColor.rgb;\nfloat livingSkin = smoothstep(0.07, 0.15, livingSrc.r - livingSrc.b) * step(livingSrc.g, livingSrc.r) * step(0.25, livingSrc.r);\ndiffuseColor.rgb = mix(mix(${bottom}, ${top}, livingTop) * (0.78 + livingGrey * 0.45), livingSrc, livingSkin);`);
+          shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLivingUp;').replace('#include <map_fragment>', `#include <map_fragment>\nfloat livingGrey = clamp(dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);\nfloat livingTop = smoothstep(${waist} - 0.01 * ${ext[upAxis].toFixed(4)}, ${waist} + 0.01 * ${ext[upAxis].toFixed(4)}, vLivingUp);\nvec3 livingSrc = diffuseColor.rgb;\nfloat livingSkin = smoothstep(0.06, 0.14, livingSrc.r - livingSrc.b) * step(livingSrc.g, livingSrc.r) * step(0.22, livingSrc.r);\nvec3 livingTintedSkin = livingSrc * ${skinVec};\ndiffuseColor.rgb = mix(mix(${bottom}, ${top}, livingTop) * (0.78 + livingGrey * 0.45), livingTintedSkin, livingSkin);`);
         };
-        mat.customProgramCacheKey = () => 'living-wing-garments-v5:' + (healthcare && !resident ? 2 : orderly ? 1 : 0) + ':' + v + ':' + upAxis + waist;
-      } else if (!native && (resident || healthcare) && /head|skin/i.test(name)) {
-        const skinTints = [0xffffff, 0xf7e8dd, 0xd9c6b8, 0xebd8c9, 0xe2d7cf, 0xc9b6a5];
-        mat.color.multiply(new THREE.Color(skinTints[variation % skinTints.length]));
+        mat.customProgramCacheKey = () => 'living-wing-garments-v6:' + (healthcare && !resident ? 2 : orderly ? 1 : 0) + ':' + v + ':' + skinIdx + ':' + upAxis + waist;
+      } else if (!native && /head|skin/i.test(name)) {
+        mat.color.set(0xffffff);
+        mat.onBeforeCompile = shader => {
+          shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\nvec3 hSrc = diffuseColor.rgb;\nfloat hSkin = smoothstep(0.05, 0.13, hSrc.r - hSrc.b) * step(hSrc.g * 0.96, hSrc.r) * step(0.20, hSrc.r);\ndiffuseColor.rgb = mix(hSrc, hSrc * ${skinVec}, hSkin);`);
+        };
+        mat.customProgramCacheKey = () => 'living-wing-head-v2:' + skinIdx;
       } else if (officer && /body|clothing/i.test(name)) {
-        // Keep the existing white shirt, dark trousers, epaulettes and belt.
-        mat.color.set(variation % 2 ? 0xf1f3f3 : 0xffffff);
+        // Keep the existing white shirt, dark trousers, epaulettes and belt while matching skin tone on neck/hands.
+        const shirtTint = variation % 2 ? 'vec3(0.94, 0.95, 0.96)' : 'vec3(1.0, 1.0, 1.0)';
+        mat.color.set(0xffffff);
+        mat.onBeforeCompile = shader => {
+          shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\nvec3 oSrc = diffuseColor.rgb;\nfloat oSkin = smoothstep(0.06, 0.14, oSrc.r - oSrc.b) * step(oSrc.g, oSrc.r) * step(0.22, oSrc.r);\ndiffuseColor.rgb = mix(oSrc * ${shirtTint}, oSrc * ${skinVec}, oSkin);`);
+        };
+        mat.customProgramCacheKey = () => 'living-wing-officer-body-v1:' + (variation % 2) + ':' + skinIdx;
       } else if (!native && healthcare && /clothing/i.test(name)) mat.color.set(0x7eaaa7);
       return mat;
     });
@@ -132,8 +197,19 @@ export async function createLivingCharacter({ THREE, loader, clone, actor, model
   });
   const left = chain('L'), right = chain('R');
   const pelvis = get('Bip01 Pelvis', 'root');
+  const spine1 = get('Bip01 Spine1', 'spine01');
   const spine = get('Bip01 Spine2', 'spine01', 'spine02');
   const head = get('Bip01 Head', 'head');
+  const eyeL = get('Bip01 LEye');
+  const eyeR = get('Bip01 REye');
+  const cheekL = get('Bip01 LCheek');
+  const cheekR = get('Bip01 RCheek');
+  const jawL = get('Bip01 LMasseter');
+  const jawR = get('Bip01 RMasseter');
+  const browInnerL = get('Bip01 LInnerEyebrow');
+  const browInnerR = get('Bip01 RInnerEyebrow');
+  const browOuterL = get('Bip01 LOuterEyebrow');
+  const browOuterR = get('Bip01 ROuterEyebrow');
 
   const mixer = new THREE.AnimationMixer(model);
   const actions = new Map(template.animations.map(clip => [clip.name, mixer.clipAction(clip)]));
@@ -177,10 +253,8 @@ export async function createLivingCharacter({ THREE, loader, clone, actor, model
     bone.add(mesh);
     return mesh;
   }
-  // Authored hair cards are used; the procedural hemisphere hair cap clipped
-  // through them as a grey shell and has been removed.
-  // Procedural box shoes and the orderly chest bar were removed: they read as
-  // blocks over the authored feet/clothing.
+  // Authored hair cards are used; procedural accessories that risk intersecting
+  // bind-pose facial geometry are omitted so features stay clean in close-ups.
 
   let Solver = IKSolver, Detector = ContactDetector;
   if (!Solver) { try { Solver = (await import('./qualified/IKSolver.js')).IKSolver; } catch { /* supported authored idle remains available */ } }
@@ -295,7 +369,19 @@ export async function createLivingCharacter({ THREE, loader, clone, actor, model
     const phase = variation * 1.37;
     if (head) head.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.sin(seconds * 0.37 + phase) * 0.07, Math.sin(seconds * 0.23 + phase * 0.5) * 0.28 * (walking ? 0.3 : 1), 0)));
     if (!walking && !sitting && pelvis) { pelvis.position.x += Math.sin(seconds * 0.31 + phase) * 0.018 / uniformScale; root.updateMatrixWorld(true); }
-    if (head) head.scale.multiply(new THREE.Vector3(0.97 + (variation % 4) * 0.018, 0.99 + (variation % 3) * 0.012, 1));
+    if (head) head.scale.multiply(new THREE.Vector3(0.94 + (variation % 5) * 0.032, 0.97 + ((variation + 1) % 4) * 0.022, 0.96 + (variation % 3) * 0.035));
+    if (spine1) spine1.scale.multiply(new THREE.Vector3(0.95 + (variation % 4) * 0.035, 1, 0.96 + (variation % 3) * 0.03));
+    const cheekScale = 0.92 + ((variation + 2) % 5) * 0.045;
+    const jawScale = 0.92 + ((variation + 1) % 4) * 0.055;
+    if (cheekL) cheekL.scale.multiplyScalar(cheekScale);
+    if (cheekR) cheekR.scale.multiplyScalar(cheekScale);
+    if (jawL) jawL.scale.multiplyScalar(jawScale);
+    if (jawR) jawR.scale.multiplyScalar(jawScale);
+    const browShift = ((variation % 5) - 2) * 0.0012 / uniformScale;
+    if (browInnerL) browInnerL.position.y += browShift;
+    if (browInnerR) browInnerR.position.y += browShift;
+    if (browOuterL) browOuterL.position.y -= browShift * 0.6;
+    if (browOuterR) browOuterR.position.y -= browShift * 0.6;
     if (spine && !walking) {
       const tilt = sitting ? 0.035 : /pool|clean/.test(state) ? 0.12 : /rest/.test(state) ? -0.025 : 0.015;
       spine.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), tilt + wave * 0.008));
@@ -303,15 +389,17 @@ export async function createLivingCharacter({ THREE, loader, clone, actor, model
     if (preserveWalk) {
       // The mixer owns limb motion throughout walking, including ambiguous contact.
     } else if (sitting && pelvis && initialPelvis) {
-      const point = pelvis.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, -0.48, 0));
+      const point = pelvis.getWorldPosition(new THREE.Vector3());
+      point.y = root.getWorldPosition(new THREE.Vector3()).y + 0.60;
+      point.add(direction(0, 0, 0.08));
       pelvis.position.copy(pelvis.parent.worldToLocal(point));
       root.updateMatrixWorld(true);
-      aim(left.thigh, left.calf, direction(-0.05, -0.08, 0.99));
-      aim(right.thigh, right.calf, direction(0.05, -0.08, 0.99));
-      aim(left.calf, left.foot, direction(0, -1, 0.02));
-      aim(right.calf, right.foot, direction(0, -1, 0.02));
-      solve('leftArm', armTarget('leftArm', -0.25, -0.7, 0.66 + wave * 0.02));
-      solve('rightArm', armTarget('rightArm', 0.2 + (variation % 2) * 0.06, -0.68, 0.7 + wave * 0.02));
+      aim(left.thigh, left.calf, direction(-0.08, -0.04, 0.99));
+      aim(right.thigh, right.calf, direction(0.08, -0.04, 0.99));
+      aim(left.calf, left.foot, direction(-0.02, -0.99, -0.10));
+      aim(right.calf, right.foot, direction(0.02, -0.99, -0.10));
+      solve('leftArm', armTarget('leftArm', -0.18, -0.68, 0.58 + wave * 0.02));
+      solve('rightArm', armTarget('rightArm', 0.18, -0.66, 0.60 + wave * 0.02));
     } else if (/pool/.test(state)) {
       // cue grip: bridge hand forward at hip, rear hand by the hip
       solve('leftArm', armTarget('leftArm', 0.05, -0.55, 0.83 + wave * 0.03, 0.9));

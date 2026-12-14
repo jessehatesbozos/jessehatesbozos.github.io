@@ -85,10 +85,10 @@ body.epistemic-guide-active #scene > :is(#temporal-events, #reopen-inspector, #e
 #epistemic-guide button { min-height: 44px; border-radius: 2px; box-shadow: none; }
 #epistemic-guide .ge-handoff { background: transparent; border: 1px solid #626c65; color: var(--ge-ink); padding: .28rem .55rem; font-size: .72rem; font-weight: 640; }
 #epistemic-guide .ge-handoff:hover { background: #2c3531; border-color: var(--ge-mint); }
-#epistemic-guide .ge-primary { display: block; width: 100%; background: var(--ge-mint); color: #10241e; border: 1px solid transparent; padding: .33rem .6rem; text-align: left; font-weight: 750; }
+#epistemic-guide .ge-primary { display: block; width: 100%; background: var(--ge-mint); color: #10241e !important; border: 1px solid transparent; padding: .33rem .6rem; text-align: left; font-weight: 750; }
 #epistemic-guide .ge-primary::after { content: '→' / ''; float: right; }
-#epistemic-guide .ge-primary:hover { background: #c1ecd9; }
-#epistemic-guide .ge-primary[aria-disabled="true"] { background: #303935; color: #d1d8d2; cursor: default; }
+#epistemic-guide .ge-primary:hover, #epistemic-guide .ge-primary:focus-visible { background: #c1ecd9; color: #0f1d18 !important; }
+#epistemic-guide .ge-primary[aria-disabled="true"], #epistemic-guide .ge-primary[aria-disabled="true"]:hover { background: #303935; color: #d1d8d2 !important; cursor: default; }
 #epistemic-guide .ge-close-note { color: var(--ge-muted); font-size: .78rem; }
 #epistemic-guide h1:focus { outline: none !important; }
 #epistemic-guide .ge-brief { margin: -.25rem 0 .75rem; color: var(--ge-muted); font-size: .86rem; line-height: 1.45; max-width: 40ch; }
@@ -104,7 +104,8 @@ body.epistemic-guide-active #scene > :is(#temporal-events, #reopen-inspector, #e
 #epistemic-guide .ge-end { display: flex; gap: .5rem; }
 #epistemic-guide .ge-end button { flex: 1; min-height: 2.6rem; border-radius: 2px; font: 650 .86rem/1.2 system-ui, sans-serif; cursor: pointer; }
 #epistemic-guide .ge-end .ge-replay { background: transparent; color: var(--ge-ink); border: 1px solid #66716b; }
-#epistemic-guide .ge-end .ge-explore { background: var(--ge-mint); color: #10201a; border: 1px solid var(--ge-mint); }
+#epistemic-guide .ge-end .ge-explore { background: var(--ge-mint); color: #10201a !important; border: 1px solid var(--ge-mint); }
+#epistemic-guide .ge-end .ge-explore:hover, #epistemic-guide .ge-end .ge-explore:focus-visible { background: #c1ecd9; color: #0f1d18 !important; }
 #ge-scene-note { position: fixed; z-index: 79; left: 1rem; top: 1rem; max-width: min(30rem, calc(100vw - var(--ge-rail) - 2rem));
   padding: .55rem .75rem; background: #101415d9; backdrop-filter: blur(10px); border: 1px solid #3b4341; border-left: 2px solid #a9decb;
   color: #e9e5dc; font: 500 .8rem/1.4 system-ui, sans-serif; pointer-events: none; }
@@ -360,7 +361,7 @@ function drawTimeline(host, model, snapshot, phase, seenContradiction) {
     ...(model.contradiction ? [[model.contradiction, 'contradiction']] : []),
   ].sort((a, b) => a[0].receivedTime - b[0].receivedTime);
   const withdrawn = phase === 'withdrawn' && seenContradiction ? seenContradiction : null;
-  const W = 360, L = 132, R = 14, top = 20, rowH = 19;
+  const W = 360, L = 140, R = 14, top = 20, rowH = 19;
   const n = rows.length + (withdrawn ? 1 : 0);
   const H = top + n * rowH + 26;
   const t0 = 8_000, t1 = 32_000;
@@ -398,8 +399,10 @@ function drawTimeline(host, model, snapshot, phase, seenContradiction) {
     const g = svg('g', ghost ? { opacity: .38 } : {});
     g.dataset.guideTimelineRow = ghost ? 'withdrawn' : role;
     const title = record.measurement.title;
-    const label = ghost ? `${title} (withdrawn)` : title;
-    g.append(svg('text', { x: 0, y: y + 3.5, class: 'lbl' }, label.length > 24 ? label.slice(0, 23) + '…' : label));
+    const label = ghost
+      ? `${title.length > 13 ? title.slice(0, 12) + '…' : title} (withdrawn)`
+      : (title.length > 24 ? title.slice(0, 23) + '…' : title);
+    g.append(svg('text', { x: 0, y: y + 3.5, class: 'lbl' }, label));
     g.append(svg('line', { x1: x(to), x2: x(record.receivedTime), y1: y, y2: y, stroke: colour, 'stroke-width': 1, 'stroke-dasharray': '1.5 2.5' }));
     g.append(svg('rect', { x: x(from) - 1.5, y: y - 3.5, width: Math.max(3, x(to) - x(from) + 3), height: 7, fill: 'none', stroke: colour, 'stroke-width': 1.2 }));
     g.append(svg('circle', { cx: x(record.receivedTime), cy: y, r: 3.6, fill: ghost ? 'none' : colour, stroke: colour }));
@@ -461,7 +464,7 @@ function buildGuide() {
   progress.append(...marks);
   progressLine.append(progressLabel, progress);
   const rating = el('div', undefined, 'ge-rating-row');
-  const claimTitle = el('h2', 'Paperfinch · appointment');
+  const claimTitle = el('h2', 'Appointment confirmation · synthetic file');
   const status = el('span', 'Unavailable', 'ge-badge');
   status.dataset.guideClaimStatus = 'UNAVAILABLE';
   rating.append(claimTitle, status);
@@ -494,7 +497,7 @@ function buildGuide() {
     status, claim, votes, cue, records, primary, note, timeline, end, replay, explore };
 }
 
-export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation, onReplay }) {
+export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation, onReplay, onPhaseChange, onClose }) {
   const view = document.getElementById('view');
   if (!view || document.getElementById('epistemic-guide')) throw new Error('A single Living Wing scene is required.');
   const before = document.activeElement;
@@ -518,6 +521,7 @@ export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation, 
   let handoffPending = false;
   let failure = '';
   let lastRecords = '';
+  let lastNotifiedPhase = '';
 
   function blockWorkstationKeys(event) {
     const key = event.key.toLowerCase();
@@ -595,10 +599,15 @@ export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation, 
     text(ui.status, model.claim.status);
     text(ui.claim, model.claim.proposition);
     text(ui.votes, `${model.votes} independent supporting votes`);
-    text(ui.cue, BASE_CUES[phase === 'admitted' && inspected ? 'inspected' : phase]);
+    const phaseKey = phase === 'admitted' && inspected ? 'inspected' : phase;
+    text(ui.cue, BASE_CUES[phaseKey]);
     ui.primary.setAttribute('aria-disabled', 'false');
     if (model.contradiction) seenContradiction = model.contradiction;
     drawTimeline(ui.timeline, model, snapshot, phase, seenContradiction);
+    if (phaseKey !== lastNotifiedPhase) {
+      lastNotifiedPhase = phaseKey;
+      onPhaseChange?.(phaseKey);
+    }
     // A redraw of the same effective review should not close a reader's open disclosure.
     const visible = [...model.support, ...model.copies, model.annotation, model.contradiction].filter(Boolean);
     const signature = JSON.stringify([model.scope, model.disposition.proposition,
@@ -622,6 +631,7 @@ export function mountGuidedEpistemic({ getSnapshot, command, onOpenWorkstation, 
     ui.wrapper.remove();
     sceneNote.remove();
     style.remove();
+    onClose?.();
     const focus = before instanceof HTMLElement && before !== document.body && before.getClientRects().length
       ? before : document.getElementById('paperfinch-toggle');
     focus?.focus({ preventScroll: true });

@@ -3282,19 +3282,19 @@ globalThis.__HostedBuffer={byteLength:s=>new TextEncoder().encode(String(s)).len
   var presentations = {
     "resident-morrison": { activity: "waiting", label: "Awaiting medical escort", position: [-2.5, 0, 14], heading: Math.PI / 2 },
     "resident-blake": { activity: "seated", label: "Conversation", position: [-2.65, 0, 1], heading: Math.PI / 2 },
-    "officer-chen": { activity: "duty", label: "Association supervision", position: [1.5, 0, 13], heading: Math.PI },
+    "officer-chen": { activity: "duty", label: "Association supervision", position: [1.85, 0, 14.2], heading: 0 },
     "officer-patel": { activity: "duty", label: "Landing oversight", position: [2.5, 0, -16], heading: -Math.PI / 2 },
     "escort-davis": { activity: "duty", label: "Escort desk duty", position: [-2.6, 0, -18], heading: Math.PI / 2 },
     "nurse-okafor": { activity: "triage", label: "Triage clinic", position: [-2.6, 0, 18], heading: Math.PI / 2 },
-    "resident-lw-003": { activity: "pool", label: "Pool \xB7 authored turn", position: [-1.45, 0, -6], heading: Math.PI / 2 },
+    "resident-lw-003": { activity: "pool", label: "Pool \xB7 authored turn", position: [0, 0, -8.15], heading: 0 },
     "resident-lw-004": { activity: "seated", label: "Conversation", position: [-2.65, 0, 2.1], heading: Math.PI / 2 },
-    "resident-lw-005": { activity: "pool", label: "Pool \xB7 waiting for shot", position: [1.45, 0, -6], heading: -Math.PI / 2 },
+    "resident-lw-005": { activity: "pool", label: "Pool \xB7 waiting for shot", position: [0, 0, -3.85], heading: Math.PI },
     "resident-lw-006": { activity: "resting", label: "Gallery break", position: [-2.35, 3, -6], heading: Math.PI / 2 },
     "resident-lw-007": { activity: "resting", label: "Gallery break", position: [2.35, 3, -2], heading: -Math.PI / 2 },
-    "resident-lw-008": { activity: "walking", label: "Association walk", position: [0.55, 0, -16], heading: 0 },
-    "resident-lw-009": { activity: "walking", label: "Return to residential area", position: [-0.55, 0, 12], heading: Math.PI },
+    "resident-lw-008": { activity: "walking", label: "Association walk", position: [1.32, 0, -16], heading: 0 },
+    "resident-lw-009": { activity: "walking", label: "Return to residential area", position: [-1.28, 0, 12], heading: Math.PI },
     "resident-lw-010": { activity: "cleaning", label: "Orderly \xB7 floor cleaning", position: [2.3, 0, 5.6], heading: Math.PI, orderly: true },
-    "resident-lw-011": { activity: "cleaning", label: "Orderly \xB7 tidying", position: [1.9, 0, 7], heading: Math.PI / 2, orderly: true },
+    "resident-lw-011": { activity: "cleaning", label: "Orderly \xB7 tidying", position: [2.05, 0, 7.2], heading: Math.PI / 2, orderly: true },
     "resident-lw-012": { activity: "waiting", label: "Association break", position: [2.5, 0, 10], heading: -Math.PI / 2 }
   };
   var headingQuaternion = (h) => [0, Math.sin(h / 2), 0, Math.cos(h / 2)];
@@ -3310,7 +3310,7 @@ globalThis.__HostedBuffer={byteLength:s=>new TextEncoder().encode(String(s)).len
       const a = specs[i], p = presentations[a.agentId], spaceId = p.position[1] === 3 ? p.position[0] < 0 ? "gallery-west" : "gallery-east" : "association-ground";
       Object.assign(a, { position: [...p.position], orientation: headingQuaternion(p.heading), spaceId, nodeId: `anchor:${a.agentId}`, behaviourId: "living-wing-authored-v1" });
       nodes.push({ nodeId: a.nodeId, spaceId, position: [...a.position], nodeType: "entry" });
-      const target = a.agentId === "resident-lw-008" ? [0.55, 0, 15] : a.agentId === "resident-lw-009" ? [-0.55, 0, -15] : a.agentId === "officer-chen" ? [1.5, 0, 18] : null;
+      const target = a.agentId === "resident-lw-008" ? [1.32, 0, 14.5] : a.agentId === "resident-lw-009" ? [-1.28, 0, -15] : a.agentId === "officer-chen" ? [1.85, 0, 18.2] : null;
       if (target) {
         const to = `turn:${a.agentId}`;
         nodes.push({ nodeId: to, spaceId, position: target, nodeType: "entry" });
@@ -3818,7 +3818,7 @@ globalThis.__HostedBuffer={byteLength:s=>new TextEncoder().encode(String(s)).len
     ];
     const inspector = {
       caseId: CASE_ID,
-      title: "Paperfinch",
+      title: "Appointment confirmation · synthetic case",
       scope: SCOPE,
       rows: claims.map(({ claimId, proposition, status: status2, basis }) => ({
         claimId,

@@ -58,7 +58,7 @@ html,body{background:#20211f !important;color:#f1eee4;font-family:Arial,Helvetic
 .eyebrow,#rail button,#tabs button,[role=tab],#left h3,#bot .eyebrow,.timeline label span{font-family:var(--mono) !important;letter-spacing:.075em !important;text-transform:uppercase}
 .eyebrow,#left h3{color:#efae75 !important}
 button{border-radius:0 !important;font-family:Arial,Helvetica,sans-serif}
-button:hover{color:#f2dc88 !important;border-color:#efae75 !important}
+button:not(.ge-primary):not(.ge-explore):not(.di-primary):not(.demo-top-guide):not(#play):hover{color:#f2dc88 !important;border-color:#efae75 !important}
 button[aria-pressed=true],button.active,[role=tab][aria-selected=true]{border-color:#efae75 !important;background:#3a332a !important;color:#ffc38e !important}
 #play{background:#efae75 !important;border-color:#efae75 !important;color:#20211f !important;font-weight:600}
 #rail button.active{background:#3a332a !important;border-color:#efae75 !important;color:#f2dc88 !important}

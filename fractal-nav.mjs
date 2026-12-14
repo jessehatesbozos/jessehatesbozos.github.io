@@ -125,11 +125,11 @@ document.head.append(el('style', { id: 'fn-style' }, `
 #fn-nav footer label{display:flex;gap:6px;align-items:center;margin-top:3px;cursor:pointer}
 `));
 const nav = el('section', { id: 'fn-nav', 'aria-label': 'Fractal navigation' });
-nav.innerHTML = '<header><b>01 / NAVIGATION</b><button type="button" data-b title="Back (Alt+Left)" aria-label="Back">&#8249;</button><button type="button" data-f title="Forward (Alt+Right)" aria-label="Forward">&#8250;</button></header><ol></ol><footer><div data-ctx></div><label><input type="checkbox" data-o checked> Obstruction fade</label></footer>';
+nav.innerHTML = '<header><b>01 / NAVIGATION</b><button type="button" data-b title="Back (Alt+Left)" aria-label="Back">&#8249;</button><button type="button" data-f title="Forward (Alt+Right)" aria-label="Forward">&#8250;</button></header><ol></ol><footer><div data-ctx></div><label for="fn-obstruction-fade"><input id="fn-obstruction-fade" type="checkbox" data-o checked> Obstruction fade</label></footer>';
 document.body.append(nav);
 const ol = nav.querySelector('ol'), ctx = nav.querySelector('[data-ctx]');
-const picker = el('select', { 'aria-label': 'Synthetic room', disabled: '' });
-const pickerLabel = el('label', {}, 'Synthetic room'); pickerLabel.append(picker); nav.querySelector('footer').append(pickerLabel);
+const picker = el('select', { id: 'fn-room-picker', 'aria-label': 'Synthetic room', disabled: '' });
+const pickerLabel = el('label', { for: 'fn-room-picker' }, 'Synthetic room'); pickerLabel.append(picker); nav.querySelector('footer').append(pickerLabel);
 const provenance = el('div', {}, 'Rendered synthetic model only. Drawings retained separately; they do not register to this index.');
 nav.querySelector('footer').append(provenance);
 function fillRoomPicker() {

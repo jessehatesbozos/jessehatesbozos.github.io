@@ -49,8 +49,8 @@ export function createObservationReview({ host, onSubject, onEvidence }) {
       for (const [k, v] of values) rows.append(node('dt', k), node('dd', v));
       const controls = node('div'); controls.className = 'review-actions';
       if (subject) controls.append(action('Inspect recorded subject', () => onSubject(subject.actorId)));
-      controls.append(action('Open Paperfinch case', event => onEvidence(event.currentTarget)), close);
-      host.append(meta, rows, node('p', 'This record does not establish physical activity or a location in the scene. Paperfinch is a separate documentary case.'), controls);
+      controls.append(action('Open case file', event => onEvidence(event.currentTarget)), close);
+      host.append(meta, rows, node('p', 'This record does not establish physical activity or a location in the scene. The appointment case file is a separate documentary review.'), controls);
     }
     host.hidden = false;
     if (restoreFocus) focusHeading();

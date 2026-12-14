@@ -230,8 +230,14 @@ body{display:block;background:var(--bg);font:12px/1.45 Inter,-apple-system,syste
 .ep-legend{display:none}.intel-list{gap:0}.intel-field,.intel-field.is-unk,.intel-field.is-evb,.card{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;margin:0}.intel-field-head{display:flex;gap:8px;margin:0}.intel-field-k{font-size:10px;letter-spacing:.08em}.intel-field-v{font-weight:500;font-size:12px}.intel-field-d{font-size:11px}.ep{border:0!important;background:none!important;padding:0;color:#8a97a8!important;font-size:10px}.trail-item{background:none;border:0;border-left:1px solid #5cd6ff;border-radius:0;margin-left:4px}.trail-item .note.mono{display:none}
 button,.row,#search,.chip,#view-menu,#search-results,#lab,#matrix-modal{border-radius:2px!important}button{background:#1a202ae6;border-color:var(--line);box-shadow:none}button:hover,button.active{background:#263642;border-color:#5cd6ff} .chip{border:0;background:transparent;color:#8a97a8;padding:2px}
 body:not(.collapsed-left) #drawings{left:0} #drawings{position:fixed;inset:40px 0 0 0;z-index:8;background:#070a0ef5;border:0;border-radius:2px;box-shadow:none} @keyframes drawing-enter{from{opacity:0}to{opacity:1}} #drawings:not([hidden]){animation:drawing-enter .25s ease-out} #drawings .sheet{background:#070a0e;border-radius:0} #drawings .sheet svg{background:#070a0e} #drawings .sheet svg > rect:first-child{fill:#070a0e} #drawings .sheet svg text{fill:#b5c4d3} #drawings .sheet svg rect[data-space]{fill-opacity:.08;stroke:#8095a7;stroke-opacity:.4} #drawings .sheet svg rect[data-selected="true"]{stroke:#5cd6ff;stroke-opacity:1} #drawings .sheet svg line,#drawings .sheet svg path:not([data-person]){stroke:#7c91a4} #drawings .sheet svg rect[fill="#fbfcfd"]{fill:#070a0e} #drawings table{color:#e6edf5} #drawings th{background:#1a202a} #drawings td,#drawings th{border-color:var(--line)}
-#matrix-modal{top:54px;left:68px;bottom:140px;right:12px;background:#0e1218f5} #lab{top:40px;bottom:0;background:#0e1218f7}
-@media(max-width:1400px){#branch-chip{display:none}#top .chip:first-child{display:none} #right{width:300px} #drawings{right:0;padding-right:324px} #temporal-events{right:324px}}
+#matrix-modal{top:54px;left:68px;bottom:140px;right:12px;background:#0e1218f5} #lab{top:52px;right:12px;bottom:136px;width:min(380px,34vw);max-height:calc(100dvh - 188px);background:#0e1218f7}
+@media(max-width:1620px){#branch-chip,.top-right .chip:not(#obs-chip):not(#visual-status){display:none}}
+@media(max-width:1480px){#top .eyebrow{display:none}}
+@media(max-width:1340px){#obs-chip,#header-clock{display:none}#search-wrap{flex:0 1 150px;min-width:95px}}
+@media(max-width:1400px){#right{width:300px} #drawings{right:0;padding-right:324px} #temporal-events{right:324px}}
+body:not(.collapsed-left) #fn-nav{display:none!important}
+body.demo-intro-active > :is(#top,#rail,#left,#right,#bot,#fn-nav,#phone-nav-btn,#lab,#drawings,#matrix-modal,#paperfinch),
+body.demo-intro-active #scene > :is(#temporal-events,#reopen-inspector,#enter-wing,#semantic-zoom,#scene-chips,#entity-label,#frame-disclosure,#opening-caption,#pu-net){display:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important}}
 #view-menu{right:calc(clamp(320px,26vw,360px) + 20px)}
 .collapsed-right #view-menu{right:0}
@@ -271,7 +277,7 @@ body:not(.collapsed-left) #drawings{left:0} #drawings{position:fixed;inset:40px 
 .review-context h3{font-size:13px;margin:0 0 6px;color:#eef3f6}.review-context p{margin:6px 0}.review-meta,.review-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.review-actions button{min-height:30px}.review-context dl{display:grid;grid-template-columns:minmax(5rem,auto) minmax(0,1fr);gap:4px 8px;margin:9px 0}.review-context dt{color:#a9b7c3}.review-context dd{margin:0;overflow-wrap:anywhere}.observation-link>.t,.observation-link>.s{display:block;text-align:left}.event-review-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}.event-review-row .observation-link{overflow-wrap:anywhere}.event-review-row>button:last-child{font-size:10px}.review-context :focus-visible,.observation-link:focus-visible,.review-context h3:focus{outline:2px solid #90e1ff;outline-offset:2px}#command-status:empty{display:none}#command-status:not(:empty){padding:4px 10px;color:#f5bf75;margin:0;font-size:12px}
 
 /* demo front-door states */
-#load-state{left:50%!important;top:50%!important;display:grid;gap:.55rem;width:min(20rem,80vw);padding:1.1rem 1.2rem!important;background:#101415e8!important;border:1px solid #3b4341!important;border-left:2px solid #a9decb!important;color:#f1eee4;font:500 13px/1.35 system-ui,sans-serif}
+#load-state{left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:grid;gap:.55rem;width:min(20rem,calc(100vw - 32px));padding:1.1rem 1.2rem!important;background:#101415e8!important;border:1px solid #3b4341!important;border-left:2px solid #a9decb!important;color:#f1eee4;font:500 13px/1.35 system-ui,sans-serif}
 #load-state .ls-k{font:600 .66rem/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#b9bab2}
 #load-state .ls-t{font:400 1.25rem/1.15 Georgia,serif}
 #load-state .ls-bar{height:2px;background:#2b3230;overflow:hidden}#load-state .ls-bar i{display:block;height:100%;width:4%;background:#a9decb;transition:width .25s}
@@ -395,7 +401,7 @@ d.innerHTML='<b>paeio · Living Wing</b><h1>This demonstrator needs 3D graphics 
       <section class="card review-context" aria-labelledby="review-context-title">
         <h3 id="review-context-title">Evidence &amp; reasoning</h3>
         <div class="review-meta"><span class="ep sim">Simulated scene</span><span class="ep evb">Authored observations</span></div>
-        <p class="note">Person records and Paperfinch are separate. Case findings are not an assessment of the selected individual.</p>
+        <p class="note">Person records and the synthetic appointment case file are separate. Case findings are not an assessment of the selected individual.</p>
         <div class="review-actions"><button type="button" data-review-target="v1">Documentary finding · V1</button><button type="button" data-review-target="v2">Composable reasoning · V2</button></div>
       </section>
       <section id="observation-review" class="card review-context" aria-label="Selected observation" hidden></section>
@@ -501,7 +507,7 @@ function select(id,focus=false){if(!actor(id))return;selected=id;renderSelection
 /* ── HUD rendering ── */
 function renderCrumbs(){const a=actor(selected);const items=[['HMP High Down · public footprint',()=>{arch?.opening.cancel('crumb');arch?.showMap();}],['Representative wing',()=>{if(layer==='gis')arch?.enterWing();else navigateScale(35);}],['L1 association',()=>{if(layer!=='gis')navigateScale(14);}]];const c=byId('crumbs');c.replaceChildren();const details=document.createElement('details');const summary=el('summary',{textContent:'Context',title:'Open spatial breadcrumb'});const menu=document.createElement('div');for(const [label,fn] of items)menu.append(el('button',{textContent:label,onclick:()=>{details.open=false;fn();}}));details.append(summary,menu);c.append(details,el('span',{className:'sep',textContent:'/'}));if(a)c.append(el('button',{textContent:nameOf(a),title:nameOf(a),onclick:focusSelected}));c.lastElementChild?.setAttribute('aria-current','page');}
 
-let uiSig='';function renderSelection(force=false){if(!snapshot)return;const a=actor(selected);if(!a)return;ring.position.set(a.position[0],a.position[1]+.025,a.position[2]);ring.visible=true;arch?.onSnapshot(snapshot,selected);const lw=snapshot.livingWing,sig=[mode,tab,selected,document.body.className,Math.floor(snapshot.worldTimeMs/1000),lw.knowledgeTimeMs,lw.scenario.knownStatus,lw.scenario.worldStatus,a.presentation.label,a.location.spaceId].join('|');if(!force&&sig===uiSig)return;uiSig=sig;byId('selected-role').textContent=roleOf(a);byId('selected-name').textContent=nameOf(a);byId('selected-activity').textContent=a.presentation.label+' · '+a.location.spaceId.replaceAll('-',' ');renderCrumbs();renderTabs();renderLeft();}
+let uiSig='';function renderSelection(force=false){if(!snapshot)return;const a=actor(selected);if(!a)return;ring.position.set(a.position[0],a.position[1]+.025,a.position[2]);ring.visible=!document.body.classList.contains('epistemic-guide-active')&&!document.body.classList.contains('demo-intro-active');arch?.onSnapshot(snapshot,selected);const lw=snapshot.livingWing,sig=[mode,tab,selected,document.body.className,Math.floor(snapshot.worldTimeMs/1000),lw.knowledgeTimeMs,lw.scenario.knownStatus,lw.scenario.worldStatus,a.presentation.label,a.location.spaceId].join('|');if(!force&&sig===uiSig)return;uiSig=sig;byId('selected-role').textContent=roleOf(a);byId('selected-name').textContent=nameOf(a);byId('selected-activity').textContent=a.presentation.label+' · '+a.location.spaceId.replaceAll('-',' ');renderCrumbs();renderTabs();renderLeft();}
 function epPill(state){const m=EPISTEMIC_META[state]??EPISTEMIC_META.UNKNOWN;return el('span',{className:'ep '+m.cls,textContent:m.short,title:m.label});}
 function intelCard(fieldKey,field){if(fieldKey==='identity')field={...field,detail:'Synthetic roster identity.'};if(fieldKey==='currentActivity')field={...field,detail:'Authored activity; physical contact is not established.'};if(fieldKey==='evidenceAtAsOf'&&field.withheldCount)field={...field,value:field.items?.length?`${field.items.length} observations available`:'UNKNOWN · No records available',detail:'Only records available at both clocks are shown.'};const st=field.state??'UNKNOWN';const cls='intel-field'+(st==='UNKNOWN'?' is-unk':st==='EVIDENCE_BACKED'?' is-evb':'');const box=el('div',{className:cls});box.dataset.intelField=fieldKey;box.dataset.epistemicState=st;box.append(el('div',{className:'intel-field-head'},el('span',{className:'intel-field-k',textContent:field.label}),...(st==='UNKNOWN'&&String(field.value).startsWith('UNKNOWN')?[]:[epPill(st)])),el('div',{className:'intel-field-v',textContent:field.value}));if(field.detail)box.append(el('div',{className:'intel-field-d',textContent:field.detail}));return box;}
 function handleGraphAction(action){if(!action)return;if(action.type==='person'&&action.personId){arch?.opening.cancel('intel-graph');select(action.personId,true);}else if(action.type==='drawing'){arch?.opening.cancel('intel-drawing');arch?.template?.open(action.sheet??'plan-0');}else if(action.type==='tab'&&action.tab){setTab(action.tab);}}
@@ -569,7 +575,7 @@ function renderLeft(){if(!snapshot)return;const s=snapshot.livingWing.scenario;
    src.replaceChildren(...rows);
    if (!rows.length) src.append(el('p',{className:'note',textContent:'No observations are admitted at these clocks. Synthetic viewpoints are still available.'}));
  }
- if(mode==='trace'){const a=actor(selected),p=arch?.profile,hist=snapshot.movementHistory?.[selected]??[];const tb=byId('trace-body');tb.replaceChildren(el('div',{className:'card'},el('div',{className:'t',textContent:nameOf(a),style:'font-weight:600'}),el('div',{className:'note',textContent:'Identity · '+(p?.dataOrigin??'SIMULATED')+' · '+(p?.contractVersion??'')})),el('div',{className:'sect eyebrow',textContent:'Simulated movement (not observed)'}),...hist.slice(-6).map(h=>el('div',{className:'note mono',textContent:time(h.timeMs??h.t??0)+' · '+h.position.map(v=>v.toFixed(1)).join(', ')})),el('div',{className:'sect eyebrow',textContent:'Observations · AS-OF'}),el('div',{className:'note',textContent:(p?p.associatedEvidence.availableCount+' available':'UNKNOWN')}),el('div',{className:'sect eyebrow',textContent:'Inference'}),el('div',{className:'unknown note',textContent:'Simulated movement is not evidence. Inspect the separate Paperfinch documentary case in Evidence.'}));}
+ if(mode==='trace'){const a=actor(selected),p=arch?.profile,hist=snapshot.movementHistory?.[selected]??[];const tb=byId('trace-body');tb.replaceChildren(el('div',{className:'card'},el('div',{className:'t',textContent:nameOf(a),style:'font-weight:600'}),el('div',{className:'note',textContent:'Identity · '+(p?.dataOrigin??'SIMULATED')+' · '+(p?.contractVersion??'')})),el('div',{className:'sect eyebrow',textContent:'Simulated movement (not observed)'}),...hist.slice(-6).map(h=>el('div',{className:'note mono',textContent:time(h.timeMs??h.t??0)+' · '+h.position.map(v=>v.toFixed(1)).join(', ')})),el('div',{className:'sect eyebrow',textContent:'Observations · AS-OF'}),el('div',{className:'note',textContent:(p?p.associatedEvidence.availableCount+' available':'UNKNOWN')}),el('div',{className:'sect eyebrow',textContent:'Inference'}),el('div',{className:'unknown note',textContent:'Simulated movement is not evidence. Inspect the separate appointment case file in Evidence.'}));}
  for(const b of document.querySelectorAll('#rail [data-mode]'))b.classList.toggle('active',b.dataset.mode===mode&&!document.body.classList.contains('collapsed-left'));for(const sct of document.querySelectorAll('[data-panel]'))sct.hidden=sct.dataset.panel!==mode;byId('left-title').textContent=mode.toUpperCase();}
 function renderStatus(){const s=snapshot.livingWing.scenario,lw=snapshot.livingWing;byId('obs-chip').textContent='OBS '+s.observations.length+' AVAILABLE';byId('obs-chip').className='chip';const gap=snapshot.worldTimeMs-lw.knowledgeTimeMs;byId('gap-status').textContent=gap>0?'Knowledge lag '+(gap/1000).toFixed(1)+' s':gap<0?'AS-OF ahead '+(-gap/1000).toFixed(1)+' s':'WORLD / AS-OF aligned';}
 function renderLab(){if(byId('lab').hidden||!snapshot)return;const a=actor(selected);const c=snapshot.consistency.find(c=>c.actorId===selected),art=characters.get(selected)?.qualification??{};dlFill('technical',[['Actor / entity',a.actorId+' / '+a.entityId],['Rig family',a.rig.family],['Animation',a.animation.clip+' · '+a.animation.sampleTimeSeconds.toFixed(2)+' s'],['Controller',a.behaviour.controllerState],['World velocity',a.velocity.map(v=>v.toFixed(2)).join(', ')+' m/s'],['Consumer agreement',Object.entries(c).filter(([k])=>k!=='actorId').map(([k,v])=>k+': '+(v?'AGREE':'MISMATCH')).join(' · ')],['Joints / IK',JSON.stringify(art)]]);const contact=characters.get(selected)?.lastContacts;byId('contact-status').textContent=contact?.length?'Kinematic foot checks: '+contact.map(c=>c.surfaceId??'UNKNOWN').join(', ')+' · no force or rail-contact claim':'Geometric contact UNKNOWN; displayed activity is authored.';const p=arch?.profile;byId('contract-json').textContent=p?JSON.stringify(p,null,1).slice(0,6000):'';byId('telemetry').textContent=JSON.stringify({camera:cam.getState(),arch:arch?.status(),worldTimeMs:snapshot.worldTimeMs,knowledgeTimeMs:snapshot.livingWing.knowledgeTimeMs,paused:snapshot.paused},null,1);const i=snapshot.livingWing.incident;byId('incident-records').textContent=i.enabled?[...i.events.map(e=>'SIMULATED EVENT · '+e.text),...i.observations.map(e=>'SYNTHETIC OBSERVATION · '+e.text),...i.interpretations.map(e=>'INTERPRETATION · '+e)].join('\n\n'):'';}
@@ -592,7 +598,7 @@ function command(c,propagate=false){if(c.action==='step'&&busy)return queue;cons
 function closeMenus(){byId('view-menu').hidden=true;byId('view-btn').setAttribute('aria-expanded','false');byId('search-results').hidden=true;}
 function setMode(m){const body=document.body;if(m===mode&&!body.classList.contains('collapsed-left'))body.classList.add('collapsed-left');else{mode=m;body.classList.remove('collapsed-left');}renderSelection(true);}
 function setTab(t){tab=t;renderSelection(true);}
-function setInspector(open){document.body.classList.toggle('collapsed-right',!open);byId('reopen-inspector').hidden=open;}
+function setInspector(open){if(open){byId('lab').hidden=true;byId('lab-btn').setAttribute('aria-expanded','false');}document.body.classList.toggle('collapsed-right',!open);byId('reopen-inspector').hidden=open;}
 for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{arch?.opening.cancel('view');setView(b.dataset.view);});
 for(const b of document.querySelectorAll('#rail [data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
 for(const b of document.querySelectorAll('#tabs [data-tab]'))b.onclick=()=>setTab(b.dataset.tab);
@@ -605,7 +611,7 @@ byId('timeline-toggle').onclick=()=>{const collapsed=byId('bot').classList.toggl
 byId('focus-btn').onclick=()=>{arch?.opening.cancel('focus');focusSelected();closeMenus();};
 byId('map-btn').onclick=()=>{arch?.opening.cancel('map');layer==='gis'?arch?.enterWing():arch?.showMap();closeMenus();};
 byId('opening-btn').onclick=()=>{arch?.opening.start();closeMenus();};
-byId('lab-btn').onclick=()=>{const l=byId('lab');l.hidden=!l.hidden;byId('lab-btn').setAttribute('aria-expanded',String(!l.hidden));renderLab();};byId('lab-close').onclick=()=>{byId('lab').hidden=true;byId('lab-btn').setAttribute('aria-expanded','false');};
+byId('lab-btn').onclick=()=>{const l=byId('lab');l.hidden=!l.hidden;byId('lab-btn').setAttribute('aria-expanded',String(!l.hidden));if(!l.hidden)setInspector(false);renderLab();};byId('lab-close').onclick=()=>{byId('lab').hidden=true;byId('lab-btn').setAttribute('aria-expanded','false');};
 byId('graph-expand').onclick=()=>{const p=document.querySelector('[data-tabpanel=relationships]');const expanded=p.classList.toggle('expanded-graph');byId('graph-expand').setAttribute('aria-expanded',String(expanded));byId('graph-expand').textContent=expanded?'Close expanded graph':'Expand graph';};
 byId('rel-mode-graph').onclick=()=>{relView='graph';renderSelection(true);};
 byId('rel-mode-matrix').onclick=()=>{relView='matrix';renderSelection(true);};
@@ -684,11 +690,24 @@ try{environment=await createLivingWingEnvironment({THREE,loader,scene});
  const identity=await(await fetch('./identity')).json();byId('identity').textContent='Commit '+identity.head+' · source '+identity.sourceDigest;
  arch=await installArch02({THREE,scene,cam,camera,characters,environment,getSnapshot:()=>snapshot,select,command,byId,setView,showTab:setTab,onLayer:l=>{layer=l;byId('cam-chip').textContent=l==='gis'?'SITE MAP · PUBLIC WGS84':camLabel[view]??'';}});renderSelection();
  const mountGuide=async()=>{
-   const {mountGuidedEpistemic}=await import('./guided-epistemic.mjs');
-   guidedEpistemic=mountGuidedEpistemic({getSnapshot:()=>snapshot,command:c=>command(c,true),onOpenWorkstation:()=>{
-     const url=new URL(location.href);url.searchParams.delete('guide');url.searchParams.set('opening','0');
-     history.replaceState(history.state,'',url);guidedEpistemic=undefined;
-   },onReplay:()=>{guidedEpistemic=undefined;return startGuide();}});
+   const [{mountGuidedEpistemic},{createGuidedSceneFx}]=await Promise.all([
+     import('./guided-epistemic.mjs'),
+     import('./guided-scene-fx.mjs'),
+   ]);
+   const sceneFx=createGuidedSceneFx({THREE,scene,camera,cam,container,invalidate});
+   ring.visible=false;outline.visible=false;byId('entity-label').hidden=true;
+   guidedEpistemic=mountGuidedEpistemic({
+     getSnapshot:()=>snapshot,
+     command:c=>command(c,true),
+     onPhaseChange:phase=>sceneFx.setPhase(phase),
+     onClose:()=>{sceneFx.dispose();ring.visible=!document.body.classList.contains('demo-intro-active');},
+     onOpenWorkstation:()=>{
+       const url=new URL(location.href);url.searchParams.delete('guide');url.searchParams.set('opening','0');
+       history.replaceState(history.state,'',url);guidedEpistemic=undefined;
+       setView('immersive');if(!matchMedia('(max-width:700px)').matches)setInspector(true);
+     },
+     onReplay:()=>{guidedEpistemic=undefined;return startGuide();},
+   });
  };
  // In-page start: prepare the same review session the ?guide=1 link prepares, then mount.
  let guideStarting=null;
@@ -699,7 +718,7 @@ try{environment=await createLivingWingEnvironment({THREE,loader,scene});
    const url=new URL(location.href);url.searchParams.set('guide','1');url.searchParams.delete('opening');history.replaceState(history.state,'',url);
    await mountGuide();
  })().finally(()=>{guideStarting=null;});
- const showIntro=()=>{if(!guidedEpistemic)showDemoIntro({onOpen:()=>setInspector(false),onExplore:()=>setInspector(true),onGuide:()=>startGuide().catch(e=>{byId('error').textContent=e.message;})});};
+ const showIntro=()=>{if(!guidedEpistemic)showDemoIntro({onOpen:()=>setInspector(false),onExplore:()=>{if(!matchMedia('(max-width:700px)').matches)setInspector(true);},onGuide:()=>startGuide().catch(e=>{byId('error').textContent=e.message;})});};
  window.paeioDemo={startGuide,showIntro};
  addTopGuideButton({onGuide:()=>startGuide().catch(e=>{byId('error').textContent=e.message;}),onAbout:showIntro});
  if(guided)await mountGuide();
@@ -720,7 +739,7 @@ function updateSpatialContext(now){
  const level=layer==='gis'?'SITE':semanticLevel;const far=level==='ESTATE'||level==='BUILDING';environment.estate.visible=layer!=='gis';const estateOpacity=THREE.MathUtils.smoothstep(distance,24,60);for(const o of environment.estate.children){if(o!==environment.estate.children[0])o.material.opacity=estateOpacity;}for(const c of characters.values())c.root.visible=!far;spatialState.semanticScale=level;spatialState.layers.estate=far;spatialState.layers.population=!far;
  byId('semantic-zoom').textContent=level+' · '+(level==='PERSON'?nameOf(a):level==='INTERIOR'?(space?.label??a?.location.spaceId??'UNKNOWN'):level==='SITE'?'High Down · public context':'Representative estate · synthetic, not geographically registered');
  const label=byId('entity-label');
- if(!root||layer==='gis'){outline.visible=false;label.hidden=true;return;}
+ if(!root||layer==='gis'||document.body.classList.contains('epistemic-guide-active')||document.body.classList.contains('demo-intro-active')){outline.visible=false;label.hidden=true;return;}
  root.updateMatrixWorld(true);outline.setFromObject(root);
  outline.visible=level==='PERSON'||level==='INTERIOR';
  const box=new THREE.Box3().setFromObject(root,true);if(box.isEmpty()){label.hidden=true;return;}
@@ -751,8 +770,9 @@ function frame(now){
   renderer.setSize(w,h,false);composer?.setSize(w,h);invalidate();
  }
  camera.aspect=w/Math.max(1,h);
- const leftCover=document.body.classList.contains('collapsed-left')?56:328;
- const rightCover=document.body.classList.contains('collapsed-right')?12:(w<=1400?324:344);
+ const guideOrIntro=document.body.classList.contains('epistemic-guide-active')||document.body.classList.contains('demo-intro-active');
+ const leftCover=guideOrIntro?0:(document.body.classList.contains('collapsed-left')?56:328);
+ const rightCover=guideOrIntro?0:(document.body.classList.contains('collapsed-right')?12:(w<=1400?324:344));
  camera.setViewOffset(w,h,(rightCover-leftCover)/2,0,w,h);camera.updateProjectionMatrix();cam.update(dt,now);controls.update();
  const paused=snapshot?.paused, presentation=paused?pausedPresentation(w,h):null;
  if(paused&&!redraw&&snapshot===lastSnapshot&&presentation===lastPresentation&&camera.projectionMatrix.equals(lastProjection))return;
@@ -776,19 +796,32 @@ const fillR=()=>{for(const i of document.querySelectorAll('.timeline input[type=
 </script><script type="module" src="./unified-shell.mjs"></script><script type="module" src="./fractal-nav.mjs"></script><script type="module" src="./atlas-stage.mjs"></script>
 <style id="phone-layer">
 @media (max-width:700px){
-  #left,#right,#fn-nav{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:108px!important;width:auto!important;max-height:46dvh!important;overflow:auto!important;z-index:30!important;border-radius:10px!important}
-  #fn-nav{display:none!important}
+  #top{left:0!important;right:0!important;width:100%!important;height:44px!important;padding:0 8px!important;gap:6px!important;overflow:hidden!important;display:flex!important;align-items:center!important;z-index:45!important}
+  #top .eyebrow,#crumbs,#search-wrap,#pu-surfaces,#obs-chip,#branch-chip,#top .chip,#matrix-btn,#lab-btn,#header-clock{display:none!important}
+  #top .top-right{margin-left:auto!important;display:flex!important;align-items:center!important;gap:4px!important;flex:0 1 auto!important;min-width:0!important}
+  #top .top-right button{padding:4px 7px!important;font-size:11px!important;min-height:28px!important;flex:0 0 auto!important}
+  #top #paperfinch-toggle{position:static!important;width:auto!important;height:auto!important;padding:4px 7px!important}
+  #view-menu{position:fixed!important;top:48px!important;right:8px!important;left:auto!important;width:min(260px,calc(100vw - 16px))!important;max-height:60dvh!important;overflow-y:auto!important;z-index:60!important}
+  body:not(.nav-open) #rail{display:none!important}
+  body.nav-open #rail{top:52px!important;left:8px!important;bottom:auto!important;z-index:35!important}
+  #left,#right{position:fixed!important;left:8px!important;right:8px!important;top:auto!important;bottom:108px!important;width:auto!important;max-height:46dvh!important;overflow:auto!important;z-index:30!important;border-radius:6px!important}
+  #fn-nav{display:none!important;position:fixed!important;left:60px!important;right:8px!important;top:52px!important;bottom:auto!important;width:auto!important;max-height:54dvh!important;overflow:auto!important;z-index:34!important}
   body.nav-open #fn-nav{display:block!important}
+  #tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important}
+  #tabs button{font-size:9.5px!important;padding:8px 2px!important;text-align:center!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+  #lab{left:8px!important;right:8px!important;width:auto!important;top:50px!important;bottom:60px!important;max-height:none!important}
   #reopen-inspector,#phone-nav-btn{position:fixed!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 60px)!important;z-index:31!important;min-height:36px;padding:0 14px}
   #reopen-inspector{right:8px!important}
   #phone-nav-btn{left:8px;background:rgba(8,12,20,.85);color:#eef3f6;border:1px solid #50647a;border-radius:2px}
   body:not(.collapsed-left):not(.collapsed-right) #right{display:none!important}
   #temporal-events,#semantic-zoom{display:none!important}
   #timeline-toggle{background:rgba(8,12,20,.9)!important;border:1px solid #50647a!important;color:#eef3f6!important;z-index:32!important;min-height:32px}
-  #bot{max-height:46dvh;overflow:auto}
-  #bot:not(.collapsed){left:8px!important;right:8px!important;bottom:8px!important;width:auto!important}
-  body:has(#bot:not(.collapsed)) :is(#phone-nav-btn,#reopen-inspector){display:none!important}
-  #bot.collapsed{left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;height:44px!important;min-height:0!important;padding:0!important;overflow:visible!important}
+  #bot{max-height:48dvh;overflow:auto}
+  #bot:not(.collapsed){grid-template-columns:minmax(0,1fr)!important;left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;padding:8px 10px!important}
+  #bot:not(.collapsed) #timeline-toggle{top:6px!important;right:8px!important}
+  body:has(#bot:not(.collapsed)) :is(#left,#right,#fn-nav,#phone-nav-btn,#reopen-inspector){display:none!important}
+  #bot.collapsed{left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;height:44px!important;min-height:0!important;padding:0!important;overflow:hidden!important}
+  #bot.collapsed>:not(#timeline-toggle){display:none!important}
   #bot.collapsed #timeline-toggle{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;top:0!important;right:0!important;bottom:0!important;font-size:14px}
 }
 @media (min-width:701px){#phone-nav-btn{display:none}}
@@ -797,9 +830,12 @@ const fillR=()=>{for(const i of document.querySelectorAll('.timeline input[type=
 <script id="phone-layer-js">
 (()=>{const mq=matchMedia('(max-width:700px)');if(!mq.matches)return;const b=document.body,$=i=>document.getElementById(i);let ready=false,touched=false;
 const showR=()=>{const r=$('reopen-inspector');if(r)r.hidden=false;};
-const keepOne=()=>{if(!ready)return;const L=!b.classList.contains('collapsed-left'),R=!b.classList.contains('collapsed-right');
- if(L){b.classList.remove('nav-open');if(R){b.classList.add('collapsed-right');showR();}}
- else if(R){b.classList.remove('nav-open');b.classList.add('collapsed-left');}};
+let syncing=false;
+const keepOne=()=>{if(!ready||syncing)return;syncing=true;try{
+ const L=!b.classList.contains('collapsed-left'),R=!b.classList.contains('collapsed-right');
+ if(L){if(b.classList.contains('nav-open'))b.classList.remove('nav-open');if(R){b.classList.add('collapsed-right');showR();}}
+ else if(R){if(b.classList.contains('nav-open'))b.classList.remove('nav-open');if(!b.classList.contains('collapsed-left'))b.classList.add('collapsed-left');}
+}finally{syncing=false;}};
 new MutationObserver(keepOne).observe(b,{attributes:true,attributeFilter:['class']});
 const r0=$('reopen-inspector');if(r0)r0.addEventListener('click',()=>setTimeout(()=>{b.classList.remove('nav-open');b.classList.add('collapsed-left')},0),true);
 $('phone-nav-btn').addEventListener('click',()=>{touched=true;const open=!b.classList.contains('nav-open');b.classList.toggle('nav-open',open);if(open){b.classList.add('collapsed-left','collapsed-right');showR();}});

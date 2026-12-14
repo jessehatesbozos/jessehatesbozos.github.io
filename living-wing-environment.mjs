@@ -127,12 +127,12 @@ export async function createLivingWingEnvironment({ THREE, loader, scene }) {
   }
   chair('conversation-chair-a', [-2.65, 0, 1], Math.PI / 2);
   chair('conversation-chair-b', [-2.65, 0, 2.1], Math.PI / 2);
-  const coffee = new THREE.Group(); coffee.position.set(-1.8, 0, 1.55); props.add(coffee);
-  box('LOW_TABLE_TOP', [.65, .07, .6], [0, .48, 0], materials.warmWood, coffee);
+  const coffee = new THREE.Group(); coffee.position.set(-1.75, 0, 1.55); props.add(coffee);
+  box('LOW_TABLE_TOP', [.48, .06, .54], [0, .48, 0], materials.warmWood, coffee);
   cylinder('LOW_TABLE_STEM', .045, .43, [0, .235, 0], materials.steel, coffee);
   cylinder('LOW_TABLE_BASE', .24, .025, [0, .02, 0], materials.dark, coffee);
-  for (const z of [1.4, 1.68]) {
-    const cup = cylinder('MUG', .045, .08, [-1.8, .56, z], materials.cream); cup.userData.syntheticProp = true;
+  for (const z of [1.42, 1.68]) {
+    const cup = cylinder('MUG', .045, .08, [-1.75, .55, z], materials.cream); cup.userData.syntheticProp = true;
   }
   box('NOTICE_BOARD_FRAME', [.09, 1.1, 1.6], [-3.24, 1.65, 2.3], materials.warmWood);
   box('NOTICE_BOARD', [.035, .95, 1.45], [-3.18, 1.65, 2.3], materials.linen);
@@ -184,10 +184,10 @@ export async function createLivingWingEnvironment({ THREE, loader, scene }) {
     surface(`inner-handrail-${side}`, 'capsule-segment', { start: [side * 1.7, 4.1, -22.8], end: [side * 1.7, 4.1, 25.3], radius: .035, note: 'Representative analytic proxy; mesh contact requires independent qualification' });
   }
   const anchors = {
-    poolTable: { position: [0, 0, -6], surfaceY: .835, players: [[-1.45, 0, -6], [1.45, 0, -6]] },
+    poolTable: { position: [0, 0, -6], surfaceY: .835, players: [[0, 0, -8.15], [0, 0, -3.85]] },
     conversation: { seats: [[-2.65, 0, 1], [-2.65, 0, 2.1]], seatHeight: .51, facingYaw: Math.PI / 2 },
     railRest: { positions: [[-2.35, 3, -6], [2.35, 3, -2]], railHeight: 4.1, innerRailX: 1.7 },
-    cleaning: { cart: [2.7, 0, 5], orderlies: [[2.3, 0, 5.6], [1.9, 0, 7]] },
+    cleaning: { cart: [2.7, 0, 5], orderlies: [[2.3, 0, 5.6], [2.05, 0, 7.2]] },
     standing: [[-2.5, 0, 9], [2.5, 0, 10]],
     duty: [2.1, 0, 17], healthcare: [2.5, 0, -20],
     walkingRoute: [[-1, 0, -14], [-1, 0, 14], [1, 0, 14], [1, 0, -14]],

@@ -107,27 +107,37 @@ function fadeTick() {
 }
 // ---------- glass navigator ----------
 document.head.append(el('style', { id: 'fn-style' }, `
-#fn-nav{position:fixed;top:52px;left:68px;width:244px;z-index:40;background:rgba(41,42,39,.58) !important;backdrop-filter:blur(16px) saturate(1.15) !important;-webkit-backdrop-filter:blur(16px) saturate(1.15) !important;border:1px solid rgba(241,238,228,.14) !important;border-top:2px solid #ef896a !important;color:#f1eee4;font:12px Arial,Helvetica,sans-serif}
-#fn-nav header{display:flex;align-items:center;gap:6px;padding:7px 9px;border-bottom:1px solid rgba(241,238,228,.10)}
-#fn-nav header b{font:500 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;color:#efae75;margin-right:auto}
-#fn-nav header button{background:transparent;border:1px solid rgba(241,238,228,.18);color:#f1eee4;width:24px;height:22px;padding:0;cursor:pointer;font:13px/1 Arial}
+#fn-nav{position:fixed;top:62px;left:66px;width:244px;z-index:40;background:rgba(10,14,22,.62) !important;backdrop-filter:blur(24px) saturate(145%) !important;-webkit-backdrop-filter:blur(24px) saturate(145%) !important;border:1px solid rgba(196,220,245,.12) !important;border-radius:12px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.44) !important;color:#edf2f7;font:12px Inter,-apple-system,system-ui,sans-serif}
+#fn-nav.fn-collapsed{width:auto !important;border-radius:999px !important}
+#fn-nav.fn-collapsed ol,#fn-nav.fn-collapsed footer{display:none !important}
+#fn-nav header{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid rgba(196,220,245,.10)}
+#fn-nav.fn-collapsed header{border-bottom:0;padding:5px 10px}
+#fn-nav header b{font:600 10px/1 "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#8b9bb0;margin-right:auto;cursor:pointer;display:flex;align-items:center;gap:6px}
+#fn-nav header b span{color:#66d9ff;font-weight:600}
+#fn-nav header button{background:rgba(255,255,255,.05);border:1px solid rgba(196,220,245,.16);border-radius:6px !important;color:#edf2f7;width:22px;height:20px;padding:0;cursor:pointer;font:12px/1 system-ui}
 #fn-nav header button:disabled{opacity:.3;cursor:default}
 #fn-nav ol{list-style:none;margin:0;padding:6px 0;position:relative}
-#fn-nav ol::before{content:'';position:absolute;left:17px;top:12px;bottom:12px;border-left:1px solid rgba(241,238,228,.22)}
-#fn-nav li button{display:grid;grid-template-columns:18px 1fr;gap:6px;width:100%;text-align:left;background:none;border:0;color:#c2bfb2;padding:4px 9px;cursor:pointer;font:12px Arial}
-#fn-nav li button i{width:7px;height:7px;margin:4px 0 0 5px;border:1px solid #c2bfb2;background:#20211f;position:relative;z-index:1}
-#fn-nav li button span small{display:block;font:10px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:#8f8c80;letter-spacing:.03em}
-#fn-nav li[aria-current=step] button{color:#f2dc88}
-#fn-nav li[aria-current=step] button i{background:#f2dc88;border-color:#f2dc88}
-#fn-nav li.done button i{background:#c2bfb2}
-#fn-nav li.bnd{margin:4px 9px;padding:5px 0 5px 22px;border-top:1px dashed #ef896a;border-bottom:1px dashed #ef896a;font:9.5px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;color:#ef896a;letter-spacing:.03em}
-#fn-nav footer{padding:6px 9px;border-top:1px solid rgba(241,238,228,.10);font:10px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c2bfb2}
+#fn-nav ol::before{content:'';position:absolute;left:17px;top:12px;bottom:12px;border-left:1px solid rgba(196,220,245,.16)}
+#fn-nav li button{display:grid;grid-template-columns:18px 1fr;gap:6px;width:100%;text-align:left;background:none;border:0;color:#8b9bb0;padding:4px 10px;cursor:pointer;font:12px Inter,system-ui}
+#fn-nav li button i{width:7px;height:7px;margin:4px 0 0 5px;border-radius:50% !important;border:1px solid #8b9bb0;background:#0a0e16;position:relative;z-index:1}
+#fn-nav li button span small{display:block;font:10px/1.3 "SF Mono",ui-monospace,Menlo,monospace;color:#5c6b7e;letter-spacing:.03em}
+#fn-nav li[aria-current=step] button{color:#66d9ff}
+#fn-nav li[aria-current=step] button i{background:#66d9ff;border-color:#66d9ff;box-shadow:0 0 8px rgba(102,217,255,.6)}
+#fn-nav li.done button i{background:#8b9bb0;border-color:#8b9bb0}
+#fn-nav li.bnd{margin:4px 10px;padding:5px 0 5px 22px;border-top:1px dashed rgba(184,168,248,.35);border-bottom:1px dashed rgba(184,168,248,.35);font:9.5px/1.35 "SF Mono",ui-monospace,Menlo,monospace;color:#b8a8f8;letter-spacing:.03em}
+#fn-nav footer{padding:6px 10px;border-top:1px solid rgba(196,220,245,.10);font:10px/1.45 "SF Mono",ui-monospace,Menlo,monospace;color:#8b9bb0}
 #fn-nav footer label{display:flex;gap:6px;align-items:center;margin-top:3px;cursor:pointer}
 `));
-const nav = el('section', { id: 'fn-nav', 'aria-label': 'Fractal navigation' });
-nav.innerHTML = '<header><b>01 / NAVIGATION</b><button type="button" data-b title="Back (Alt+Left)" aria-label="Back">&#8249;</button><button type="button" data-f title="Forward (Alt+Right)" aria-label="Forward">&#8250;</button></header><ol></ol><footer><div data-ctx></div><label for="fn-obstruction-fade"><input id="fn-obstruction-fade" type="checkbox" data-o checked> Obstruction fade</label></footer>';
+const nav = el('section', { id: 'fn-nav', class: 'fn-collapsed', 'aria-label': 'Spatial navigation' });
+nav.innerHTML = '<header><b id="fn-toggle" role="button" tabindex="0" aria-expanded="false" title="Toggle spatial navigation tree">01 / NAV <span data-cur>WING</span></b><button type="button" data-b title="Back (Alt+Left)" aria-label="Back">&#8249;</button><button type="button" data-f title="Forward (Alt+Right)" aria-label="Forward">&#8250;</button></header><ol></ol><footer><div data-ctx></div><label for="fn-obstruction-fade"><input id="fn-obstruction-fade" type="checkbox" data-o checked> Obstruction fade</label></footer>';
 document.body.append(nav);
-const ol = nav.querySelector('ol'), ctx = nav.querySelector('[data-ctx]');
+const toggleNav = () => {
+  const collapsed = nav.classList.toggle('fn-collapsed');
+  nav.querySelector('#fn-toggle')?.setAttribute('aria-expanded', String(!collapsed));
+};
+nav.querySelector('#fn-toggle').onclick = toggleNav;
+nav.querySelector('#fn-toggle').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleNav(); } };
+const ol = nav.querySelector('ol'), ctx = nav.querySelector('[data-ctx]'), curBadge = nav.querySelector('[data-cur]');
 const picker = el('select', { id: 'fn-room-picker', 'aria-label': 'Synthetic room', disabled: '' });
 const pickerLabel = el('label', { for: 'fn-room-picker' }, 'Synthetic room'); pickerLabel.append(picker); nav.querySelector('footer').append(pickerLabel);
 const provenance = el('div', {}, 'Rendered synthetic model only. Drawings retained separately; they do not register to this index.');
@@ -148,6 +158,7 @@ const ORDER = RUNGS.filter(r => r[0] !== 'BOUNDARY').map(r => r[0]);
 let lastPaint = '';
 function paint() {
   const l = level(), reg = S.spatialState?.geographicRegistration ?? 'UNKNOWN', st = S.state, a = S.actor(st.selected);
+  if (curBadge) curBadge.textContent = l;
   picker.disabled = RI?.meta.registration !== 'SYNTHETIC_LOCAL_ONLY' || picker.options.length < 2 || inGis();
   if (picker.value !== (roomFocus ?? '')) picker.value = roomFocus ?? '';
   const key = [l, reg, st.selected, roomFocus, selRoom()?.roomId, roomIndexStatus, idx, hist.length, $('#world-output')?.textContent, $('#knowledge-output')?.textContent].join('|'); if (key === lastPaint) return; lastPaint = key;
@@ -160,7 +171,7 @@ function paint() {
   nav.querySelector('[data-b]').disabled = idx <= 0; nav.querySelector('[data-f]').disabled = idx >= hist.length - 1;
   ctx.textContent = `WORLD ${$('#world-output')?.textContent ?? '-'}  AS-OF ${$('#knowledge-output')?.textContent ?? '-'}  preserved | history ${idx + 1}/${hist.length}`;
 }
-function place() { const L = $('#left'); const r = L && getComputedStyle(L).display !== 'none' && !document.body.classList.contains('collapsed-left') ? L.getBoundingClientRect() : null; nav.style.left = (r && r.width ? r.right + 8 : 68) + 'px'; }
+function place() { const L = $('#left'); const r = L && getComputedStyle(L).display !== 'none' && !document.body.classList.contains('collapsed-left') ? L.getBoundingClientRect() : null; nav.style.left = (r && r.width ? r.right + 10 : 66) + 'px'; }
 document.addEventListener('keydown', e => { if (e.target.closest?.('input,textarea,select')) return; if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); back(); } if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); forward(); } });
 // Independent cadences: navigation observe 4 Hz, occlusion 8 Hz; rendering stays on the app's own rAF loop.
 setInterval(() => { observe(); paint(); place(); syncRoomHighlight(); }, 250);

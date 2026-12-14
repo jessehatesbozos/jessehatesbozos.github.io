@@ -45,56 +45,69 @@ const css = `
 document.head.append(el('style', { id: 'pu-style' }, css));
 
 
-// ---------- Scientific Atlas identity (tokens from jessehatesbozos.github.io design/scientific-atlas) ----------
-const atlasCss = `
-:root{--bg:#20211f !important;--shell:#20211f;--paper:#292a27;--panel:#292a27 !important;--panel2:#2e302c !important;--line:#50514a !important;--line2:#66675c !important;--ink:#f1eee4 !important;--muted:#c2bfb2 !important;--accent:#efae75 !important;--accent2:#f2dc88 !important;--tertiary:#c2bfb2 !important;--warn:#f2dc88 !important;--bad:#ef896a !important;--unk:#c2bfb2 !important;--glow:none !important;--r:0px !important;--selection-bg:#3a332a !important;--coral:#ef896a;--amber:#efae75;--sulphur:#f2dc88;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-html,body{background:#20211f !important;color:#f1eee4;font-family:Arial,Helvetica,sans-serif !important}
-*{border-radius:0 !important;box-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;text-shadow:none !important}
-#top,#rail,#bot,#left,#right,#lab,#drawings,#matrix-modal,#paperfinch,#view-menu,#temporal-events,#search-results{background:#292a27 !important;border-color:#50514a !important;color:#f1eee4}
-#top{border-bottom:1px solid #50514a !important}
-#right,#lab,#paperfinch{border-top:2px solid #efae75 !important}
-#left,#drawings{border-top:2px solid #ef896a !important}
-#bot{border-top:2px solid #efae75 !important}
-.eyebrow,#rail button,#tabs button,[role=tab],#left h3,#bot .eyebrow,.timeline label span{font-family:var(--mono) !important;letter-spacing:.075em !important;text-transform:uppercase}
-.eyebrow,#left h3{color:#efae75 !important}
-button{border-radius:0 !important;font-family:Arial,Helvetica,sans-serif}
-button:not(.ge-primary):not(.ge-explore):not(.di-primary):not(.demo-top-guide):not(#play):hover{color:#f2dc88 !important;border-color:#efae75 !important}
-button[aria-pressed=true],button.active,[role=tab][aria-selected=true]{border-color:#efae75 !important;background:#3a332a !important;color:#ffc38e !important}
-#play{background:#efae75 !important;border-color:#efae75 !important;color:#20211f !important;font-weight:600}
-#rail button.active{background:#3a332a !important;border-color:#efae75 !important;color:#f2dc88 !important}
-#clock,#world-output,#knowledge-output,.mono{font-family:var(--mono) !important;letter-spacing:-.02em}
-input[type=range]{accent-color:#efae75}
-#world-playhead{background:#efae75 !important}#asof-playhead{background:#f2dc88 !important}#time-gap{background:repeating-linear-gradient(90deg,#ef896a 0 3px,transparent 3px 6px) !important}
-select,input[type=search],input[type=text],#search{background:#22231f !important;border:1px solid #66675c !important;color:#f1eee4 !important}
-:focus-visible{outline:2px solid #f2dc88 !important;outline-offset:3px}
-#gis-map{background:#20211f !important}
-#drawings .sheet{background:#20211f !important;border:1px solid #50514a}
-#drawings .sheet svg{background:#20211f !important}
-#drawings .sheet svg rect[fill="#fbfcfd"]{fill:#20211f !important}
-#drawings .sheet svg text{fill:#f1eee4 !important;font-family:Arial,Helvetica,sans-serif}
-#drawings .sheet svg line,#drawings .sheet svg path,#drawings .sheet svg polyline{stroke:#c2bfb2}
-#drawings .sheet svg rect:not([fill="#fbfcfd"]){fill-opacity:.32 !important;stroke:#c2bfb2 !important;stroke-width:.8}
-#drawings .sheet svg circle{fill:#f2dc88 !important}
-#drawings .legend{color:#c2bfb2 !important;font-family:var(--mono)}
-#world-playhead,#asof-playhead{box-shadow:none !important}
-#drawings header button{background:transparent !important;border-color:#50514a !important;color:#f1eee4 !important}
-#drawings header button.active{background:#3a332a !important;border-color:#efae75 !important;color:#ffc38e !important}
-#drawings th{background:#2e302c !important;color:#efae75}
-#drawings table{color:#f1eee4 !important}
-#entity-label,.entity-label{background:#20211f !important;border:1px solid #efae75 !important;color:#f1eee4 !important;font-family:var(--mono) !important}
-#pu-surfaces{border-color:#50514a !important}
-#pu-surfaces button{font-family:var(--mono) !important;color:#c2bfb2 !important;border-color:#50514a !important;letter-spacing:.12em !important}
-#pu-surfaces button[aria-pressed=true]{background:#3a332a !important;color:#ffc38e !important}
-#pu-net{background:#20211f !important;border:1px solid #50514a !important;border-top:2px solid #ef896a !important;color:#f1eee4 !important;font-family:Arial,Helvetica,sans-serif !important}
-#pu-net header,#pu-net footer,#pu-net .side{border-color:#50514a !important}
-#pu-net header b{font:500 11px/1.5 var(--mono) !important;letter-spacing:.075em !important;color:#efae75}
-#pu-net header b::before{content:"04 / ";color:#ef896a}
-#pu-net header .clk,#pu-net footer{font-family:var(--mono) !important;color:#c2bfb2 !important}
-#pu-net .side h4{font:500 10px/1.4 var(--mono) !important;letter-spacing:.15em !important;color:#efae75 !important}
-#pu-net .side{background:#292a27}
+// ---------- Spatial Glass Design System (Lattice / Gotham / visionOS aesthetic) ----------
+const spatialCss = `
+:root{--bg:#06090f !important;--shell:#06090f;--paper:rgba(10,14,22,.64);--panel:rgba(10,14,22,.64) !important;--panel2:rgba(16,22,34,.84) !important;--line:rgba(196,220,245,.12) !important;--line2:rgba(196,220,245,.18) !important;--ink:#edf2f7 !important;--muted:#8b9bb0 !important;--accent:#66d9ff !important;--accent2:#b8a8f8 !important;--tertiary:#5c6b7e !important;--warn:#f2b968 !important;--bad:#f27c72 !important;--ok:#6ee0b8 !important;--unk:#b8a8f8 !important;--selection-bg:rgba(102,217,255,.14) !important;--mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+html,body{background:#06090f !important;color:#edf2f7;font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif !important;-webkit-font-smoothing:antialiased}
+#top,#rail,#bot,#left,#right,#lab,#drawings,#matrix-modal,#paperfinch,#view-menu,#temporal-events,#search-results{
+  background:rgba(10,14,22,.62) !important;
+  backdrop-filter:blur(24px) saturate(145%) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(145%) !important;
+  border:1px solid rgba(196,220,245,.12) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 16px 48px rgba(0,0,0,.44) !important;
+  color:#edf2f7
+}
+#drawings,#matrix-modal,#lab,#paperfinch{background:rgba(10,14,22,.84) !important}
+.eyebrow,#rail button,#tabs button,[role=tab],#left h3,#bot .eyebrow,.timeline label span{font-family:var(--mono) !important;letter-spacing:.09em !important;text-transform:uppercase}
+.eyebrow,#left h3{color:#8b9bb0 !important}
+button{border-radius:8px !important;font-family:Inter,-apple-system,system-ui,sans-serif;border-color:rgba(196,220,245,.16);background:rgba(255,255,255,.05);color:#edf2f7}
+button:not(.ge-primary):not(.ge-explore):not(.di-primary):not(.demo-top-guide):not(#play):hover{color:#ffffff !important;background:rgba(102,217,255,.12) !important;border-color:rgba(102,217,255,.38) !important}
+button[aria-pressed=true],button.active,[role=tab][aria-selected=true]{border-color:rgba(102,217,255,.55) !important;background:rgba(102,217,255,.16) !important;color:#e6f7ff !important}
+#tabs button[aria-selected=true],#tabs button.active{background:transparent !important;border-color:transparent !important;border-bottom:2px solid #66d9ff !important;border-radius:0 !important;color:#ffffff !important}
+#play{background:#66d9ff !important;border-color:#66d9ff !important;color:#05131a !important;border-radius:999px !important;font-weight:650}
+#play:hover{background:#8ee3ff !important}
+#rail button.active{background:rgba(102,217,255,.16) !important;border-color:rgba(102,217,255,.5) !important;color:#66d9ff !important}
+#clock,#world-output,#knowledge-output,.mono{font-family:var(--mono) !important;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+input[type=range]{accent-color:#66d9ff}
+#world-playhead{background:#66d9ff !important;border-left-color:#66d9ff !important}
+#asof-playhead{background:transparent !important;border-left:2px dashed #b8a8f8 !important}
+#time-gap{background:rgba(184,168,248,.18) !important}
+select,input[type=search],input[type=text],#search{background:rgba(255,255,255,.05) !important;border:1px solid rgba(196,220,245,.16) !important;border-radius:8px !important;color:#edf2f7 !important}
+#search{border-radius:999px !important}
+:focus-visible{outline:2px solid #66d9ff !important;outline-offset:2px}
+#gis-map{background:#06090f !important}
+#drawings .sheet{background:#090d14 !important;border:1px solid rgba(196,220,245,.14);border-radius:10px}
+#drawings .sheet svg{background:#090d14 !important}
+#drawings .sheet svg rect[fill="#fbfcfd"]{fill:#090d14 !important}
+#drawings .sheet svg text{fill:#edf2f7 !important;font-family:Inter,system-ui,sans-serif}
+#drawings .sheet svg line,#drawings .sheet svg path,#drawings .sheet svg polyline{stroke:#7d92a8}
+#drawings .sheet svg rect:not([fill="#fbfcfd"]){fill-opacity:.24 !important;stroke:#8ca3ba !important;stroke-width:.8}
+#drawings .sheet svg circle{fill:#66d9ff !important}
+#drawings .legend{color:#8b9bb0 !important;font-family:var(--mono)}
+#drawings header button{background:rgba(255,255,255,.05) !important;border-color:rgba(196,220,245,.16) !important;color:#edf2f7 !important;border-radius:999px !important}
+#drawings header button.active{background:rgba(102,217,255,.18) !important;border-color:#66d9ff !important;color:#ffffff !important}
+#drawings th{background:#121926 !important;color:#66d9ff}
+#drawings table{color:#edf2f7 !important}
+#entity-label,.entity-label{background:rgba(10,14,22,.76) !important;backdrop-filter:blur(16px) !important;-webkit-backdrop-filter:blur(16px) !important;border:1px solid rgba(102,217,255,.38) !important;border-radius:999px !important;padding:4px 10px !important;color:#edf2f7 !important;font:500 11px/1.2 Inter,system-ui,sans-serif !important}
+#pu-surfaces{border:1px solid rgba(196,220,245,.14) !important;border-radius:999px !important;background:rgba(255,255,255,.03)}
+#pu-surfaces button{font-family:var(--mono) !important;font-size:9.5px !important;color:#8b9bb0 !important;border:0 !important;border-right:1px solid rgba(196,220,245,.10) !important;border-radius:0 !important;background:transparent !important;letter-spacing:.10em !important;padding:7px 10px !important}
+#pu-surfaces button:last-child{border-right:0 !important}
+#pu-surfaces button[aria-pressed=true]{background:rgba(102,217,255,.16) !important;color:#66d9ff !important}
+#pu-net{background:rgba(10,14,22,.86) !important;backdrop-filter:blur(26px) saturate(145%) !important;-webkit-backdrop-filter:blur(26px) saturate(145%) !important;border:1px solid rgba(196,220,245,.16) !important;border-radius:14px !important;color:#edf2f7 !important;font-family:Inter,system-ui,sans-serif !important}
+#pu-net header,#pu-net footer,#pu-net .side{border-color:rgba(196,220,245,.12) !important}
+#pu-net header b{font:600 10.5px/1.5 var(--mono) !important;letter-spacing:.12em !important;color:#66d9ff}
+#pu-net header b::before{content:"04 / ";color:#8b9bb0}
+#pu-net header .clk,#pu-net footer{font-family:var(--mono) !important;color:#8b9bb0 !important}
+#pu-net .side h4{font:600 10px/1.4 var(--mono) !important;letter-spacing:.12em !important;color:#66d9ff !important}
+#pu-net .side{background:rgba(14,20,32,.45)}
+#reopen-inspector,#phone-nav-btn{border-radius:999px !important;background:rgba(10,14,22,.74) !important;backdrop-filter:blur(20px) !important;-webkit-backdrop-filter:blur(20px) !important;border:1px solid rgba(196,220,245,.18) !important}
+.ep.est{color:#6ee0b8 !important;border:1px solid rgba(110,224,184,.35) !important;background:rgba(110,224,184,.10) !important;border-radius:999px !important;padding:2px 7px !important}
+.ep.sim{color:#66d9ff !important;border:1px solid rgba(102,217,255,.35) !important;background:rgba(102,217,255,.10) !important;border-radius:999px !important;padding:2px 7px !important}
+.ep.evb{color:#6ee0b8 !important;border:1px solid rgba(110,224,184,.4) !important;background:rgba(110,224,184,.12) !important;border-radius:999px !important;padding:2px 7px !important}
+.ep.unk{color:#b8a8f8 !important;border:1px dashed rgba(184,168,248,.45) !important;background:rgba(184,168,248,.08) !important;border-radius:999px !important;padding:2px 7px !important}
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 `;
-document.body.append(el('style', { id: 'pu-atlas' }, atlasCss));
+document.body.append(el('style', { id: 'pu-atlas' }, spatialCss));
 // ---------- surfaces: one navigation over capabilities that already exist ----------
 const click = sel => { const b = typeof sel === 'string' ? $(sel) : sel; if (b) b.click(); return !!b; };
 const byText = (re, root = document) => [...root.querySelectorAll('button,[role=tab]')].find(b => re.test(b.innerText || ''));
@@ -127,9 +140,9 @@ net.querySelector('[data-x]').onclick = () => toggleNet(false);
 function toggleNet(force) { const on = force ?? !net.classList.contains('open'); net.classList.toggle('open', on); bar.querySelector('[data-s=Reasoning]').setAttribute('aria-pressed', String(on)); if (on) render(true); }
 
 const COL = { SOURCE: 0, OBSERVATION: 1, HYPOTHESIS: 2, QUESTION: 3, ASSUMPTION: 3, MISSING_INFORMATION: 3, PREDICTED_CONSEQUENCE: 4 };
-const CLS = { UNSUPPORTED: '#c2bfb2', SUPPORTED: '#efae75', STILL_POSSIBLE: '#efae75', DISPUTED: '#f2dc88', IMPOSSIBLE: '#ef896a', CONTRADICTED: '#ef896a', UNRESOLVED: '#c2bfb2' };
+const CLS = { UNSUPPORTED: '#8b9bb0', SUPPORTED: '#6ee0b8', STILL_POSSIBLE: '#66d9ff', DISPUTED: '#f2b968', IMPOSSIBLE: '#f27c72', CONTRADICTED: '#f27c72', UNRESOLVED: '#8b9bb0' };
 const GLYPH = { UNSUPPORTED: 'ring', SUPPORTED: 'dot', STILL_POSSIBLE: 'dot', DISPUTED: 'half', IMPOSSIBLE: 'cross', CONTRADICTED: 'cross', UNRESOLVED: 'dash' };
-const EDGE = { SUPPORT: ['#f1eee4', ''], CONTRADICT: ['#ef896a', '5 3'], CANDIDATE: ['#66675c', '1 3'], PRODUCED: ['#66675c', '2 3'], DUPLICATE_OF: ['#c2bfb2', '1 2'], PREDICTS: ['#50514a', '6 4'], QUALIFIES: ['#f2dc88', '3 3'], LIMITS: ['#f2dc88', '3 3'] };
+const EDGE = { SUPPORT: ['#edf2f7', ''], CONTRADICT: ['#f27c72', '5 3'], CANDIDATE: ['#5c6b7e', '1 3'], PRODUCED: ['#5c6b7e', '2 3'], DUPLICATE_OF: ['#8b9bb0', '1 2'], PREDICTS: ['#3d4a5c', '6 4'], QUALIFIES: ['#b8a8f8', '3 3'], LIMITS: ['#b8a8f8', '3 3'] };
 const fmt = ms => { const t = 8 * 3600 + Math.floor(ms / 1000); return [t / 3600 | 0, (t / 60 | 0) % 60, t % 60].map(n => String(n).padStart(2, '0')).join(':'); };
 let last = '', selected = null;
 const label = n => n.type === 'HYPOTHESIS' ? n.text : n.type === 'OBSERVATION' ? `${n.id}  ${n.sourceId}` : n.type === 'SOURCE' ? `${n.id}  ${n.originId}` : (n.text ?? n.id);
@@ -150,13 +163,13 @@ function render(force) {
   const W = svg.clientWidth || 640, H = svg.clientHeight || 300, cx = i => 70 + i * ((W - 140) / 4), pos = new Map();
   cols.forEach((c, i) => c.forEach((n, j) => pos.set(n.id, [cx(i), (j + 1) * H / (c.length + 1)])));
   const NW = Math.max(96, Math.min(200, (W - 140) / 4 - 14)); for (const [id, p] of pos) pos.set(id, [p[0], p[1]]); const anchor = id => { const p = pos.get(id); return p && [p[0] - NW / 2, p[1]]; };
-  svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const cg = sv('g', { 'aria-hidden': 'true' }); for (let k = 1; k <= 9; k++) cg.append(sv('ellipse', { cx: W * .52, cy: H * .58, rx: k * W * .07, ry: k * H * .085, fill: 'none', stroke: '#2e302c', 'stroke-width': .8 })); for (let k = 0; k <= 4; k++) { const xx = cx(k); cg.append(sv('path', { d: `M${xx},22 L${xx},${H - 18}`, stroke: '#2a2b28', 'stroke-width': .6, 'stroke-dasharray': '1 5' })); } svg.append(cg);
-  ['SOURCES', 'OBSERVATIONS', 'HYPOTHESES', 'QUESTION', 'CONSEQUENCES'].forEach((t, i) => { const tx = sv('text', { x: cx(i), y: 14, 'text-anchor': 'middle', fill: '#efae75', 'font-size': 9, 'font-family': 'ui-monospace,SFMono-Regular,Consolas,monospace', 'letter-spacing': '.12em' }); tx.textContent = `0${i + 1} / ${t}`; svg.append(tx); });
+  svg.replaceChildren(); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); const cg = sv('g', { 'aria-hidden': 'true' }); for (let k = 1; k <= 9; k++) cg.append(sv('ellipse', { cx: W * .52, cy: H * .58, rx: k * W * .07, ry: k * H * .085, fill: 'none', stroke: 'rgba(196,220,245,0.08)', 'stroke-width': .8 })); for (let k = 0; k <= 4; k++) { const xx = cx(k); cg.append(sv('path', { d: `M${xx},22 L${xx},${H - 18}`, stroke: 'rgba(196,220,245,0.07)', 'stroke-width': .6, 'stroke-dasharray': '1 5' })); } svg.append(cg);
+  ['SOURCES', 'OBSERVATIONS', 'HYPOTHESES', 'QUESTION', 'CONSEQUENCES'].forEach((t, i) => { const tx = sv('text', { x: cx(i), y: 14, 'text-anchor': 'middle', fill: '#66d9ff', 'font-size': 9, 'font-family': '"SF Mono",ui-monospace,Menlo,monospace', 'letter-spacing': '.12em' }); tx.textContent = `0${i + 1} / ${t}`; svg.append(tx); });
   const near = new Set(selected ? [selected] : []); if (selected) for (const e of g.edges) { if (e.from === selected) near.add(e.to); if (e.to === selected) near.add(e.from); }
   for (const e of g.edges) { const a = anchor(e.from), b = anchor(e.to); if (!a || !b) continue; const [c, d] = EDGE[e.type] ?? ['#3b5263', '']; const mx = (a[0] + b[0]) / 2; const p = sv('path', { d: `M${a[0]},${a[1]} C${mx},${a[1]} ${mx},${b[1]} ${b[0]},${b[1]}`, fill: 'none', stroke: c, 'stroke-width': e.type === 'SUPPORT' || e.type === 'CONTRADICT' ? 1.8 : 1, 'stroke-dasharray': d }); if (selected && !(near.has(e.from) && near.has(e.to))) p.classList.add('dim'); svg.append(p); }
   for (const n of g.nodes) {
     const [x, y] = pos.get(n.id); const big = n.type === 'HYPOTHESIS' || n.type === 'QUESTION'; const wd = Math.max(96, Math.min(big ? 200 : 140, (W - 140) / 4 - 14));
-    const st = n.type === 'HYPOTHESIS' ? n.classification : null; const col = st ? CLS[st] ?? '#c2bfb2' : n.type === 'QUESTION' ? '#ef896a' : n.type === 'OBSERVATION' ? '#f2dc88' : n.type === 'SOURCE' ? '#c2bfb2' : '#66675c';
+    const st = n.type === 'HYPOTHESIS' ? n.classification : null; const col = st ? CLS[st] ?? '#8b9bb0' : n.type === 'QUESTION' ? '#66d9ff' : n.type === 'OBSERVATION' ? '#b8a8f8' : n.type === 'SOURCE' ? '#edf2f7' : '#5c6b7e';
     const gg = sv('g', { class: 'n', transform: `translate(${x - wd / 2},${y})`, tabindex: 0, role: 'button', 'aria-label': `${n.type} ${st ?? ''} ${label(n)}` });
     // state glyph at the anchor: shape carries the state as well as colour
     const gl = st ? GLYPH[st] ?? 'ring' : n.type === 'OBSERVATION' ? 'dot' : n.type === 'SOURCE' ? 'square' : n.type === 'QUESTION' ? 'target' : 'tick';
@@ -169,8 +182,8 @@ function render(force) {
     if (gl === 'square') gg.append(sv('rect', { x: -3.5, y: -3.5, width: 7, height: 7, fill: 'none', stroke: col, 'stroke-width': sw }));
     if (gl === 'target') { gg.append(sv('circle', { cx: 0, cy: 0, r: 5, fill: 'none', stroke: col, 'stroke-width': sw })); gg.append(sv('circle', { cx: 0, cy: 0, r: 1.6, fill: col })); }
     if (gl === 'tick') gg.append(sv('path', { d: 'M-4,0 L4,0', stroke: col, 'stroke-width': 1 }));
-    gg.append(sv('path', { d: `M8,6 L${wd},6`, stroke: n.id === selected ? '#f2dc88' : '#50514a', 'stroke-width': n.id === selected ? 1.2 : .8 }));
-    const t1 = sv('text', { class: 't', x: 9, y: -7, fill: st ? col : '#c2bfb2' }); t1.textContent = (st ?? n.type.replace('_', ' ')).replace('_', ' ');
+    gg.append(sv('path', { d: `M8,6 L${wd},6`, stroke: n.id === selected ? '#66d9ff' : 'rgba(196,220,245,0.2)', 'stroke-width': n.id === selected ? 1.2 : .8 }));
+    const t1 = sv('text', { class: 't', x: 9, y: -7, fill: st ? col : '#8b9bb0' }); t1.textContent = (st ?? n.type.replace('_', ' ')).replace('_', ' ');
     const t2 = sv('text', { x: 9, y: 3 }); t2.textContent = clip(label(n), Math.floor((wd - 12) / 6.1));
     const tt = sv('title'); tt.textContent = label(n); gg.append(t1, t2, tt);
     if (selected && !near.has(n.id)) gg.classList.add('dim');
@@ -188,7 +201,7 @@ function inspect(n, g, r) {
   side.replaceChildren(el('h4', {}, n.type.replace('_', ' ')), el('p', {}, label(n)), ...(n.epistemicStatus ? [el('p', {}, `Status ${n.epistemicStatus}  origin ${n.dataOrigin ?? 'unknown'}  uncertainty ${n.uncertainty ?? 'unknown'}`)] : []), ...(n.interval ? [el('p', {}, `Interval ${fmt(n.interval[0])}${fmt(n.interval[1])}  available ${fmt(n.availableAt)}`)] : []), ...(n.limitations ?? []).map(l => el('p', {}, 'Limitation: ' + l)), el('h4', {}, 'Relations'), ...rel.map(e => el('p', {}, `${e.type} ${e.from === n.id ? ' ' + e.to : ' ' + e.from}${e.basis ? '  ' + e.basis : ''}`)), ...(/CAM1|CAM2/.test(n.sourceId ?? '') ? [el('p', {}, 'Camera viewpoint opened in the wing. Viewpoint only; not footage, not evidence.')] : []));
 }
 function fly(src) { const want = src === 'CAM1' ? /Camera 01/ : /Camera 02/; const b = [...document.querySelectorAll('button')].find(x => want.test(x.innerText || '')); if (b) b.click(); }
-foot.innerHTML = '<span><i style="border-color:#f1eee4"></i>Supports</span><span><i style="border-color:#ef896a;border-top-style:dashed"></i>Contradicts</span><span><i style="border-color:#66675c;border-top-style:dotted"></i>Candidate</span><span><i style="border-color:#f2dc88;border-top-style:dashed"></i>Qualifies / limits</span><span>&#9679; possible &nbsp;&#9681; disputed &nbsp;&#10005; impossible/contradicted &nbsp;&#9675; unsupported &nbsp;&#9676; unresolved &nbsp;&#9633; source &nbsp;&#9678; question</span><span>Engine: packages/abduction reason(). Clock follows WORLD and AS-OF. Synthetic assertions; classifications are not probabilities.</span>';
+foot.innerHTML = '<span><i style="border-color:#edf2f7"></i>Supports</span><span><i style="border-color:#f27c72;border-top-style:dashed"></i>Contradicts</span><span><i style="border-color:#5c6b7e;border-top-style:dotted"></i>Candidate</span><span><i style="border-color:#b8a8f8;border-top-style:dashed"></i>Qualifies / limits</span><span>&#9679; possible &nbsp;&#9681; disputed &nbsp;&#10005; impossible/contradicted &nbsp;&#9675; unsupported &nbsp;&#9676; unresolved &nbsp;&#9633; source &nbsp;&#9678; question</span><span>Engine: packages/abduction reason(). Clock follows WORLD and AS-OF. Synthetic assertions; classifications are not probabilities.</span>';
 pick.onchange = () => { selected = null; render(true); };
 for (const id of ['#world', '#knowledge']) $(id)?.addEventListener('input', () => render());
 setInterval(() => render(), 400);

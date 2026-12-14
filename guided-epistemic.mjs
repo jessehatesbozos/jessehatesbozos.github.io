@@ -10,117 +10,123 @@ const WORKSTATION_KEYS = new Set(['1', '3', 'w', 'f', 'o', 'm', 'g', 'escape', '
 
 const sheet = `
 body.epistemic-guide-active {
-  --ge-rail: clamp(23rem, 33vw, 27rem);
-  --ge-sheet: min(70vh, max(58vh, 26rem));
-  --ge-sheet: min(70dvh, max(58dvh, 26rem));
+  --ge-rail: clamp(23.5rem, 32vw, 26.5rem);
+  --ge-sheet: min(68vh, max(56vh, 25rem));
+  --ge-sheet: min(68dvh, max(56dvh, 25rem));
 }
-body.epistemic-guide-active > #scene { inset: 0 var(--ge-rail) 0 0; }
+body.epistemic-guide-active > #scene { inset: 0; }
 body.epistemic-guide-active > :is(#top, #rail, #left, #right, #bot, #drawings, #matrix-modal, #lab, #fn-nav, #paperfinch),
 body.epistemic-guide-active #scene > :is(#temporal-events, #reopen-inspector, #enter-wing, #semantic-zoom, #scene-chips, #entity-label, #frame-disclosure, #opening-caption, #pu-net) { display: none !important; }
 #epistemic-guide {
-  --ge-paper: #15191b;
-  --ge-ink: #f4efe6;
-  --ge-muted: #b9bab2;
-  --ge-rule: #3b4341;
-  --ge-mint: #a9decb;
-  --ge-violet: #d5c4ef;
-  --ge-amber: #ffd19e;
-  --ge-pad: clamp(1rem, 2.1vw, 1.65rem);
-  position: fixed; z-index: 80; inset: 0 0 0 auto; width: var(--ge-rail);
+  --ge-paper: rgba(10, 14, 22, 0.78);
+  --ge-ink: #eef4fa;
+  --ge-muted: #93a6bc;
+  --ge-rule: rgba(196, 220, 245, 0.13);
+  --ge-cyan: #66d9ff;
+  --ge-mint: #6ee0b8;
+  --ge-violet: #b8a8f8;
+  --ge-amber: #f2b968;
+  --ge-pad: clamp(1rem, 1.9vw, 1.45rem);
+  position: fixed; z-index: 80; inset: 12px 12px 12px auto; width: var(--ge-rail);
   box-sizing: border-box; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
   color-scheme: dark; color: var(--ge-ink); background: var(--ge-paper);
-  border-inline-start: 1px solid #56615a; box-shadow: -10px 0 36px #0005;
-  font: 14px/1.48 system-ui, sans-serif; letter-spacing: 0;
+  backdrop-filter: blur(28px) saturate(145%); -webkit-backdrop-filter: blur(28px) saturate(145%);
+  border: 1px solid rgba(196, 220, 245, 0.16); border-radius: 16px; overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  font: 13.5px/1.48 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif; letter-spacing: 0;
 }
 #epistemic-guide :is(h1,h2,h3,h4,p,dl,dd,ol) { margin: 0; }
-#epistemic-guide :is(button,summary,[tabindex]):focus-visible { outline: 2px solid #f4dbaf; outline-offset: 3px; }
-#epistemic-guide .ge-header { padding: 1.05rem var(--ge-pad) .9rem; border-bottom: 1px solid var(--ge-rule); background: #1a1f20; }
+#epistemic-guide :is(button,summary,[tabindex]):focus-visible { outline: 2px solid var(--ge-cyan); outline-offset: 2px; }
+#epistemic-guide .ge-header { padding: 1rem var(--ge-pad) .85rem; border-bottom: 1px solid var(--ge-rule); background: rgba(14, 20, 30, 0.42); }
 #epistemic-guide .ge-topline,#epistemic-guide .ge-meta,#epistemic-guide .ge-progress-line { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 #epistemic-guide .ge-kicker,#epistemic-guide .ge-meta,#epistemic-guide .ge-progress-label {
-  color: var(--ge-muted); font: 650 .68rem/1.25 ui-monospace, monospace; letter-spacing: .105em; text-transform: uppercase;
+  color: var(--ge-muted); font: 600 .66rem/1.25 'SF Mono', ui-monospace, monospace; letter-spacing: .10em; text-transform: uppercase;
 }
-#epistemic-guide h1 { margin: .65rem 0 .8rem; max-width: 23ch; font: 400 clamp(1.8rem, 2.8vw, 2.55rem)/1.02 Georgia, serif; letter-spacing: -.035em; }
-#epistemic-guide .ge-meta { padding-bottom: .43rem; }
-#epistemic-guide .ge-pause { color: var(--ge-mint); }
-#epistemic-guide .ge-clock-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .48rem; }
-#epistemic-guide .ge-clock { min-width: 0; background: #121718; border: 1px solid var(--ge-rule); border-top: 2px solid var(--ge-mint); padding: .44rem .6rem .5rem; }
+#epistemic-guide h1 { margin: .55rem 0 .7rem; max-width: 24ch; font: 500 clamp(1.35rem, 2.2vw, 1.85rem)/1.12 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif; letter-spacing: -.025em; }
+#epistemic-guide .ge-meta { padding-bottom: .4rem; }
+#epistemic-guide .ge-pause { color: var(--ge-cyan); }
+#epistemic-guide .ge-clock-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .45rem; }
+#epistemic-guide .ge-clock { min-width: 0; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--ge-rule); border-top: 2px solid var(--ge-cyan); border-radius: 10px; padding: .42rem .58rem .46rem; }
 #epistemic-guide .ge-clock + .ge-clock { border-top-color: var(--ge-violet); }
-#epistemic-guide .ge-clock dt { color: var(--ge-mint); font-weight: 730; font-size: .7rem; letter-spacing: .09em; white-space: nowrap; }
+#epistemic-guide .ge-clock dt { color: var(--ge-cyan); font-weight: 700; font-size: .68rem; letter-spacing: .09em; white-space: nowrap; }
 #epistemic-guide .ge-clock + .ge-clock dt { color: var(--ge-violet); }
-#epistemic-guide .ge-clock .ge-clock-hint { font-size: .67rem; font-weight: 500; letter-spacing: 0; color: var(--ge-muted); }
-#epistemic-guide .ge-clock dd { margin-top: .13rem; font: 520 clamp(1.15rem, 2.1vw, 1.7rem)/1.15 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-#epistemic-guide .ge-scroll { min-height: 0; padding: .95rem var(--ge-pad) 1.25rem; overflow: auto; scrollbar-color: #59625c transparent; scrollbar-width: thin; scroll-padding: .6rem; }
+#epistemic-guide .ge-clock .ge-clock-hint { font-size: .65rem; font-weight: 500; letter-spacing: 0; color: var(--ge-muted); }
+#epistemic-guide .ge-clock dd { margin-top: .12rem; font: 550 clamp(1.08rem, 1.8vw, 1.48rem)/1.15 'SF Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+#epistemic-guide .ge-scroll { min-height: 0; padding: .85rem var(--ge-pad) 1.15rem; overflow: auto; scrollbar-color: rgba(196, 220, 245, 0.22) transparent; scrollbar-width: thin; scroll-padding: .6rem; }
 #epistemic-guide .ge-scroll:focus-visible { outline-offset: -4px; }
-#epistemic-guide .ge-progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; list-style: none; padding: 0; width: 5rem; }
-#epistemic-guide .ge-progress li { height: 2px; background: var(--ge-rule); }
-#epistemic-guide .ge-progress li.is-reached { background: var(--ge-mint); }
-#epistemic-guide .ge-progress-label { color: var(--ge-mint); }
+#epistemic-guide .ge-progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; list-style: none; padding: 0; width: 5.2rem; }
+#epistemic-guide .ge-progress li { height: 2.5px; border-radius: 2px; background: var(--ge-rule); }
+#epistemic-guide .ge-progress li.is-reached { background: var(--ge-cyan); }
+#epistemic-guide .ge-progress-label { color: var(--ge-cyan); }
 #epistemic-guide .ge-rating-row { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; margin-top: .35rem; }
-#epistemic-guide .ge-rating-row h2 { flex: 1 1 8rem; font: 600 1.06rem/1.2 system-ui, sans-serif; }
-#epistemic-guide .ge-badge { color: var(--ge-violet); border: 1px solid #625672; background: #26212e; border-radius: 2px; padding: .19rem .39rem; font: 720 .69rem/1.3 ui-monospace, monospace; letter-spacing: .055em; }
-#epistemic-guide .ge-badge[data-guide-claim-status="SUPPORTED"] { color: var(--ge-mint); border-color: #456a5e; background: #1c2b27; }
-#epistemic-guide .ge-badge[data-guide-claim-status="DISPUTED"] { color: var(--ge-amber); border-color: #75583b; background: #30251e; }
-#epistemic-guide .ge-claim { margin: .63rem 0 .48rem; font: 400 1.42rem/1.24 Georgia, serif; }
-#epistemic-guide .ge-votes { color: var(--ge-mint); font-weight: 650; font-size: .83rem; }
-#epistemic-guide .ge-cue { border-inline-start: 2px solid #819d90; background: #1e2624; padding: .52rem .68rem; margin-block: .78rem; color: #e1e8e0; font-size: .8rem; }
+#epistemic-guide .ge-rating-row h2 { flex: 1 1 8rem; font: 600 1.02rem/1.2 'Inter', -apple-system, sans-serif; }
+#epistemic-guide .ge-badge { color: var(--ge-violet); border: 1px solid rgba(184, 168, 248, 0.34); background: rgba(184, 168, 248, 0.12); border-radius: 6px; padding: .16rem .46rem; font: 680 .68rem/1.3 'SF Mono', ui-monospace, monospace; letter-spacing: .055em; }
+#epistemic-guide .ge-badge[data-guide-claim-status="SUPPORTED"] { color: var(--ge-mint); border-color: rgba(110, 224, 184, 0.34); background: rgba(110, 224, 184, 0.12); }
+#epistemic-guide .ge-badge[data-guide-claim-status="DISPUTED"] { color: var(--ge-amber); border-color: rgba(242, 185, 104, 0.38); background: rgba(242, 185, 104, 0.14); }
+#epistemic-guide .ge-claim { margin: .58rem 0 .42rem; font: 500 1.15rem/1.28 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif; letter-spacing: -.015em; }
+#epistemic-guide .ge-votes { color: var(--ge-mint); font-weight: 600; font-size: .82rem; }
+#epistemic-guide .ge-cue { border-inline-start: 2px solid var(--ge-cyan); background: rgba(102, 217, 255, 0.06); border-radius: 0 8px 8px 0; padding: .5rem .68rem; margin-block: .72rem; color: #dbe6f2; font-size: .79rem; }
 #epistemic-guide .ge-cue:empty { display: none; }
-#epistemic-guide .ge-sources { border-top: 1px solid var(--ge-rule); padding-top: .55rem; margin-top: .73rem; }
+#epistemic-guide .ge-sources { border-top: 1px solid var(--ge-rule); padding-top: .55rem; margin-top: .7rem; }
 #epistemic-guide .ge-sources > h3 { margin-bottom: .45rem; }
-#epistemic-guide .ge-record { border: 1px solid var(--ge-rule); background: #1a2020; margin-bottom: .35rem; }
-#epistemic-guide .ge-record[data-guide-record="contradiction"] { border-inline-start: 2px solid var(--ge-amber); background: #251f1b; }
-#epistemic-guide .ge-record[data-guide-record="annotation"] { border-inline-start: 2px solid var(--ge-violet); }
-#epistemic-guide summary { cursor: pointer; padding: .5rem .65rem; font-weight: 650; }
-#epistemic-guide summary::marker { color: var(--ge-mint); }
-#epistemic-guide summary:hover { color: var(--ge-mint); }
-#epistemic-guide .ge-summary-note { display: block; margin-left: 1.06rem; color: var(--ge-muted); font: 500 .72rem/1.38 ui-monospace, monospace; }
-#epistemic-guide .ge-detail { border-top: 1px solid var(--ge-rule); padding: .52rem .65rem; min-width: 0; }
-#epistemic-guide .ge-detail dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .17rem .58rem; margin-top: .5rem; font-size: .73rem; }
+#epistemic-guide .ge-record { border: 1px solid var(--ge-rule); border-radius: 10px; background: rgba(255, 255, 255, 0.03); margin-bottom: .38rem; overflow: hidden; }
+#epistemic-guide .ge-record[data-guide-record="contradiction"] { border-inline-start: 2.5px solid var(--ge-amber); background: rgba(242, 185, 104, 0.07); }
+#epistemic-guide .ge-record[data-guide-record="annotation"] { border-inline-start: 2.5px solid var(--ge-violet); background: rgba(184, 168, 248, 0.06); }
+#epistemic-guide summary { cursor: pointer; padding: .48rem .65rem; font-weight: 600; }
+#epistemic-guide summary::marker { color: var(--ge-cyan); }
+#epistemic-guide summary:hover { color: var(--ge-cyan); }
+#epistemic-guide .ge-summary-note { display: block; margin-left: 1.06rem; color: var(--ge-muted); font: 500 .71rem/1.38 'SF Mono', ui-monospace, monospace; }
+#epistemic-guide .ge-detail { border-top: 1px solid var(--ge-rule); padding: .5rem .65rem; min-width: 0; }
+#epistemic-guide .ge-detail dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .17rem .58rem; margin-top: .5rem; font-size: .72rem; }
 #epistemic-guide .ge-detail dt { color: var(--ge-muted); }
-#epistemic-guide .ge-detail dd { overflow-wrap: anywhere; font: .7rem/1.4 ui-monospace, monospace; }
-#epistemic-guide .ge-effect { background: #171e1d; padding: .45rem .4rem .1rem; border: 1px solid var(--ge-rule); margin: .66rem 0 .55rem; }
-#epistemic-guide .ge-effect > summary { padding: .25rem .28rem .55rem; font-size: .78rem; }
-#epistemic-guide .ge-limits { margin-top: .75rem; border-top: 1px solid var(--ge-rule); padding-top: .6rem; color: var(--ge-muted); font-size: .78rem; }
+#epistemic-guide .ge-detail dd { overflow-wrap: anywhere; font: .69rem/1.4 'SF Mono', ui-monospace, monospace; }
+#epistemic-guide .ge-effect { background: rgba(255, 255, 255, 0.03); padding: .42rem .42rem .12rem; border: 1px solid var(--ge-rule); border-radius: 10px; margin: .62rem 0 .52rem; }
+#epistemic-guide .ge-effect > summary { padding: .22rem .28rem .5rem; font-size: .78rem; }
+#epistemic-guide .ge-limits { margin-top: .7rem; border-top: 1px solid var(--ge-rule); padding-top: .55rem; color: var(--ge-muted); font-size: .77rem; }
 #epistemic-guide .ge-disposition { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .5rem; margin: .3rem 0 .4rem; color: var(--ge-ink); }
-#epistemic-guide .ge-dock { border-top: 1px solid var(--ge-rule); padding: .65rem var(--ge-pad) max(.65rem, env(safe-area-inset-bottom)); background: #1a1f20; }
-#epistemic-guide button { min-height: 44px; border-radius: 2px; box-shadow: none; }
-#epistemic-guide .ge-handoff { background: transparent; border: 1px solid #626c65; color: var(--ge-ink); padding: .28rem .55rem; font-size: .72rem; font-weight: 640; }
-#epistemic-guide .ge-handoff:hover { background: #2c3531; border-color: var(--ge-mint); }
-#epistemic-guide .ge-primary { display: block; width: 100%; background: var(--ge-mint); color: #10241e !important; border: 1px solid transparent; padding: .33rem .6rem; text-align: left; font-weight: 750; }
+#epistemic-guide .ge-dock { border-top: 1px solid var(--ge-rule); padding: .62rem var(--ge-pad) max(.62rem, env(safe-area-inset-bottom)); background: rgba(14, 20, 30, 0.54); }
+#epistemic-guide button { min-height: 40px; border-radius: 9px; box-shadow: none; cursor: pointer; }
+#epistemic-guide .ge-handoff { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(196, 220, 245, 0.20); color: var(--ge-ink); padding: .26rem .65rem; min-height: 32px; font-size: .72rem; font-weight: 600; }
+#epistemic-guide .ge-handoff:hover { background: rgba(102, 217, 255, 0.14); border-color: rgba(102, 217, 255, 0.42); color: var(--ge-cyan); }
+#epistemic-guide .ge-primary { display: block; width: 100%; background: rgba(102, 217, 255, 0.92); color: #06121d !important; border: 1px solid rgba(154, 232, 255, 0.45); padding: .35rem .78rem; text-align: left; font-weight: 700; transition: background .15s; }
 #epistemic-guide .ge-primary::after { content: '→' / ''; float: right; }
-#epistemic-guide .ge-primary:hover, #epistemic-guide .ge-primary:focus-visible { background: #c1ecd9; color: #0f1d18 !important; }
-#epistemic-guide .ge-primary[aria-disabled="true"], #epistemic-guide .ge-primary[aria-disabled="true"]:hover { background: #303935; color: #d1d8d2 !important; cursor: default; }
-#epistemic-guide .ge-close-note { color: var(--ge-muted); font-size: .78rem; }
+#epistemic-guide .ge-primary:hover, #epistemic-guide .ge-primary:focus-visible { background: #8be4ff; color: #040d15 !important; }
+#epistemic-guide .ge-primary[aria-disabled="true"], #epistemic-guide .ge-primary[aria-disabled="true"]:hover { background: rgba(255, 255, 255, 0.09); color: #8da0b4 !important; border-color: var(--ge-rule); cursor: default; }
+#epistemic-guide .ge-close-note { color: var(--ge-muted); font-size: .76rem; }
 #epistemic-guide h1:focus { outline: none !important; }
-#epistemic-guide .ge-brief { margin: -.25rem 0 .75rem; color: var(--ge-muted); font-size: .86rem; line-height: 1.45; max-width: 40ch; }
+#epistemic-guide .ge-brief { margin: -.18rem 0 .7rem; color: var(--ge-muted); font-size: .83rem; line-height: 1.45; max-width: 40ch; }
 #epistemic-guide .ge-brief b { color: var(--ge-ink); font-weight: 600; }
-#epistemic-guide .ge-tl { margin: .9rem 0 1rem; border: 1px solid var(--ge-rule); background: #111517; padding: .6rem .6rem .45rem; }
+#epistemic-guide .ge-tl { margin: .82rem 0 .9rem; border: 1px solid var(--ge-rule); border-radius: 10px; background: rgba(7, 10, 16, 0.56); padding: .58rem .6rem .45rem; }
 #epistemic-guide .ge-tl h3 { margin: 0 0 .35rem; }
 #epistemic-guide .ge-tl svg { display: block; width: 100%; height: auto; overflow: visible; }
-#epistemic-guide .ge-tl svg text { font: 500 9.5px ui-monospace, monospace; fill: var(--ge-muted); }
-#epistemic-guide .ge-tl svg text.lbl { font: 500 10.5px system-ui, sans-serif; fill: var(--ge-ink); }
-#epistemic-guide .ge-tl svg text.dim { fill: #737a74; }
-#epistemic-guide .ge-tl-key { display: flex; flex-wrap: wrap; gap: .2rem .8rem; margin-top: .4rem; color: var(--ge-muted); font: 500 .66rem/1.3 ui-monospace, monospace; }
-#epistemic-guide .ge-tl-key i { display: inline-block; width: .55rem; height: .55rem; margin-right: .3rem; vertical-align: -1px; border-radius: 50%; }
+#epistemic-guide .ge-tl svg text { font: 500 9.5px 'SF Mono', ui-monospace, monospace; fill: var(--ge-muted); }
+#epistemic-guide .ge-tl svg text.lbl { font: 500 10.5px 'Inter', -apple-system, sans-serif; fill: var(--ge-ink); }
+#epistemic-guide .ge-tl svg text.dim { fill: #627386; }
+#epistemic-guide .ge-tl-key { display: flex; flex-wrap: wrap; gap: .2rem .8rem; margin-top: .4rem; color: var(--ge-muted); font: 500 .65rem/1.3 'SF Mono', ui-monospace, monospace; }
+#epistemic-guide .ge-tl-key i { display: inline-block; width: .52rem; height: .52rem; margin-right: .3rem; vertical-align: -1px; border-radius: 50%; }
 #epistemic-guide .ge-end { display: flex; gap: .5rem; }
-#epistemic-guide .ge-end button { flex: 1; min-height: 2.6rem; border-radius: 2px; font: 650 .86rem/1.2 system-ui, sans-serif; cursor: pointer; }
-#epistemic-guide .ge-end .ge-replay { background: transparent; color: var(--ge-ink); border: 1px solid #66716b; }
-#epistemic-guide .ge-end .ge-explore { background: var(--ge-mint); color: #10201a !important; border: 1px solid var(--ge-mint); }
-#epistemic-guide .ge-end .ge-explore:hover, #epistemic-guide .ge-end .ge-explore:focus-visible { background: #c1ecd9; color: #0f1d18 !important; }
-#ge-scene-note { position: fixed; z-index: 79; left: 1rem; top: 1rem; max-width: min(30rem, calc(100vw - var(--ge-rail) - 2rem));
-  padding: .55rem .75rem; background: #101415d9; backdrop-filter: blur(10px); border: 1px solid #3b4341; border-left: 2px solid #a9decb;
-  color: #e9e5dc; font: 500 .8rem/1.4 system-ui, sans-serif; pointer-events: none; }
-#ge-scene-note b { color: #a9decb; font: 650 .7rem/1 ui-monospace, monospace; letter-spacing: .08em; display: block; margin-bottom: .2rem; }
-@media (max-width: 760px) { #ge-scene-note { left: .5rem; top: .5rem; right: .5rem; max-width: none; font-size: .72rem; padding: .4rem .55rem; } #epistemic-guide .ge-brief { font-size: .74rem; line-height: 1.35; margin-bottom: .35rem; } #epistemic-guide .ge-meta { display: none; } }
+#epistemic-guide .ge-end button { flex: 1; min-height: 2.5rem; border-radius: 9px; font: 600 .84rem/1.2 'Inter', -apple-system, sans-serif; cursor: pointer; }
+#epistemic-guide .ge-end .ge-replay { background: rgba(255, 255, 255, 0.05); color: var(--ge-ink); border: 1px solid rgba(196, 220, 245, 0.22); }
+#epistemic-guide .ge-end .ge-replay:hover { border-color: var(--ge-cyan); color: var(--ge-cyan); }
+#epistemic-guide .ge-end .ge-explore { background: rgba(102, 217, 255, 0.92); color: #06121d !important; border: 1px solid rgba(154, 232, 255, 0.45); font-weight: 700; }
+#epistemic-guide .ge-end .ge-explore:hover, #epistemic-guide .ge-end .ge-explore:focus-visible { background: #8be4ff; color: #040d15 !important; }
+#ge-scene-note { position: fixed; z-index: 79; left: 12px; top: 12px; max-width: min(29rem, calc(100vw - var(--ge-rail) - 36px));
+  padding: .56rem .78rem; background: rgba(10, 14, 22, 0.72); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(196, 220, 245, 0.14); border-left: 2.5px solid #66d9ff; border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+  color: #dbe6f2; font: 500 .78rem/1.4 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif; pointer-events: none; }
+#ge-scene-note b { color: #66d9ff; font: 650 .68rem/1 'SF Mono', ui-monospace, monospace; letter-spacing: .09em; display: block; margin-bottom: .22rem; }
+@media (max-width: 760px) { #ge-scene-note { left: 8px; top: 8px; right: 8px; max-width: none; font-size: .72rem; padding: .42rem .6rem; } #epistemic-guide .ge-brief { font-size: .74rem; line-height: 1.35; margin-bottom: .35rem; } #epistemic-guide .ge-meta { display: none; } }
 @media (max-width: 760px) {
   body.epistemic-guide-active > #scene { inset: 0 0 var(--ge-sheet) 0; }
-  #epistemic-guide { inset: auto 0 0; width: 100%; height: var(--ge-sheet); border-inline-start: 0; border-top: 1px solid #667269; box-shadow: 0 -8px 28px #0006; }
-  #epistemic-guide .ge-header { padding-block: .28rem .55rem; }
-  #epistemic-guide h1 { margin: .28rem 0 .42rem; font-size: 1.4rem; max-width: none; }
-  #epistemic-guide .ge-clock dt { font-size: .65rem; }
-  #epistemic-guide .ge-clock dd { font-size: 1.12rem; }
+  #epistemic-guide { inset: auto 8px 8px; width: auto; height: calc(var(--ge-sheet) - 8px); border-radius: 16px; border: 1px solid rgba(196, 220, 245, 0.18); box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.56); }
+  #epistemic-guide .ge-header { padding-block: .42rem .55rem; }
+  #epistemic-guide h1 { margin: .25rem 0 .4rem; font-size: 1.25rem; max-width: none; }
+  #epistemic-guide .ge-clock dt { font-size: .64rem; }
+  #epistemic-guide .ge-clock dd { font-size: 1.05rem; }
   #epistemic-guide .ge-clock { padding-block: .28rem; }
-  #epistemic-guide .ge-scroll { padding-block: .65rem .8rem; }
-  #epistemic-guide .ge-claim { margin-block: .38rem; font-size: 1.26rem; }
+  #epistemic-guide .ge-scroll { padding-block: .6rem .75rem; }
+  #epistemic-guide .ge-claim { margin-block: .36rem; font-size: 1.06rem; }
   #epistemic-guide .ge-dock { padding-top: .45rem; }
 }
 @media (max-width: 345px), (max-height: 500px) {
@@ -130,7 +136,7 @@ body.epistemic-guide-active #scene > :is(#temporal-events, #reopen-inspector, #e
 }
 @media (max-height: 390px) and (max-width: 760px) {
   body.epistemic-guide-active { --ge-sheet: 81vh; --ge-sheet: 81dvh; }
-  #epistemic-guide h1 { font-size: 1.15rem; margin-block: .12rem .22rem; }
+  #epistemic-guide h1 { font-size: 1.12rem; margin-block: .12rem .22rem; }
 }
 `;
 

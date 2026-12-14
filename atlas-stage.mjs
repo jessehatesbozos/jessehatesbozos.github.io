@@ -1,44 +1,58 @@
-// paeio · Atlas stage layer. Presentation only, loaded last; no engine, simulation or data changes.
-// Brings the approved Scientific Atlas composition's stage rules to the living wing: one-line header that never
-// overprints, panels that dock instead of covering the stage, and the timeline toggle inside its own bar.
-// Palette stays the registered contract (charcoal / coral / amber / sulphur / ivory). Contract: R01, R02, R05.
+// paeio · Spatial stage layout layer (presentation only; no simulation or engine mutations).
+// Floats restrained glass chrome over the full-bleed 3D wing and keeps docked panels clear of the timeline.
 const css = `
-/* Header: fixed priorities, nothing overprints. Crumbs absorb the slack and fade out instead of sliding under search. */
-#top{flex-wrap:nowrap !important;gap:10px !important;overflow:hidden}
-#top>.brand{flex:0 0 auto}
-#top>.eyebrow{flex:0 0 auto;max-width:78px;white-space:normal;line-height:1.15;font-size:9px !important}
-#crumbs{flex:1 1 auto !important;min-width:120px !important;overflow:hidden !important;
-  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-#search-wrap{flex:0 1 220px !important;min-width:140px !important;max-width:240px !important}
-#top .top-right{flex:0 0 auto !important;margin-left:0 !important;gap:6px !important;min-width:0}
-#header-clock{flex:0 0 auto}
-@media (max-width:1679px){
-  #branch-chip,#visual-status{display:none !important}
-  #pu-surfaces button{padding-left:9px !important;padding-right:9px !important}
+/* Floating top bar: whisper-clean single row over full-bleed 3D */
+#top{
+  position:fixed !important;top:10px !important;left:12px !important;right:12px !important;width:auto !important;
+  height:42px !important;border-radius:12px !important;padding:0 12px !important;gap:10px !important;
+  flex-wrap:nowrap !important;overflow:hidden !important;
 }
-@media (max-width:1439px){ #obs-chip{display:none !important} }
-/* Navigator on short viewports: only the current rung keeps its detail line, so the stage keeps its height. */
-@media (max-height:960px){ #fn-nav li:not([aria-current]) button span small{display:none} #fn-nav li button{padding-top:3px;padding-bottom:3px} }
-/* Timeline: its collapse toggle lives inside the bar, never over the inspector. */
-#bot:not(.collapsed) #timeline-toggle{top:6px !important;right:10px !important;bottom:auto !important;background:transparent !important;border-color:#50514a !important;z-index:2}
-/* Inspector stops above the timeline. */
-#right{bottom:var(--atlas-bottom,150px) !important;max-height:calc(100vh - 52px - var(--atlas-bottom,150px)) !important}
-/* Paperfinch: modal semantics kept (focus, Escape, inert background) but docked to the right column with a clear
-   backdrop, so the stage and the WORLD / AS-OF timeline stay visible during temporal review. */
-#paperfinch[open]{position:fixed !important;inset:52px 14px auto auto !important;margin:0 !important;
-  width:min(470px,calc(100vw - 360px)) !important;max-height:calc(100vh - 52px - var(--atlas-bottom,150px)) !important;
-  border-top:2px solid #efae75 !important;box-shadow:-24px 0 48px rgba(0,0,0,.35)}
+#top>.brand{flex:0 0 auto;background:none !important;-webkit-text-fill-color:#edf2f7 !important;color:#edf2f7 !important;font-weight:650;letter-spacing:.18em}
+#top>.eyebrow,#branch-chip,#visual-status,#obs-chip,#top .top-right>.chip{display:none !important}
+#crumbs{flex:1 1 auto !important;min-width:100px !important;overflow:hidden !important;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+#search-wrap{flex:0 1 190px !important;min-width:110px !important;max-width:220px !important}
+#top .top-right{flex:0 0 auto !important;margin-left:0 !important;gap:6px !important;min-width:0}
+#header-clock{flex:0 0 auto;font-size:11px;color:#8b9bb0}
+@media (max-width:1280px){
+  #pu-surfaces button{padding-left:8px !important;padding-right:8px !important}
+  #search-wrap{flex:0 1 140px !important;min-width:90px !important}
+}
+
+/* Floating rail, drawers, and bottom timeline dock */
+#rail{top:62px !important;left:12px !important;width:44px !important;border-radius:12px !important;padding:6px 4px !important;gap:4px !important}
+#left{top:62px !important;left:66px !important;bottom:var(--atlas-bottom,126px) !important;width:268px !important;border-radius:14px !important}
+#right{top:62px !important;right:12px !important;bottom:var(--atlas-bottom,126px) !important;width:316px !important;border-radius:14px !important;max-height:calc(100vh - 62px - var(--atlas-bottom,126px)) !important}
+#bot{bottom:12px !important;left:66px !important;right:12px !important;border-radius:14px !important;padding:10px 88px 10px 16px !important}
+#bot:not(.collapsed) #timeline-toggle{top:50% !important;transform:translateY(-50%) !important;right:12px !important;bottom:auto !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(196,220,245,.16) !important;border-radius:999px !important;padding:4px 11px !important;font-size:10px !important;z-index:2}
+#bot.collapsed{width:auto !important;left:auto !important;right:12px !important;height:38px !important;padding:0 14px !important;border-radius:999px !important}
+#bot.collapsed #timeline-toggle{position:static !important;background:transparent !important;border:0 !important;padding:8px 2px !important}
+
+/* Quiet scene overlays */
+#semantic-zoom{display:none !important}
+#temporal-events{bottom:var(--atlas-bottom,126px) !important;right:340px !important;border-radius:10px !important;padding:5px 8px !important}
+body.collapsed-right #temporal-events{right:12px !important}
+#reopen-inspector{top:62px !important;right:12px !important;padding:6px 14px !important;font-size:11.5px !important}
+
+/* Case file drawer docked as floating glass panel while keeping stage & timeline visible */
+#paperfinch[open]{
+  position:fixed !important;inset:62px 12px auto auto !important;margin:0 !important;
+  width:min(460px,calc(100vw - 120px)) !important;
+  max-height:calc(100vh - 62px - var(--atlas-bottom,126px)) !important;
+  border-radius:14px !important;
+  border:1px solid rgba(196,220,245,.18) !important;
+  box-shadow:-24px 12px 56px rgba(0,0,0,.52) !important;
+}
 #paperfinch::backdrop{background:transparent !important}
-/* The inspector it replaces steps aside while the review is open (no stacked panels). */
 body:has(#paperfinch[open]) #right{visibility:hidden !important}
 #paperfinch .pf-controls{flex-wrap:wrap}
+#lab{top:62px !important;right:12px !important;bottom:var(--atlas-bottom,126px) !important;max-height:calc(100vh - 62px - var(--atlas-bottom,126px)) !important;border-radius:14px !important}
 `;
 const style = document.createElement('style');
 style.id = 'atlas-stage';
 style.textContent = css;
 document.head.append(style);
 
-// Keep the docked panels clear of the timeline whatever its height (expanded, collapsed, gap status line).
 const root = document.documentElement;
 function syncBottom() {
   const bot = document.getElementById('bot');
@@ -51,16 +65,4 @@ addEventListener('resize', syncBottom);
 setInterval(syncBottom, 500);
 syncBottom();
 
-// Hidden status chips stay available: their text moves into the remaining chip's tooltip.
-function syncChipTitle() {
-  const first = document.querySelector('#top .top-right .chip');
-  if (!first) return;
-  const extra = ['#obs-chip', '#branch-chip', '#visual-status']
-    .map((s) => document.querySelector(s))
-    .filter((e) => e && getComputedStyle(e).display === 'none')
-    .map((e) => e.textContent.trim());
-  first.title = ['Architecture is synthetic; activity is simulated', ...extra].join(' · ');
-}
-setInterval(syncChipTitle, 1000);
-
-window.paeioAtlasStage = { version: 1, syncBottom };
+window.paeioAtlasStage = { version: 2, syncBottom };

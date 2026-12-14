@@ -5,19 +5,19 @@ const atlasModule = new URLSearchParams(location.search).get('atlasV7') === '1'
 const WORLD_PRESET = 28000;
 const STATUSES = new Set(['SUPPORTED', 'DISPUTED', 'CONTRADICTED', 'UNRESOLVED']);
 const sheet = `
-#paperfinch-toggle{white-space:nowrap;color:var(--accent,#7fd5ed);border-color:#415765}
-#paperfinch{box-sizing:border-box;width:min(45rem,calc(100vw - 24px));max-height:min(84vh,52rem);max-height:min(84dvh,52rem);margin:auto 12px auto auto;padding:0;overflow:auto;scroll-padding-top:70px;color:#e4ebf2;background:#121922;border:1px solid #415463;border-radius:5px;box-shadow:0 16px 64px #0009;color-scheme:dark;line-height:1.45}
-#paperfinch::backdrop{background:rgb(5 10 16 / 30%)}
-#paperfinch *{box-sizing:border-box} #paperfinch :is(button,select,summary):focus-visible,#paperfinch-toggle:focus-visible{outline:2px solid #90e1ff;outline-offset:2px}
-#paperfinch header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #394652;background:#17212b}
-#paperfinch h2{font-size:20px;line-height:1.25;margin:2px 0 0} #paperfinch h3{margin:0 0 5px;font-size:15px;color:#f1f4f7}
-#paperfinch p{margin:4px 0} #paperfinch .pf-body{padding:12px 16px 16px} #paperfinch section,#paperfinch details{margin:14px 0 0} #paperfinch details{border-top:1px solid #34434d;padding-top:8px}
-#paperfinch .pf-kicker{color:#99c8da;font-size:10px;font-weight:650;letter-spacing:.09em;text-transform:uppercase} #paperfinch .pf-note,#paperfinch small{color:#b5c3d1}
-#paperfinch .pf-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0} #paperfinch :is(button,select){font:inherit;max-width:100%;min-height:30px;border:1px solid #495967;border-radius:3px;padding:4px 8px;color:#ecf3f7;background:#24323e} #paperfinch button:not(:disabled):hover{border-color:#93d7ed} #paperfinch :disabled{opacity:.55} #paperfinch button[aria-pressed=true]{border-color:#84cce9;background:#194157}
-#paperfinch select{flex:1 1 15rem} #paperfinch label{display:block;font-weight:650;margin-top:8px} #paperfinch .pf-clocks,#paperfinch code{font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
-#paperfinch .pf-reading,#paperfinch .pf-preview:not(:empty){border-left:3px solid #6cbad6;background:#1a2732;padding:8px 10px;margin-top:8px} #paperfinch .pf-preview:not(:empty){border-color:#ddba78;background:#28251f} #paperfinch .pf-status{color:#9dd5e7;font-weight:700} #paperfinch .pf-status[data-status=DISPUTED],#paperfinch .pf-status[data-status=CONTRADICTED]{color:#f5bf75}
-#paperfinch summary{font-weight:650;cursor:pointer;padding:2px 0} #paperfinch table{border-collapse:collapse;width:100%;margin-top:6px} #paperfinch :is(td,th){padding:5px;text-align:left;vertical-align:top;border-bottom:1px solid #33424e} #paperfinch th{font-size:11px;color:#b5c3d1} #paperfinch ul{margin:4px 0;padding-left:18px} #paperfinch li{margin:4px 0;overflow-wrap:anywhere} #paperfinch .pf-label{font-weight:600} #paperfinch .pf-records small{display:block} #paperfinch .pf-digest{display:block;user-select:all;color:#deedf1}
-#paperfinch .pf-clock-form{display:grid;grid-template-columns:minmax(5rem,1fr) minmax(5rem,1fr) auto;align-items:center;gap:7px;margin:6px 0}#paperfinch .pf-clock-form label{margin:0}#paperfinch input[type=number]{font:inherit;min-width:0;min-height:30px;color:inherit;background:#17212b;border:1px solid #495967;border-radius:3px;padding:4px 6px}#paperfinch :is(input,[tabindex="-1"]):focus-visible{outline:2px solid #90e1ff;outline-offset:2px}#paperfinch-v2-finding,#paperfinch-cognitive-finding{display:inline-block;letter-spacing:.05em}#paperfinch .pf-reading [data-rule] button{margin:4px 0}
+#paperfinch-toggle{white-space:nowrap;color:#edf2f7;border-color:rgba(196,220,245,.18)}
+#paperfinch{box-sizing:border-box;width:min(45rem,calc(100vw - 24px));max-height:min(84vh,52rem);max-height:min(84dvh,52rem);margin:auto 12px auto auto;padding:0;overflow:auto;scroll-padding-top:70px;color:#edf2f7;background:rgba(10,14,22,.84);border:1px solid rgba(196,220,245,.16);border-radius:14px;box-shadow:0 20px 64px rgba(0,0,0,.58);color-scheme:dark;line-height:1.48;font-family:Inter,-apple-system,system-ui,sans-serif}
+#paperfinch::backdrop{background:transparent}
+#paperfinch *{box-sizing:border-box} #paperfinch :is(button,select,summary):focus-visible,#paperfinch-toggle:focus-visible{outline:2px solid #66d9ff;outline-offset:2px}
+#paperfinch header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(196,220,245,.12);background:rgba(12,17,27,.92);backdrop-filter:blur(20px)}
+#paperfinch h2{font-size:18px;font-weight:600;line-height:1.25;margin:2px 0 0} #paperfinch h3{margin:0 0 5px;font-size:14px;color:#edf2f7}
+#paperfinch p{margin:4px 0} #paperfinch .pf-body{padding:12px 16px 16px} #paperfinch section,#paperfinch details{margin:14px 0 0} #paperfinch details{border-top:1px solid rgba(196,220,245,.12);padding-top:8px}
+#paperfinch .pf-kicker{color:#66d9ff;font-size:10px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;font-family:"SF Mono",ui-monospace,monospace} #paperfinch .pf-note,#paperfinch small{color:#8b9bb0}
+#paperfinch .pf-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0} #paperfinch :is(button,select){font:inherit;max-width:100%;min-height:30px;border:1px solid rgba(196,220,245,.18);border-radius:8px;padding:4px 9px;color:#edf2f7;background:rgba(255,255,255,.06)} #paperfinch button:not(:disabled):hover{border-color:#66d9ff;background:rgba(102,217,255,.12)} #paperfinch :disabled{opacity:.5} #paperfinch button[aria-pressed=true]{border-color:#66d9ff;background:rgba(102,217,255,.18);color:#e6f7ff}
+#paperfinch select{flex:1 1 15rem} #paperfinch label{display:block;font-weight:600;margin-top:8px} #paperfinch .pf-clocks,#paperfinch code{font:12px/1.5 "SF Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+#paperfinch .pf-reading,#paperfinch .pf-preview:not(:empty){border-left:2px solid #66d9ff;border-radius:0 8px 8px 0;background:rgba(18,26,40,.65);padding:8px 11px;margin-top:8px} #paperfinch .pf-preview:not(:empty){border-color:#f2b968;background:rgba(36,30,22,.65)} #paperfinch .pf-status{color:#6ee0b8;font-weight:700} #paperfinch .pf-status[data-status=DISPUTED],#paperfinch .pf-status[data-status=CONTRADICTED]{color:#f2b968}
+#paperfinch summary{font-weight:600;cursor:pointer;padding:2px 0} #paperfinch table{border-collapse:collapse;width:100%;margin-top:6px} #paperfinch :is(td,th){padding:5px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(196,220,245,.1)} #paperfinch th{font-size:11px;color:#8b9bb0} #paperfinch ul{margin:4px 0;padding-left:18px} #paperfinch li{margin:4px 0;overflow-wrap:anywhere} #paperfinch .pf-label{font-weight:600} #paperfinch .pf-records small{display:block} #paperfinch .pf-digest{display:block;user-select:all;color:#cbd8e6}
+#paperfinch .pf-clock-form{display:grid;grid-template-columns:minmax(5rem,1fr) minmax(5rem,1fr) auto;align-items:center;gap:7px;margin:6px 0}#paperfinch .pf-clock-form label{margin:0}#paperfinch input[type=number]{font:inherit;min-width:0;min-height:30px;color:inherit;background:rgba(255,255,255,.05);border:1px solid rgba(196,220,245,.18);border-radius:8px;padding:4px 6px}#paperfinch :is(input,[tabindex="-1"]):focus-visible{outline:2px solid #66d9ff;outline-offset:2px}#paperfinch-v2-finding,#paperfinch-cognitive-finding{display:inline-block;letter-spacing:.05em}#paperfinch .pf-reading [data-rule] button{margin:4px 0}
 @media(max-width:600px){#paperfinch{margin:auto;max-height:94dvh}#paperfinch header,#paperfinch .pf-body{padding:9px 11px}#paperfinch-toggle{padding:4px}}
 `;
 
@@ -399,6 +399,7 @@ export function mountConvergencePanel({ getSnapshot, command, counterfactual }) 
     }
     replay.textContent = b.replayHash32; report.hidden = false; lastSnapshot = snapshot; updateControls(view);
     if (atlas && snapshot !== atlasFailedAt) atlas.update(snapshot);
+    window.dispatchEvent(new CustomEvent('paeio:casefile', { detail: { open: dialog.open, snapshot } }));
   }
   async function change(commands) {
     if (mutating || !dialog.open) return;
@@ -471,6 +472,7 @@ export function mountConvergencePanel({ getSnapshot, command, counterfactual }) 
     returnFocus=from;
     dialog.showModal(); trigger.setAttribute('aria-expanded', 'true');
     dialog.scrollTop = 0; atlasFailedAt = undefined; update();
+    window.dispatchEvent(new CustomEvent('paeio:casefile', { detail: { open: true, snapshot: getSnapshot() } }));
     const section=target==='v2'?rules:target==='v1'?cognition:null;
     if (section?.childElementCount && !report.hidden) section.focus();
     else close.focus({ preventScroll: true });
@@ -484,6 +486,7 @@ export function mountConvergencePanel({ getSnapshot, command, counterfactual }) 
   });
   dialog.addEventListener('close', () => {
     clearProjection(); trigger.setAttribute('aria-expanded', 'false');
+    window.dispatchEvent(new CustomEvent('paeio:casefile', { detail: { open: false, snapshot: getSnapshot() } }));
     const destination = returnFocus?.isConnected && !returnFocus.closest('[hidden]') ? returnFocus : trigger;
     destination.focus({ preventScroll: true }); returnFocus=undefined;
   });

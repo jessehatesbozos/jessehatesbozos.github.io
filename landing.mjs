@@ -1,6 +1,5 @@
 export const AUTHOR_LINKS = [
   { label: 'GitHub', href: 'https://github.com/jessehatesbozos' },
-  // LinkedIn goes here once the profile URL is supplied; a dead link is worse than none.
 ];
 
 export const LANDING_STORAGE_KEY = 'paeio.landing.preference';

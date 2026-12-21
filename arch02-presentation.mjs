@@ -2226,7 +2226,7 @@ var PaeioGisMap = class {
             filter: [">", ["distance", boundaryFeat.geometry], 0],
             layout: { visibility: isHighDown ? "visible" : "none" },
             paint: {
-              "fill-extrusion-color": "#27313d",
+              "fill-extrusion-color": "#2f2f2f",
               "fill-extrusion-height": ["coalesce", ["get", "render_height"], ["get", "height"], 9],
               "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], ["get", "min_height"], 0],
               "fill-extrusion-opacity": 0.9

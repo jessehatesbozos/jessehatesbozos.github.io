@@ -23,13 +23,13 @@ const css = `
   gap: 5px;
   padding: 4px 8px;
   border-radius: 8px;
-  background: rgba(10, 14, 22, 0.78);
+  background: rgba(14,14,14, 0.78);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid rgba(228,228,231, 0.16);
   border-left-width: 2.5px;
   color: #eef4fa;
-  font: 600 10.5px/1.25 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font: 600 10.5px/1.25 Geist, -apple-system, BlinkMacSystemFont,  sans-serif;
   letter-spacing: 0.01em;
   white-space: nowrap;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -44,7 +44,7 @@ const css = `
 }
 .ge-pin small {
   color: #a1a1aa;
-  font: 500 9.5px/1 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 500 9.5px/1 'Geist Mono',ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .ge-pin[data-ghost="true"] {
   opacity: 0.48;
@@ -67,10 +67,10 @@ const css = `
 `;
 
 const ANCHORS = [
-  { id: 'register', title: 'Register', role: 'supports', color: 0x6ee0b8, hex: '#6ee0b8', pos: [-2.95, 1.45, 2.3] },
+  { id: 'register', title: 'Register', role: 'supports', color: 0xe4e4e7, hex: '#e4e4e7', pos: [-2.95, 1.45, 2.3] },
   { id: 'copy', title: 'Copy', role: 'no vote', color: 0xa1a1aa, hex: '#a1a1aa', pos: [-1.55, 0.72, 1.55] },
-  { id: 'confirmation', title: 'Confirmation', role: 'supports', color: 0x6ee0b8, hex: '#6ee0b8', pos: [2.25, 3.15, -2.0] },
-  { id: 'annotation', title: 'Annotation', role: 'no vote', color: 0xb8a8f8, hex: '#b8a8f8', pos: [0.35, 2.25, -0.3] },
+  { id: 'confirmation', title: 'Confirmation', role: 'supports', color: 0xe4e4e7, hex: '#e4e4e7', pos: [2.25, 3.15, -2.0] },
+  { id: 'annotation', title: 'Annotation', role: 'no vote', color: 0xc4a36a, hex: '#c4a36a', pos: [0.35, 2.25, -0.3] },
   { id: 'exception', title: 'Exception', role: 'contradicts', color: 0xf2b968, hex: '#f2b968', pos: [2.35, 1.35, -13.5] },
 ];
 
@@ -179,8 +179,8 @@ export function createGuidedSceneFx({ THREE, scene, camera, cam, container, inva
   }
 
   const copyArc = makeArc(ANCHORS[0].pos, ANCHORS[1].pos, 0xa1a1aa, 0.35);
-  const annArcFromCopy = makeArc(ANCHORS[1].pos, ANCHORS[3].pos, 0xb8a8f8, 0.55);
-  const annArcFromConf = makeArc(ANCHORS[2].pos, ANCHORS[3].pos, 0xb8a8f8, 0.65);
+  const annArcFromCopy = makeArc(ANCHORS[1].pos, ANCHORS[3].pos, 0xc4a36a, 0.55);
+  const annArcFromConf = makeArc(ANCHORS[2].pos, ANCHORS[3].pos, 0xc4a36a, 0.65);
 
   const reducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   let currentPhase = 'early';

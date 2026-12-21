@@ -14,11 +14,11 @@ const css = `
   max-width: 100vw;
   max-height: 100dvh;
   padding: clamp(1rem, 3vw, 2.2rem);
-  background: radial-gradient(circle at 20% 80%, rgba(6, 9, 15, 0.72), rgba(6, 9, 15, 0.42));
+  background: radial-gradient(circle at 20% 80%, rgba(9,9,9, 0.72), rgba(9,9,9, 0.42));
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #edf2f7;
-  font: 14px/1.55 Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  color: #f1f1f1;
+  font: 14px/1.55 Geist, -apple-system, BlinkMacSystemFont,  system-ui, sans-serif;
   animation: di-in .35s ease-out both;
 }
 @keyframes di-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -28,7 +28,7 @@ const css = `
   max-width: 100%;
   padding: clamp(1.25rem, 3vw, 1.9rem);
   border-radius: 16px;
-  background: rgba(10, 14, 22, 0.82);
+  background: rgba(14,14,14, 0.82);
   backdrop-filter: blur(28px) saturate(150%);
   -webkit-backdrop-filter: blur(28px) saturate(150%);
   border: 1px solid rgba(228,228,231, 0.14);
@@ -39,14 +39,14 @@ const css = `
   gap: .7rem;
   align-items: center;
   margin-bottom: .9rem;
-  font: 600 10px/1 "SF Mono", ui-monospace, Menlo, monospace;
+  font: 600 10px/1 'Geist Mono',ui-monospace, Menlo, monospace;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: #8b9bb0;
+  color: #999999;
 }
 #demo-intro .di-kicker b {
-  color: #edf2f7;
-  font: 650 13px/1 Inter, system-ui, sans-serif;
+  color: #f1f1f1;
+  font: 650 13px/1 Geist, system-ui, sans-serif;
   letter-spacing: .08em;
   text-transform: lowercase;
 }
@@ -56,13 +56,13 @@ const css = `
 }
 #demo-intro h1 {
   margin: 0 0 .75rem;
-  font: 550 clamp(1.55rem, 3vw, 2.15rem)/1.12 Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  font: 550 clamp(1.55rem, 3vw, 2.15rem)/1.12 Geist, -apple-system, BlinkMacSystemFont,  system-ui, sans-serif;
   letter-spacing: -.025em;
   color: #f4f7fb;
 }
 #demo-intro h1:focus, #demo-intro h1:focus-visible { outline: none !important; box-shadow: none !important; }
 #demo-intro h1 em { font-style: normal; color: #e4e4e7; }
-#demo-intro p { margin: 0 0 .85rem; color: #c4d0de; font-size: 13.5px; }
+#demo-intro p { margin: 0 0 .85rem; color: #cecece; font-size: 13.5px; }
 #demo-intro .di-clocks {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -73,39 +73,39 @@ const css = `
   border-radius: 10px;
   border: 1px solid rgba(228,228,231, 0.12);
   border-top: 2px solid #e4e4e7;
-  background: rgba(16, 22, 34, 0.72);
+  background: rgba(22,22,22, 0.72);
   padding: .55rem .7rem .6rem;
 }
-#demo-intro .di-clock + .di-clock { border-top-color: #b8a8f8; }
+#demo-intro .di-clock + .di-clock { border-top-color: #c4a36a; }
 #demo-intro .di-clock b {
   display: block;
-  font: 700 10px/1.2 "SF Mono", ui-monospace, monospace;
+  font: 700 10px/1.2 'Geist Mono',ui-monospace, monospace;
   letter-spacing: .12em;
   color: #e4e4e7;
 }
-#demo-intro .di-clock + .di-clock b { color: #b8a8f8; }
-#demo-intro .di-clock span { display: block; margin-top: .25rem; font-size: 12px; line-height: 1.4; color: #c4d0de; }
+#demo-intro .di-clock + .di-clock b { color: #c4a36a; }
+#demo-intro .di-clock span { display: block; margin-top: .25rem; font-size: 12px; line-height: 1.4; color: #cecece; }
 #demo-intro .di-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1rem; }
 #demo-intro button {
   min-height: 2.5rem;
   padding: 0 1.1rem;
   border-radius: 999px;
   cursor: pointer;
-  font: 600 13px/1 Inter, system-ui, sans-serif;
+  font: 600 13px/1 Geist, system-ui, sans-serif;
   transition: background .15s ease, border-color .15s ease;
 }
 #demo-intro .di-primary {
   background: #e4e4e7;
-  color: #05131a !important;
+  color: #101010 !important;
   border: 1px solid #e4e4e7;
 }
 #demo-intro .di-primary:hover, #demo-intro .di-primary:focus-visible {
   background: #f4f4f5;
-  color: #05131a !important;
+  color: #101010 !important;
 }
 #demo-intro .di-secondary {
   background: rgba(255, 255, 255, 0.06);
-  color: #edf2f7;
+  color: #f1f1f1;
   border: 1px solid rgba(228,228,231, 0.2);
 }
 #demo-intro .di-secondary:hover {
@@ -119,7 +119,7 @@ const css = `
   border-top: 1px solid rgba(228,228,231, 0.12);
   font-size: 11.5px;
   line-height: 1.5;
-  color: #8b9bb0;
+  color: #999999;
 }
 #demo-intro .di-fine a { color: #e4e4e7; text-decoration: none; }
 #demo-intro .di-fine a:hover { text-decoration: underline; }

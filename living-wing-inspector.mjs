@@ -15,12 +15,12 @@ const VIEWS = ['full', 'face', 'front', 'side', 'rear'];
 
 export function createInspector({ getSnapshot, characters }) {
   const css = document.createElement('style');
-  css.textContent = `#insp{position:fixed;inset:0;z-index:50;background:#0d1418;display:grid;grid-template-columns:1fr 300px;color:#d8e4e2;font:13px system-ui}
-#insp[hidden]{display:none}#insp canvas{width:100%;height:100%;display:block}#insp aside{padding:14px;overflow:auto;border-left:1px solid #2a3a3e;background:#111c20}
+  css.textContent = `#insp{position:fixed;inset:0;z-index:50;background:#121212;display:grid;grid-template-columns:1fr 300px;color:#e0e0e0;font:13px Geist,system-ui}
+#insp[hidden]{display:none}#insp canvas{width:100%;height:100%;display:block}#insp aside{padding:14px;overflow:auto;border-left:1px solid #363636;background:#191919}
 #insp h2{font-size:15px;margin:0 0 10px}#insp label{display:block;margin:10px 0 4px;color:#8fb3ad;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
-#insp select,#insp button{background:#1b2a2f;color:#d8e4e2;border:1px solid #2f4449;border-radius:6px;padding:6px 8px;font:inherit}#insp select{width:100%}
-#insp .row{display:flex;flex-wrap:wrap;gap:6px}#insp button[aria-pressed=true]{background:#2f5c57;border-color:#7eaaa7}
-#insp pre{white-space:pre-wrap;font-size:11px;color:#9fb8b4;background:#0b1316;padding:8px;border-radius:6px}`;
+#insp select,#insp button{background:#222222;color:#e0e0e0;border:1px solid #3e3e3e;border-radius:6px;padding:6px 8px;font:inherit}#insp select{width:100%}
+#insp .row{display:flex;flex-wrap:wrap;gap:6px}#insp button[aria-pressed=true]{background:#4e4e4e;border-color:#9d9d9d}
+#insp pre{white-space:pre-wrap;font-size:11px;color:#b0b0b0;background:#111111;padding:8px;border-radius:6px}`;
   document.head.append(css);
   const el = document.createElement('div');
   el.id = 'insp'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Character inspector');
@@ -45,7 +45,7 @@ export function createInspector({ getSnapshot, characters }) {
   const rim = new THREE.DirectionalLight(0xe4e4e7, 1.0); rim.position.set(-3, 2.5, -3); scene.add(rim);
   const floor = new THREE.Mesh(new THREE.CircleGeometry(1.6, 48), new THREE.MeshStandardMaterial({ color: 0x2b3639, roughness: 0.9 }));
   floor.rotation.x = -Math.PI / 2; scene.add(floor);
-  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.45, 0.42), new THREE.MeshStandardMaterial({ color: 0x2f6b66 }));
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.45, 0.42), new THREE.MeshStandardMaterial({ color: 0x54595e }));
   seat.position.set(0, 0.225, -0.05); scene.add(seat);
   const camera = new THREE.PerspectiveCamera(35, 1, 0.03, 50);
   const controls = new OrbitControls(camera, renderer.domElement);

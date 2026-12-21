@@ -24,7 +24,7 @@ const MATS = {
   ENV_door_frame: { color: 0x2d3235, roughness: 0.5, metalness: 0.45 },
   ENV_rail_paint: { color: 0x474f53, roughness: 0.45, metalness: 0.5 },
   ENV_dark_metal: { color: 0x23282b, roughness: 0.4, metalness: 0.7 },
-  ENV_rail_cap: { color: 0xb86b4b, roughness: 0.48, metalness: 0.55 }, // the one warm oxide accent
+  ENV_rail_cap: { color: 0xb86b4b, roughness: 0.62, metalness: 0.1 }, // the one warm oxide accent
   ENV_skirt: { color: 0x1f2427, roughness: 0.6 },
   ENV_brushed_metal: { color: 0xa9adb0, roughness: 0.35, metalness: 0.85 },
   ENV_black_plastic: { color: 0x0b0d0e, roughness: 0.5 },
@@ -98,7 +98,7 @@ function brickTexture(THREE) {
 function plateAtlas(THREE) {
   const c = document.createElement('canvas'); c.width = c.height = 512;
   const x = c.getContext('2d'); x.fillStyle = '#e6e3dc'; x.fillRect(0, 0, 512, 512);
-  x.fillStyle = '#23282b'; x.font = '600 34px system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = '#23282b'; x.font = '600 34px Geist,system-ui'; x.textAlign = 'center'; x.textBaseline = 'middle';
   for (let n = 1; n <= 30; n++) x.fillText(String(n).padStart(2, '0'), ((n - 1) % 8) * 64 + 32, Math.floor((n - 1) / 8) * 64 + 34);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }

@@ -7,13 +7,13 @@ const css = `
   height:42px !important;border-radius:12px !important;padding:0 12px !important;gap:10px !important;
   flex-wrap:nowrap !important;overflow:hidden !important;
 }
-#top>.brand{flex:0 0 auto;background:none !important;-webkit-text-fill-color:#edf2f7 !important;color:#edf2f7 !important;font-weight:650;letter-spacing:.18em}
+#top>.brand{flex:0 0 auto;background:none !important;-webkit-text-fill-color:#f1f1f1 !important;color:#f1f1f1 !important;font-weight:650;letter-spacing:.18em}
 #top>.eyebrow,#branch-chip,#visual-status,#obs-chip,#top .top-right>.chip{display:none !important}
 #crumbs{flex:1 1 auto !important;min-width:100px !important;overflow:hidden !important;
   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
 #search-wrap{flex:0 1 190px !important;min-width:110px !important;max-width:220px !important}
 #top .top-right{flex:0 0 auto !important;margin-left:0 !important;gap:6px !important;min-width:0}
-#header-clock{flex:0 0 auto;font-size:11px;color:#8b9bb0}
+#header-clock{flex:0 0 auto;font-size:11px;color:#999999}
 @media (max-width:1280px){
   #pu-surfaces button{padding-left:8px !important;padding-right:8px !important}
   #search-wrap{flex:0 1 140px !important;min-width:90px !important}

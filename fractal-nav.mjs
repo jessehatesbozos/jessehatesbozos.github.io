@@ -107,25 +107,25 @@ function fadeTick() {
 }
 // ---------- glass navigator ----------
 document.head.append(el('style', { id: 'fn-style' }, `
-#fn-nav{position:fixed;top:62px;left:66px;width:244px;z-index:40;background:rgba(10,14,22,.62) !important;backdrop-filter:blur(24px) saturate(145%) !important;-webkit-backdrop-filter:blur(24px) saturate(145%) !important;border:1px solid rgba(228,228,231,.12) !important;border-radius:12px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.44) !important;color:#edf2f7;font:12px Inter,-apple-system,system-ui,sans-serif}
+#fn-nav{position:fixed;top:62px;left:66px;width:244px;z-index:40;background:rgba(14,14,14,.62) !important;backdrop-filter:blur(24px) saturate(145%) !important;-webkit-backdrop-filter:blur(24px) saturate(145%) !important;border:1px solid rgba(228,228,231,.12) !important;border-radius:12px !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.44) !important;color:#f1f1f1;font:12px Geist,-apple-system,system-ui,sans-serif}
 #fn-nav.fn-collapsed{width:auto !important;border-radius:999px !important}
 #fn-nav.fn-collapsed ol,#fn-nav.fn-collapsed footer{display:none !important}
 #fn-nav header{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid rgba(228,228,231,.10)}
 #fn-nav.fn-collapsed header{border-bottom:0;padding:5px 10px}
-#fn-nav header b{font:600 10px/1 "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#8b9bb0;margin-right:auto;cursor:pointer;display:flex;align-items:center;gap:6px}
+#fn-nav header b{font:600 10px/1 'Geist Mono',ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#999999;margin-right:auto;cursor:pointer;display:flex;align-items:center;gap:6px}
 #fn-nav header b span{color:#e4e4e7;font-weight:600}
-#fn-nav header button{background:rgba(255,255,255,.05);border:1px solid rgba(228,228,231,.16);border-radius:6px !important;color:#edf2f7;width:22px;height:20px;padding:0;cursor:pointer;font:12px/1 system-ui}
+#fn-nav header button{background:rgba(255,255,255,.05);border:1px solid rgba(228,228,231,.16);border-radius:6px !important;color:#f1f1f1;width:22px;height:20px;padding:0;cursor:pointer;font:12px/1 Geist,system-ui}
 #fn-nav header button:disabled{opacity:.3;cursor:default}
 #fn-nav ol{list-style:none;margin:0;padding:6px 0;position:relative}
 #fn-nav ol::before{content:'';position:absolute;left:17px;top:12px;bottom:12px;border-left:1px solid rgba(228,228,231,.16)}
-#fn-nav li button{display:grid;grid-template-columns:18px 1fr;gap:6px;width:100%;text-align:left;background:none;border:0;color:#8b9bb0;padding:4px 10px;cursor:pointer;font:12px Inter,system-ui}
-#fn-nav li button i{width:7px;height:7px;margin:4px 0 0 5px;border-radius:50% !important;border:1px solid #8b9bb0;background:#0a0e16;position:relative;z-index:1}
-#fn-nav li button span small{display:block;font:10px/1.3 "SF Mono",ui-monospace,Menlo,monospace;color:#5c6b7e;letter-spacing:.03em}
+#fn-nav li button{display:grid;grid-template-columns:18px 1fr;gap:6px;width:100%;text-align:left;background:none;border:0;color:#999999;padding:4px 10px;cursor:pointer;font:12px Geist,system-ui}
+#fn-nav li button i{width:7px;height:7px;margin:4px 0 0 5px;border-radius:50% !important;border:1px solid #999999;background:#0e0e0e;position:relative;z-index:1}
+#fn-nav li button span small{display:block;font:10px/1.3 'Geist Mono',ui-monospace,Menlo,monospace;color:#696969;letter-spacing:.03em}
 #fn-nav li[aria-current=step] button{color:#e4e4e7}
 #fn-nav li[aria-current=step] button i{background:#e4e4e7;border-color:#e4e4e7;box-shadow:0 0 8px rgba(228,228,231,.6)}
-#fn-nav li.done button i{background:#8b9bb0;border-color:#8b9bb0}
-#fn-nav li.bnd{margin:4px 10px;padding:5px 0 5px 22px;border-top:1px dashed rgba(184,168,248,.35);border-bottom:1px dashed rgba(184,168,248,.35);font:9.5px/1.35 "SF Mono",ui-monospace,Menlo,monospace;color:#b8a8f8;letter-spacing:.03em}
-#fn-nav footer{padding:6px 10px;border-top:1px solid rgba(228,228,231,.10);font:10px/1.45 "SF Mono",ui-monospace,Menlo,monospace;color:#8b9bb0}
+#fn-nav li.done button i{background:#999999;border-color:#999999}
+#fn-nav li.bnd{margin:4px 10px;padding:5px 0 5px 22px;border-top:1px dashed rgba(196,163,106,.35);border-bottom:1px dashed rgba(196,163,106,.35);font:9.5px/1.35 'Geist Mono',ui-monospace,Menlo,monospace;color:#c4a36a;letter-spacing:.03em}
+#fn-nav footer{padding:6px 10px;border-top:1px solid rgba(228,228,231,.10);font:10px/1.45 'Geist Mono',ui-monospace,Menlo,monospace;color:#999999}
 #fn-nav footer label{display:flex;gap:6px;align-items:center;margin-top:3px;cursor:pointer}
 `));
 const nav = el('section', { id: 'fn-nav', class: 'fn-collapsed', 'aria-label': 'Spatial navigation' });

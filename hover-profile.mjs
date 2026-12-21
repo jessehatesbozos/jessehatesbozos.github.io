@@ -19,7 +19,7 @@ const css = `
   -webkit-backdrop-filter: blur(16px) saturate(135%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.45);
   color: #f4f4f5;
-  font: 12px/1.4 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font: 12px/1.4 Geist, -apple-system, BlinkMacSystemFont,  sans-serif;
   transform: translate(14px, 14px);
 }
 #${TIP_ID}[hidden] { display: none; }

@@ -1,3 +1,9 @@
+/* Geist (SIL OFL 1.1, assets/fonts/OFL-LICENSE.txt): same family as the Selected Films portfolio */
+@font-face{font-family:'Geist';font-style:normal;font-weight:400;font-display:swap;src:url('./fonts/geist-sans-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Geist';font-style:normal;font-weight:500;font-display:swap;src:url('./fonts/geist-sans-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Geist';font-style:normal;font-weight:600;font-display:swap;src:url('./fonts/geist-sans-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400;font-display:swap;src:url('./fonts/geist-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:500;font-display:swap;src:url('./fonts/geist-mono-latin-500-normal.woff2') format('woff2')}
 /* Neutral zinc glass theme. Loaded last. html:root outranks the :root{...!important}
    block that unified-shell.mjs injects at runtime; "html body #id" selectors outrank
    its runtime #id rules for the same reason. */
@@ -14,7 +20,7 @@ html:root {
   --tertiary: #71717a !important;
   --accent: #e4e4e7 !important;
   --accent2: #d4d4d8 !important;
-  --ok: #34d399 !important;
+  --ok: #e4e4e7 !important;
   --warn: #fbbf24 !important;
   --bad: #f87171 !important;
   --unk: #a1a1aa !important;
@@ -45,7 +51,7 @@ html body #landing-header {
 }
 html body #epistemic-guide {
   --ge-paper: rgba(24, 24, 27, 0.78); --ge-ink: #f4f4f5; --ge-muted: #a1a1aa;
-  --ge-rule: rgba(255, 255, 255, 0.10); --ge-cyan: #e4e4e7; --ge-mint: #34d399;
+  --ge-rule: rgba(255, 255, 255, 0.10); --ge-cyan: #e4e4e7; --ge-mint: #e4e4e7;
   --ge-violet: #d4d4d8; --ge-amber: #fbbf24;
 }
 html body #play,
@@ -82,3 +88,14 @@ html body #drawings .sheet svg rect[data-space] { stroke: #a1a1aa !important; }
 
 html body #drawings { padding-right: 14px !important; }
 html body #drawings .sheet { max-width: none !important; }
+
+input[type=checkbox],input[type=radio],input[type=range],progress{accent-color:#a1a1aa}
+
+/* Start screen: show the (new) scene as a dimmed poster instead of an empty black stage while 3D assets load. */
+html body #scene { background: linear-gradient(rgba(11,11,12,.74), rgba(11,11,12,.74)), url('./poster-wing.jpg') center / cover no-repeat #0b0b0c !important; }
+html body #load-state { background: rgba(11,11,12,.86) !important; border: 1px solid #2a2d31 !important; border-radius: 6px !important; }
+html body #load-state .ls-bar i { background: #e4e4e7 !important; }
+
+/* While loading, show only the poster and the progress card (no half-built panels). */
+html body:has(#load-state) :is(#top, #rail, #left, #right, #bot, #temporal-events, #scene-chips, #semantic-zoom, #entity-label, #opening-caption, #enter-wing, #reopen-inspector, #gis-map) { visibility: hidden !important; }
+html body:has(#load-state) #load-state { visibility: visible !important; }

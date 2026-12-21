@@ -2073,7 +2073,7 @@ var PaeioGisMap = class {
         const [cLon, cLat] = this.siteGeoJson.metadata.siteCentroidWgs84;
         this.siteOrigin = createGeoOrigin(cLon, cLat, 0);
       }
-      this.labels = labelData ?? {};
+      this.labels = labelData && Object.keys(labelData).length ? labelData : { "6A": { osmId: "way/1127734396", basis: "Best dimensional match (52 x 19 m) among public OSM footprints; illustrative placement" } };
       if (this.ready && this.activeInstitution) {
         this.ensureHighDownSiteLayers();
         this.ensureHighDownCustomLayer(this.activeInstitution);
@@ -2131,7 +2131,7 @@ var PaeioGisMap = class {
   getLabelledFootprint(label) {
     const osmId = this.labels[label]?.osmId;
     const feature = this.siteGeoJson?.features.find(
-      (candidate) => candidate.properties.kind === "site-building" && candidate.properties.osmId === osmId
+      (candidate) => (candidate.properties.kind === "site-building" || candidate.properties.kind === "prison") && candidate.properties.osmId === osmId
     );
     return feature ? analyzeWgs84Footprint(feature.geometry.coordinates[0], this.siteOrigin) : null;
   }

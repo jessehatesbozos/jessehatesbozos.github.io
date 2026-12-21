@@ -1,7 +1,8 @@
-import { WING_SPATIAL_REFERENCE, transformPosition } from './spatial-reference.mjs';
+import { WING_SPATIAL_REFERENCE } from './spatial-reference.mjs';
+import { buildProceduralWing } from './living-wing-procedural.mjs';
 
 /**
- * Representative living wing: existing PX-18 architecture plus authored association props.
+ * Representative living wing: procedurally generated synthetic architecture plus authored association props.
  * Local synthetic coordinates, X east / Y up / Z south, metres. Never High Down architecture.
  * Owns scene geometry only; this module does not position or advance any actor.
  */
@@ -57,33 +58,13 @@ export async function createLivingWingEnvironment({ THREE, loader, scene }) {
     mesh.name = `SIGN_${text}`; mesh.position.set(...position); mesh.rotation.y = rotationY; group.add(mesh); return mesh;
   }
 
-  // Retain the actual existing architecture (cells, doors, beds, stairs, galleries, rails).
-  const gltf = await loader.loadAsync('./models/px18-wing-v1.glb');
-  const architecture = gltf.scene; architecture.name = 'EXISTING_PX18_SYNTHETIC_ARCHITECTURE';
-  architecture.position.set(...transformPosition([0, 0, 0], WING_SPATIAL_REFERENCE.sources.architecture.transform.translation)); root.add(architecture);
+  // Synthetic architecture generated in code (no third-party model): cells, doors, stairs, galleries, rails.
+  const architecture = buildProceduralWing(THREE); architecture.name = 'PROCEDURAL_SYNTHETIC_ARCHITECTURE';
+  root.add(architecture);
   architecture.traverse(object => {
-    if (object.name === 'A-ROOF' || object.name === 'A-L2-CEILING') object.visible = false;
-    if (object.name === 'ENV_A_PROPS') object.visible = false; // Replaced at runtime by spatially explicit association props below.
-    if (object.isLight) object.intensity *= .45;
-    if (object.isMesh) {
-      object.castShadow = true; object.receiveShadow = true;
-      if (object.name.startsWith('DOOR_')) mark(object, object.name, object.name.replaceAll('_', ' '), 'door');
-      const sourceMaterials = Array.isArray(object.material) ? object.material : [object.material];
-      const adjusted = sourceMaterials.map(original => {
-        const material = original.clone();
-        if (/paint_upper|ceiling/.test(material.name)) material.color.setHex(0xe0e0d5);
-        if (/paint_lower/.test(material.name)) material.color.setHex(0x8aaba2);
-        if (/vinyl_landing/.test(material.name)) material.color.setHex(0x8f9690);
-        if (/rail_paint/.test(material.name)) material.color.setHex(0x738b83);
-        if (/door_painted/.test(material.name)) material.color.setHex(0x4d7776);
-        if (/slab_precast/.test(material.name)) material.color.setHex(0xb9bcb4); // light gallery undersides: no tunnel
-        return material;
-      });
-      object.material = Array.isArray(object.material) ? adjusted : adjusted[0];
-    }
+    if (object.isMesh) { object.castShadow = true; object.receiveShadow = true; }
+    if (object.name.startsWith('DOOR_')) mark(object, object.name, object.name.replaceAll('_', ' '), 'door');
   });
-  // Export all authored door primitives as selectable targets even when nested in groups.
-  architecture.traverse(object => { if (object.name.startsWith('DOOR_')) mark(object, object.name, object.name.replaceAll('_', ' '), 'door'); });
 
   // A shallow pitched, translucent canopy leaves the association space legible from inside.
   for (const side of [-1, 1]) {
@@ -207,6 +188,6 @@ export async function createLivingWingEnvironment({ THREE, loader, scene }) {
     bounds: { min: [-7.3, -.25, -26.8], max: [7.3, 9.6, 26.3] },
     floorBounds: { min: [-3.3, 0, -26.2], max: [3.3, 0, 26] },
     setViewMode,
-    qualification: { architectureOrigin: 'SYNTHETIC', sourceAsset: 'px18-wing-v1.glb', sourceSha256: '2817783cbc40a749db7e4f2d35e5be66b1a24f1b81d75777f6efe82109fb8603', sourceBytesUnchanged: true, provenance: 'Existing repository asset, reused without modifying its bytes', usageRights: 'UNKNOWN: not cleared for public distribution', addedProps: 'Runtime-authored synthetic primitives; no third-party models', contactStatus: 'Analytic surface descriptions only; no contact established by this module' },
+    qualification: { architectureOrigin: 'SYNTHETIC', sourceAsset: 'living-wing-procedural.mjs', generator: 'procedural', thirdPartyModel: false, provenance: 'Generated in code from the measured wing dimensions in px18-room-index-v1.json; no scanned or third-party mesh', usageRights: 'Original code; no external model rights involved', addedProps: 'Runtime-authored synthetic primitives; no third-party models', contactStatus: 'Analytic surface descriptions only; no contact established by this module' },
   };
 }

@@ -9,7 +9,7 @@ export const WING_SPATIAL_REFERENCE = Object.freeze({
   sources: Object.freeze({
     population: Object.freeze({ frameId: 'paeio-wing-local-v1', transform: Object.freeze({ translation: Object.freeze([0, 0, 0]) }) }),
     drawings: Object.freeze({ frameId: 'paeio-wing-local-v1', transform: Object.freeze({ translation: Object.freeze([0, 0, 0]) }) }),
-    architecture: Object.freeze({ asset: 'px18-wing-v1.glb', assetFrameId: 'px18-wing-source-v1', transform: Object.freeze({ translation: Object.freeze([0, 0, -26.5]) }) }),
+    architecture: Object.freeze({ asset: 'living-wing-procedural.mjs', assetFrameId: 'paeio-wing-local-v1', transform: Object.freeze({ translation: Object.freeze([0, 0, 0]) }) }),
   }),
   registration: 'SYNTHETIC_LOCAL_ONLY',
 });

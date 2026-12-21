@@ -12,7 +12,7 @@
   "geometryClass": "SYNTHETIC_DERIVED",
   "geometryClasses": {
     "MEASURED": "Real-world survey or capture. None present in this index.",
-    "SYNTHETIC_DERIVED": "Bounds measured from an existing synthetic asset (px18-wing-v1.glb) and its runtime contact surfaces.",
+    "SYNTHETIC_DERIVED": "Bounds measured from a former synthetic wing asset (px18-wing-v1.glb, since removed). The wing is now generated in code (living-wing-procedural.mjs) from these dimensions.",
     "SYNTHETIC_AUTHORED": "Hand-authored synthetic geometry. None present in this index."
   },
   "registration": "SYNTHETIC_LOCAL_ONLY",
@@ -26,7 +26,7 @@
   "template": {
     "templateId": "arch02-galleried-wing-v1",
     "storeys": 3,
-    "note": "arch02 template and px18-wing-v1.glb disagree (storeys, bay count, service layout); overlaps below record the drift and are not a correspondence."
+    "note": "arch02 template and the former px18-wing-v1.glb layout disagree (storeys, bay count, service layout); overlaps below record the drift and are not a correspondence."
   },
   "excluded": [
     {

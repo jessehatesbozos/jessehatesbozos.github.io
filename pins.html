@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>paeio · Pins & Strings</title>
+<link rel="stylesheet" href="./assets/theme-neutral.css">
+<style>
+body{margin:0;background:#0b0b0c;color:#e4e4e7;font:13px/1.45 Geist,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 340px;height:100vh}
+header{position:fixed;left:16px;top:12px;z-index:2}header b{letter-spacing:.2em;font-weight:600}header span{color:#a1a1aa;margin-left:10px}
+svg{width:100%;height:100vh}.pin circle{fill:#18181b;stroke:#a1a1aa;stroke-width:1.5;cursor:pointer}.pin.h circle{stroke:#c4a36a;stroke-dasharray:3 2}
+.pin text{fill:#e4e4e7;font-size:12px;text-anchor:middle;pointer-events:none}.pin.sel circle{stroke:#fff;stroke-width:2.5}
+line{stroke:#71717a;stroke-width:1.3}line.braid{stroke:#e4e4e7;stroke-width:3}line.alleged{stroke-dasharray:5 4}line.frayed{opacity:.18}
+aside{border-left:1px solid #27272a;padding:16px;overflow:auto;background:#111113}h3{font:600 11px 'Geist Mono',monospace;letter-spacing:.14em;color:#a1a1aa;margin:18px 0 8px}
+.bar{height:6px;background:#27272a;margin:4px 0 10px;display:flex}.bar i{display:block;background:#e4e4e7}.bar i.n{background:#71717a}
+button{font:inherit;color:#e4e4e7;background:#18181b;border:1px solid #3f3f46;padding:5px 9px;margin:2px;cursor:pointer}button:hover{border-color:#a1a1aa}
+input[type=range]{width:100%;accent-color:#a1a1aa}.k{font:500 11px 'Geist Mono',monospace;color:#a1a1aa}.thorn{color:#c4a36a}
+</style>
+<header><b>PAEIO</b><span>Pins &amp; Strings · synthetic · probabilities qualify explanations, never people</span></header>
+<svg id="board" viewBox="0 0 900 620"></svg>
+<aside>
+<h3>AS-OF · <span id="t">18:00</span></h3><input id="asof" type="range" min="8" max="18" value="18">
+<h3>SPLIT · explanations for the discrepancy</h3><div id="split"></div>
+<h3>EVIDENCE · click to CUT / restore</h3><div id="ev"></div>
+<h3>NEXT LOOSE END</h3><div id="loose"></div>
+<h3>KNOT · BRAID</h3><div id="kb" class="k"></div>
+<p class="k" style="margin-top:22px">Engine: bitemporal facts, PROV lineage, Dempster–Shafer weighting, pignistic split, Shannon information gain, truth maintenance. Source: pins/fabric.mjs (10 tests).</p>
+</aside>
+<script type="module">
+import { Fabric } from './pins/fabric.mjs';
+const f = new Fabric();
+const P = { PersonA:[150,170], PersonB:[150,450], Txn:[380,170], Maint:[380,450], Gap:[600,310], Count:[600,90], H1:[800,220], H2:[800,400] };
+['PersonA','PersonB','Txn','Maint','Gap','Count'].forEach(p=>f.pin(p,'synthetic'));
+const S = {
+  a: f.string('PersonA','Txn','recorded',{validAt:9,knownAt:9,source:'ledger'}),
+  b: f.string('PersonB','Maint','filed',{validAt:9,knownAt:17,source:'maint-log'}),
+  c: f.string('Count','Gap','measured',{validAt:14,knownAt:14,source:'stock-count'}),
+  copy: f.string('Count','Gap','reported',{validAt:14,knownAt:15,source:'email-copy',derivedFrom:'stock-count'}),
+  t: f.string('Txn','Gap','contributes',{validAt:9,knownAt:9,source:'ledger-x'}),
+  m: f.string('Maint','Gap','contributes',{validAt:9,knownAt:17,source:'maint-x'}),
+  br: f.string('PersonA','PersonB','affiliated',{kind:'braid',validAt:0,knownAt:0,source:'roster',status:'ESTABLISHED'}),
+};
+f.hypothesis('H1','Gap','Recording error'); f.hypothesis('H2','Gap','Unrecorded transfer');
+f.bear('H1',S.a.id,.4); f.bear('H1',S.c.id,.3,.1); f.bear('H1',S.copy.id,.3,.1); f.bear('H2',S.b.id,.35); f.bear('H2',S.c.id,.2,.2);
+const label = { ledger:'Ledger entry', 'maint-log':'Maintenance log', 'stock-count':'Stock count', 'email-copy':'Email copy of count' };
+const cut = new Set(); let T = 18;
+const ns='http://www.w3.org/2000/svg', el=(n,a)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+function draw(){
+  f.strings.forEach(s=>s.cutAt = cut.has(s.id) ? 0 : null);
+  const live = new Set(f.live(T).map(s=>s.id)), svg=document.getElementById('board'); svg.innerHTML='';
+  for (const s of f.strings){ const [x1,y1]=P[s.from],[x2,y2]=P[s.to]; svg.append(el('line',{x1,y1,x2,y2,class:`${s.kind} ${s.status==='ESTABLISHED'?'':'alleged'} ${live.has(s.id)?'':'frayed'}`})); }
+  for (const h of ['H1','H2']){ const w=f.weigh(h,T); svg.append(el('line',{x1:P.Gap[0],y1:P.Gap[1],x2:P[h][0],y2:P[h][1],class:'alleged',style:`stroke-width:${1+6*w.belief}`})); }
+  for (const [id,[x,y]] of Object.entries(P)){ const g=el('g',{class:'pin'+(id[0]==='H'?' h':'')}); g.append(el('circle',{cx:x,cy:y,r:id[0]==='H'?30:26})); const t=el('text',{x,y:y+4}); t.textContent=id[0]==='H'?f.hyps.get(id).label.split(' ')[0]:id; g.append(t); svg.append(g); }
+  const sp=f.split('Gap',T); document.getElementById('split').innerHTML=['H1','H2'].map(h=>{const w=f.weigh(h,T);return `<div>${f.hyps.get(h).label} — <b>${Math.round(sp[h]*100)}%</b> <span class="k">belief ${w.belief} · slack ${w.slack} · ${w.strands.length} independent strand(s)</span>${w.thorn?' <span class="thorn">THORN</span>':''}</div><div class="bar"><i style="width:${w.belief*100}%"></i><i class="n" style="width:${w.disbelief*100}%"></i></div>`}).join('');
+  document.getElementById('ev').innerHTML=Object.entries(label).map(([src,l])=>{const s=f.strings.find(x=>x.source===src);return `<button data-id="${s.id}">${cut.has(s.id)?'↺ ':'✂ '}${l}${s.knownAt>T?' (not yet known)':''}</button>`}).join('');
+  document.querySelectorAll('#ev button').forEach(b=>b.onclick=()=>{cut.has(b.dataset.id)?cut.delete(b.dataset.id):cut.add(b.dataset.id);draw()});
+  const le=f.looseEnds('Gap',[{id:'Gate log',outcomes:[{label:'moved',p:.5,bears:[{hyp:'H2',support:.8}]},{label:'none',p:.5,bears:[{hyp:'H1',support:.8}]}]},{id:'CCTV (partial)',outcomes:[{label:'seen',p:.5,bears:[{hyp:'H2',support:.4}]},{label:'unclear',p:.5,bears:[]}]}]);
+  document.getElementById('loose').innerHTML=le.map(x=>`<div>${x.id} <span class="k">${x.gainBits} bits</span></div>`).join('');
+  document.getElementById('kb').innerHTML=`KNOT: ${f.knots(3,T).join(', ')||'none'}<br>BRAID: ${f.braids(T).map(b=>b.slice(0,2).join(' ⟷ ')+' ('+b[2]+')').join('; ')}`;
+}
+document.getElementById('asof').oninput=e=>{T=+e.target.value;document.getElementById('t').textContent=String(T).padStart(2,'0')+':00';draw()};
+draw();
+</script>

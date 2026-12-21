@@ -1828,10 +1828,10 @@ function footprintsOverlapping(anchor, site, ring, reason) {
 import * as THREE4 from "three";
 function createPublicMassingMaterials() {
   return {
-    wall: new THREE4.MeshLambertMaterial({ color: 0x44403c }),
-    cap: new THREE4.MeshLambertMaterial({ color: 0x57534e }),
-    roof: new THREE4.MeshLambertMaterial({ color: 0x78716c, side: THREE4.DoubleSide }),
-    outline: new THREE4.LineBasicMaterial({ color: 0xa8a29e })
+    wall: new THREE4.MeshLambertMaterial({ color: 0x3f3f46 }),
+    cap: new THREE4.MeshLambertMaterial({ color: 0x52525b }),
+    roof: new THREE4.MeshLambertMaterial({ color: 0x71717a, side: THREE4.DoubleSide }),
+    outline: new THREE4.LineBasicMaterial({ color: 0xa1a1aa })
   };
 }
 function ringOf(block) {
@@ -2238,7 +2238,7 @@ var PaeioGisMap = class {
             filter: [">", ["distance", boundaryFeat.geometry], 0],
             layout: { visibility: isHighDown ? "visible" : "none" },
             paint: {
-              "fill-extrusion-color": "#27313d",
+              "fill-extrusion-color": "#3f3f46",
               "fill-extrusion-height": ["coalesce", ["get", "render_height"], ["get", "height"], 9],
               "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], ["get", "min_height"], 0],
               "fill-extrusion-opacity": 0.9

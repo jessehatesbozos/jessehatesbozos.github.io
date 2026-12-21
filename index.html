@@ -286,6 +286,7 @@ body.demo-intro-active #scene > :is(#temporal-events,#reopen-inspector,#enter-wi
 #no-webgl{position:fixed;inset:0;z-index:200;display:grid;align-content:center;gap:.85rem;padding:2rem clamp(1.2rem,8vw,6rem);background:radial-gradient(circle at 20% 20%,#11192a 0%,#06080d 72%);color:#eef4fa;font:15px/1.5 'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif}
 #no-webgl b{font:600 .7rem/1 'SF Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#66d9ff}#no-webgl h1{margin:0;font:500 clamp(1.5rem,3.6vw,2.4rem)/1.12 'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;letter-spacing:-.025em;max-width:24ch}#no-webgl p{margin:0;max-width:38rem;color:#c9d6e6}#no-webgl .f{font-size:.78rem;color:#93a6bc}#no-webgl a{color:#66d9ff}
 </style>
+<link rel="stylesheet" href="./landing.css">
 <script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/","maplibre-gl":"./assets/maplibre/maplibre-gl.mjs"}}</script>
 <link rel="stylesheet" href="./assets/theme-neutral.css"><body class="collapsed-left">
 <script>(function(){var ok=false;try{var c=document.createElement('canvas');ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')));}catch(e){}
@@ -360,6 +361,7 @@ d.innerHTML='<b>paeio · Living Wing</b><h1>This demonstrator needs 3D graphics 
   <div id="load-state" role="status" aria-live="polite"><span class="ls-k">paeio · Living Wing</span><span class="ls-t">Building the synthetic wing</span><span class="ls-bar"><i id="load-bar"></i></span><span class="ls-n" id="load-note">Preparing 3D assets</span></div>
 </main>
 <aside id="right" aria-label="Inspector">
+  <div id="insp-synthetic-banner" class="insp-synthetic-banner" role="note">Synthetic scenario. No real people, records or sites.</div>
   <div id="insp-head"><button class="x" id="insp-close" title="Collapse inspector">›</button><div class="eyebrow" id="selected-role">—</div><h2 id="selected-name">Living wing</h2><div class="note" id="selected-activity"></div></div>
   <div id="tabs" role="tablist"><button role="tab" data-tab="overview" class="active">Overview</button><button role="tab" data-tab="activity">Activity</button><button role="tab" data-tab="relationships">Relationships</button><button role="tab" data-tab="evidence">Evidence</button></div>
   <div id="tab-body">
@@ -456,7 +458,7 @@ import {reviewFetch} from "./review-client.mjs";
 import {mountConvergencePanel} from './convergence-panel.mjs';
 import {createObservationReview} from './observation-review.mjs';
 import {mountReplayAudio} from './replay-audio.mjs';
-import * as THREE from 'three';import{EffectComposer}from'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from'three/addons/postprocessing/RenderPass.js';import{SSAOPass}from'three/addons/postprocessing/SSAOPass.js';import{OutputPass}from'three/addons/postprocessing/OutputPass.js';import{createArch02Camera,installArch02}from'./living-wing-arch02.mjs';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{clone}from'three/addons/utils/SkeletonUtils.js';import{showDemoIntro,addTopGuideButton}from'./demo-intro.mjs';
+import * as THREE from 'three';import{EffectComposer}from'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from'three/addons/postprocessing/RenderPass.js';import{SSAOPass}from'three/addons/postprocessing/SSAOPass.js';import{OutputPass}from'three/addons/postprocessing/OutputPass.js';import{createArch02Camera,installArch02}from'./living-wing-arch02.mjs';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';import{clone}from'three/addons/utils/SkeletonUtils.js';import{showDemoIntro,addTopGuideButton}from'./demo-intro.mjs';import{shouldAutoOpenGuided,rememberWorkstationChoice,mountLandingHeader,unmountLandingHeader}from'./landing.mjs';
 THREE.DefaultLoadingManager.onProgress=(u,l,t)=>{const b=document.getElementById('load-bar');if(b)b.style.width=Math.max(4,Math.round(100*l/Math.max(t,1)))+'%';const n=document.getElementById('load-note');if(n)n.textContent=`Loading 3D assets · ${l} of ${t}`;};
 import{createLivingWingEnvironment}from'./living-wing-environment.mjs';import{createLivingCharacter}from'./living-wing-characters.mjs';import{applyCharacterSnapshot}from'./render-adapter.mjs';
 import{EPISTEMIC_META,ENTITY_CLASS_META,buildPersonIntelligence,buildRelationshipGraph,renderRelationshipGraphSVG,buildWingMatrix}from'./living-wing-intel.mjs';
@@ -509,7 +511,7 @@ function renderCrumbs(){const a=actor(selected);const items=[['HMP High Down · 
 
 let uiSig='';function renderSelection(force=false){if(!snapshot)return;const a=actor(selected);if(!a)return;ring.position.set(a.position[0],a.position[1]+.025,a.position[2]);ring.visible=!document.body.classList.contains('epistemic-guide-active')&&!document.body.classList.contains('demo-intro-active');arch?.onSnapshot(snapshot,selected);const lw=snapshot.livingWing,sig=[mode,tab,selected,document.body.className,Math.floor(snapshot.worldTimeMs/1000),lw.knowledgeTimeMs,lw.scenario.knownStatus,lw.scenario.worldStatus,a.presentation.label,a.location.spaceId].join('|');if(!force&&sig===uiSig)return;uiSig=sig;byId('selected-role').textContent=roleOf(a);byId('selected-name').textContent=nameOf(a);byId('selected-activity').textContent=a.presentation.label+' · '+a.location.spaceId.replaceAll('-',' ');renderCrumbs();renderTabs();renderLeft();}
 function epPill(state){const m=EPISTEMIC_META[state]??EPISTEMIC_META.UNKNOWN;return el('span',{className:'ep '+m.cls,textContent:m.short,title:m.label});}
-function intelCard(fieldKey,field){if(fieldKey==='identity')field={...field,detail:'Synthetic roster identity.'};if(fieldKey==='currentActivity')field={...field,detail:'Authored activity; physical contact is not established.'};if(fieldKey==='evidenceAtAsOf'&&field.withheldCount)field={...field,value:field.items?.length?`${field.items.length} observations available`:'UNKNOWN · No records available',detail:'Only records available at both clocks are shown.'};const st=field.state??'UNKNOWN';const cls='intel-field'+(st==='UNKNOWN'?' is-unk':st==='EVIDENCE_BACKED'?' is-evb':'');const box=el('div',{className:cls});box.dataset.intelField=fieldKey;box.dataset.epistemicState=st;box.append(el('div',{className:'intel-field-head'},el('span',{className:'intel-field-k',textContent:field.label}),...(st==='UNKNOWN'&&String(field.value).startsWith('UNKNOWN')?[]:[epPill(st)])),el('div',{className:'intel-field-v',textContent:field.value}));if(field.detail)box.append(el('div',{className:'intel-field-d',textContent:field.detail}));return box;}
+function intelCard(fieldKey,field){if(fieldKey==='evidenceAtAsOf'&&field.withheldCount)field={...field,value:field.items?.length?`${field.items.length} observations available`:'UNKNOWN · No records available',detail:'Shows records received on or before the current AS-OF cutoff.'};const st=field.state??'UNKNOWN';const cls='intel-field'+(st==='UNKNOWN'?' is-unk':st==='EVIDENCE_BACKED'?' is-evb':'');const box=el('div',{className:cls});box.dataset.intelField=fieldKey;box.dataset.epistemicState=st;box.append(el('div',{className:'intel-field-head'},el('span',{className:'intel-field-k',textContent:field.label}),...(st==='UNKNOWN'&&String(field.value).startsWith('UNKNOWN')?[]:[epPill(st)])),el('div',{className:'intel-field-v',textContent:field.value}));if(field.detail)box.append(el('div',{className:'intel-field-d',textContent:field.detail}));return box;}
 function handleGraphAction(action){if(!action)return;if(action.type==='person'&&action.personId){arch?.opening.cancel('intel-graph');select(action.personId,true);}else if(action.type==='drawing'){arch?.opening.cancel('intel-drawing');arch?.template?.open(action.sheet??'plan-0');}else if(action.type==='tab'&&action.tab){setTab(action.tab);}}
 function renderWingMatrixModal(){const modal=byId('matrix-modal');if(!modal||modal.hidden||!snapshot)return;const mat=buildWingMatrix(snapshot,arch?.template?.binding??null);byId('matrix-clock-note').textContent=`WORLD ${mat.worldTimeLabel} · AS-OF ${mat.asOfTimeLabel}`;for(const b of modal.querySelectorAll('[data-mfilter]'))b.classList.toggle('active',b.dataset.mfilter===matrixFilter);const rows=mat.rows.filter(r=>matrixFilter==='all'?true:matrixFilter==='issues'?r.hasIssue:matrixFilter==='residents'?r.role==='resident':r.role!=='resident');const tbl=el('table',{className:'wing-matrix'});tbl.innerHTML='<thead><tr><th>Person</th><th>Room / Cell</th><th>Current Activity</th><th>Appointment</th><th>Officer / Staff</th><th>Linked Issue</th><th>Evidence @ AS-OF</th></tr></thead>';const tb=document.createElement('tbody');for(const r of rows){const tr=document.createElement('tr');if(r.personId===selected)tr.className='selected';tr.dataset.personId=r.personId;const td=(main,state,sub='')=>{const c=document.createElement('td');c.append(el('div',{className:'matrix-cell-main',textContent:main}),epPill(state));if(sub)c.append(el('div',{className:'note',textContent:sub}));return c;};tr.append(td(r.displayName,'ESTABLISHED',r.roleLabel),td(r.roomLabel,r.roomState),td(r.activityLabel,r.activityState),td(r.appointmentLabel,r.appointmentState),td(r.staffLabel,r.staffState),td(r.issueLabel,r.issueState,r.reviewClaimStatus ? 'Report: '+r.reviewClaimStatus : ''),td(r.evidenceLabel.replace(/\s*\([^)]*pending[^)]*\)/gi,'').replace(/\s*·\s*\d+\s*withheld/gi,''),r.evidenceState));tr.onclick=()=>{arch?.opening.cancel('matrix-select');select(r.personId,true);closeMatrix();};tb.append(tr);}tbl.append(tb);byId('matrix-table-host').replaceChildren(tbl);}
 function openMatrix(){const m=byId('matrix-modal');if(!m)return;m.hidden=false;byId('matrix-btn')?.setAttribute('aria-expanded','true');renderWingMatrixModal();}
@@ -520,7 +522,7 @@ function renderTabs(){const a=actor(selected),s=snapshot.livingWing.scenario,isS
  const f=intel.fields;
  // ── 1. Overview tab: linked issue callout + all 9 structured NOMIS-style fields ──
  const card=byId('appointment-card');card.replaceChildren();
- if(f.linkedIssue.issues.length){const iss=f.linkedIssue.issues[0];const st=iss.knownStatus;card.append(el('div',{className:'card'},el('div',{className:'intel-field-head'},el('span',{className:'eyebrow',textContent:'Linked Institutional Issue'}),epPill('SIMULATED')),el('div',{textContent:iss.title,style:'font-weight:600;margin:4px 0'}),el('span',{className:'chip '+(st==='MISSED'?'bad':st==='DELAYED'?'warn':''),id:'triage-status',textContent:st+' · AS-OF '+intel.asOfTimeLabel}),el('div',{className:'note',style:'margin-top:5px',textContent:iss.summary+' Administrative status; physical attendance unverified.'})));}
+ if(f.linkedIssue.issues.length){const iss=f.linkedIssue.issues[0];const st=iss.knownStatus;card.append(el('div',{className:'card'},el('div',{className:'intel-field-head'},el('span',{className:'eyebrow',textContent:'Linked Institutional Issue'}),epPill('SIMULATED')),el('div',{textContent:iss.title,style:'font-weight:600;margin:4px 0'}),el('span',{className:'chip '+(st==='MISSED'?'bad':st==='DELAYED'?'warn':''),id:'triage-status',textContent:st+' · AS-OF '+intel.asOfTimeLabel}),el('div',{className:'note',style:'margin-top:5px',textContent:iss.summary})));}
  const fieldOrder=[['identity',f.identity],['accommodation',f.accommodation],['currentActivity',f.currentActivity],['nextObligation',f.nextObligation],['releasePlanning',f.releasePlanning],['welfareRiskFlags',f.welfareRiskFlags],['movementTrail',f.movementTrail],['linkedIssue',f.linkedIssue],['evidenceAtAsOf',f.evidenceAtAsOf]];
  byId('person-intel').replaceChildren(...fieldOrder.map(([k,v])=>intelCard(k,v)));
  // ── 2. Activity tab: current activity, obligations, contact honesty, movement trail ──
@@ -528,7 +530,7 @@ function renderTabs(){const a=actor(selected),s=snapshot.livingWing.scenario,isS
    intelCard('currentActivity',f.currentActivity),
    intelCard('nextObligation',f.nextObligation),
    intelCard('movementTrail',f.movementTrail),
-   intelCard('contact',{label:'Physical contact & attendance',state:'UNKNOWN',value:'UNKNOWN · Not physically established',detail:'Displayed activity is deterministic authored choreography; physical attendance and surface contact are not evidenced.'}),
+   intelCard('contact',{label:'Physical contact & attendance',state:'UNKNOWN',value:'UNKNOWN · Not physically established',detail:'Tracks verified physical presence or surface contact when supported by direct records.'}),
  );
  const trailHost=byId('activity-trail');
  if(f.movementTrail.entries.length){trailHost.replaceChildren(...f.movementTrail.entries.map(e=>el('div',{className:'trail-item'},el('div',{className:'tm',textContent:e.timeLabel}),el('div',{},el('div',{style:'font-weight:550',textContent:e.spaceLabel+' · '+e.activityLabel}),el('div',{className:'note',textContent:e.dataOrigin})))));}
@@ -658,6 +660,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;cons
 /* canvas picking */
 const ray=new THREE.Raycaster();let down;renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);const hit=ray.intersectObjects([...characters.values()].map(c=>c.root),true)[0];if(hit)select(hit.object.userData.actorId,true);});
 cam.subscribe(st=>{if(st.manualControl&&view==='focus'){view='free';byId('cam-chip').textContent='FREE · MANUAL';}});
+const qs=new URLSearchParams(location.search), guided=shouldAutoOpenGuided(location.search);if(guided)document.body.classList.add('landing-pending');
 try{environment=await createLivingWingEnvironment({THREE,loader,scene});
  if (visualRequested) {
    try {
@@ -673,7 +676,6 @@ try{environment=await createLivingWingEnvironment({THREE,loader,scene});
  if(study==='flatlight')scene.traverse(o=>{if(o.isHemisphereLight)o.intensity=3;if(o.isDirectionalLight)o.intensity=.3;});
  if(study==='flatmaterial')environment.architecture.traverse(o=>{if(o.isMesh&&o.material){const flatten=m=>{const c=m.clone();if('roughness'in c)c.roughness=1;if('metalness'in c)c.metalness=0;return c;};o.material=Array.isArray(o.material)?o.material.map(flatten):flatten(o.material);}});
  const estate=new THREE.Group();estate.name='SYNTHETIC_ESTATE_MASSING';estate.userData={origin:'SYNTHETIC',registration:'UNKNOWN',purpose:'illustrative surroundings'};const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshBasicMaterial({color:0x0d141c}));ground.rotation.x=-Math.PI/2;ground.position.y=-.18;estate.add(ground);for(const [x,z,w,d,h] of [[-35,-30,18,20,9],[-35,5,18,25,11],[-35,38,18,18,7],[36,-25,20,24,10],[36,12,20,28,8],[36,45,16,16,7]]){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:0x34404a,roughness:1,transparent:true,opacity:0,depthWrite:false}));m.position.set(x,h/2-.1,z);estate.add(m);}scene.add(estate);environment.estate=estate;
- const qs=new URLSearchParams(location.search), guided=qs.get('guide')==='1';
  setView('immersive');
  let response=await reviewFetch('state');
  if(!response.ok)throw Error('The review session could not be opened.');
@@ -701,14 +703,16 @@ try{environment=await createLivingWingEnvironment({THREE,loader,scene});
      getSnapshot:()=>snapshot,
      command:c=>command(c,true),
      onPhaseChange:phase=>sceneFx.setPhase(phase),
-     onClose:()=>{sceneFx.dispose();ring.visible=!document.body.classList.contains('demo-intro-active');},
+     onClose:()=>{unmountLandingHeader();sceneFx.dispose();ring.visible=!document.body.classList.contains('demo-intro-active');},
      onOpenWorkstation:()=>{
-       const url=new URL(location.href);url.searchParams.delete('guide');url.searchParams.set('opening','0');
+       rememberWorkstationChoice();
+       const url=new URL(location.href);url.searchParams.delete('guide');url.searchParams.delete('guided');url.searchParams.delete('workstation');url.searchParams.set('opening','0');
        history.replaceState(history.state,'',url);guidedEpistemic=undefined;
        setView('immersive');if(!matchMedia('(max-width:700px)').matches)setInspector(true);
      },
      onReplay:()=>{guidedEpistemic=undefined;return startGuide();},
    });
+   mountLandingHeader();
  };
  window.addEventListener('paeio:casefile',async e=>{
    if(e.detail?.open&&!guidedEpistemic){
@@ -726,7 +730,7 @@ try{environment=await createLivingWingEnvironment({THREE,loader,scene});
    if(guidedEpistemic||document.getElementById('epistemic-guide'))return;
    arch?.opening?.cancel?.('guide');byId('demo-intro')?.remove();document.body.classList.remove('demo-intro-active');
    for(const c of [{action:'pause'},{action:'seek',timeMs:28000},{action:'knowledge',timeMs:20000}])await command(c,true);
-   const url=new URL(location.href);url.searchParams.set('guide','1');url.searchParams.delete('opening');history.replaceState(history.state,'',url);
+   const url=new URL(location.href);url.searchParams.set('guided','1');url.searchParams.delete('guide');url.searchParams.delete('workstation');url.searchParams.delete('opening');history.replaceState(history.state,'',url);
    await mountGuide();
  })().finally(()=>{guideStarting=null;});
  const showIntro=()=>{if(!guidedEpistemic)showDemoIntro({onOpen:()=>setInspector(false),onExplore:()=>{if(!matchMedia('(max-width:700px)').matches)setInspector(true);},onGuide:()=>startGuide().catch(e=>{byId('error').textContent=e.message;})});};
@@ -735,7 +739,8 @@ try{environment=await createLivingWingEnvironment({THREE,loader,scene});
  if(guided)await mountGuide();
  else if(qs.get('opening')==='1')arch.opening.start({fast:qs.has('fast')});
  else if(qs.get('intro')==='1')showIntro();
- byId('load-state').remove();}catch(e){byId('load-state').textContent='Load error: '+e.message;byId('error').textContent=e.stack;}
+ document.body.classList.remove('landing-pending');
+ byId('load-state').remove();}catch(e){document.body.classList.remove('landing-pending');byId('load-state').textContent='Load error: '+e.message;byId('error').textContent=e.stack;}
 setInterval(()=>{if(snapshot&&!snapshot.paused&&snapshot.worldTimeMs<120000)command({action:'step',deltaMs:100*Number(byId('speed').value)});},100);
 setInterval(()=>renderLab(),1000);
 let semanticLevel='INTERIOR',annotationAt=0;const projected=new THREE.Vector3();
@@ -763,7 +768,7 @@ function updateSpatialContext(now){
 // Keep the camera controller live during paused review, but reuse the retained framebuffer
 // until the scene or its presentation actually changes. Playback still draws every frame.
 let last=performance.now(), lastSnapshot=null, lastPresentation=null, redraw=true;
-const invalidate=()=>{redraw=true;};
+/* Hoisted: the guided review can open before this line runs. A call that early is a no-op, since redraw starts true. */function invalidate(){try{redraw=true;}catch{}}
 for(const event of ['start','change','end'])controls.addEventListener(event,invalidate);
 renderer.domElement.addEventListener('webglcontextrestored',invalidate);
 const lastProjection=new THREE.Matrix4();

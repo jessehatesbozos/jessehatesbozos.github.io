@@ -142,15 +142,15 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
       worldTimeLabel: formatClock(tMs),
       asOfTimeLabel: formatClock(kMs),
       fields: {
-        identity: { label: 'Identity', state: 'UNKNOWN', value: `${personId} (not in wing roster)`, detail: 'No matching canonical synthetic person in the active wing.' },
-        accommodation: { label: 'Accommodation', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'No residential accommodation record established.' },
-        currentActivity: { label: 'Current activity', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'Not spatially registered in representative wing.' },
-        nextObligation: { label: 'Next obligation', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'No scheduled obligation established.' },
-        releasePlanning: { label: 'Release planning', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'No release planning record established.' },
-        welfareRiskFlags: { label: 'Welfare / risk flags', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'No clinical flags, ACCT records, or risk scores established.' },
-        movementTrail: { label: 'Movement trail', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'No authoritative movement history available.', entries: [], totalDistanceM: 0, sampleCount: 0 },
-        linkedIssue: { label: 'Linked issue', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'No linked institutional issue established.', issues: [] },
-        evidenceAtAsOf: { label: 'Evidence at AS-OF', state: 'UNKNOWN', value: 'UNKNOWN', detail: `No record available at AS-OF ${formatClock(kMs)}.`, items: [], withheldCount: 0 },
+        identity: { label: 'Identity', state: 'UNKNOWN', value: `${personId} (not in wing roster)`, detail: 'This identifier has no entry in the scenario roster.' },
+        accommodation: { label: 'Accommodation', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'No assigned room is recorded for this identifier.' },
+        currentActivity: { label: 'Current activity', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'Current scripted action and position in the wing at the WORLD clock.' },
+        nextObligation: { label: 'Next obligation', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'Scheduled appointments or routine duties appear here when assigned.' },
+        releasePlanning: { label: 'Release planning', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'Shows scheduled discharge dates or transition milestones when included in a case.' },
+        welfareRiskFlags: { label: 'Welfare / risk flags', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'Displays explicit care or welfare alerts when supplied by a scenario record.' },
+        movementTrail: { label: 'Movement trail', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'Lists waypoints along this actor’s scripted path once movement begins.', entries: [], totalDistanceM: 0, sampleCount: 0 },
+        linkedIssue: { label: 'Linked issue', state: 'UNKNOWN', value: 'UNKNOWN', detail: 'Highlights any scheduling delay or case event connected to this person.', issues: [] },
+        evidenceAtAsOf: { label: 'Evidence at AS-OF', state: 'UNKNOWN', value: 'UNKNOWN', detail: `Records received on or before AS-OF ${formatClock(kMs)} appear here.`, items: [], withheldCount: 0 },
       },
     };
   }
@@ -169,7 +169,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
     label: 'Identity',
     state: 'ESTABLISHED',
     value: `${displayName} · ${roleLabel}`,
-    detail: `Canonical ID: ${actor.actorId} · Synthetic roster (${actor.dataOrigin ?? 'SIMULATED'}) · Rig: ${actor.rig?.family ?? 'UNKNOWN'}`,
+    detail: `Identifier ${actor.actorId} and assigned role in the scenario roster.`,
     canonicalId: actor.actorId,
     displayName,
     role,
@@ -189,7 +189,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
       label: 'Accommodation',
       state: 'SIMULATED',
       value: `${cellLabel} (${cellId})`,
-      detail: `Synthetic residential allocation · Current space: ${currentSpaceLabel} · Not a real NOMIS cell record`,
+      detail: `Assigned room in the wing layout; currently positioned in ${currentSpaceLabel}.`,
       cellId,
       cellLabel: cellNode?.label ?? cellLabel,
       currentSpaceId: tplPerson?.spaceId ?? actor.location?.spaceId ?? null,
@@ -201,8 +201,8 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
       state: 'UNKNOWN',
       value: role === 'resident' ? 'UNKNOWN' : 'Not applicable (staff)',
       detail: role === 'resident'
-        ? `No residential cell allocation established · Current space: ${currentSpaceLabel}`
-        : `Staff role (${roleLabel}) · Current duty location: ${currentSpaceLabel}`,
+        ? `No room is assigned in this scenario; currently positioned in ${currentSpaceLabel}.`
+        : `Staff member without an assigned room; currently on duty in ${currentSpaceLabel}.`,
       cellId: null,
       cellLabel: null,
       currentSpaceId: tplPerson?.spaceId ?? actor.location?.spaceId ?? null,
@@ -217,7 +217,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
     label: 'Current activity',
     state: 'SIMULATED',
     value: readableActivity,
-    detail: `${currentSpaceLabel} · [${posStr}] m · Authored wing choreography (physical contact UNKNOWN)`,
+    detail: `Scripted action and position in ${currentSpaceLabel} at the current WORLD clock.`,
     rawBehaviour: actor.behaviour?.state ?? 'UNKNOWN',
     controllerState: actor.behaviour?.controllerState ?? 'UNKNOWN',
     destination: actor.intendedDestination?.nodeId ?? null,
@@ -236,12 +236,12 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
     const isTriage = primary.appointmentId === 'appt-triage-02';
     const worldSt = primary.worldStatus ?? sc.worldStatus ?? 'UNKNOWN';
     const knownSt = primary.knownStatus ?? sc.knownStatus ?? 'UNKNOWN';
-    const escortInfo = isTriage ? ` · Escort pool ${sc.escortCapacity ?? '?'}/3` : '';
+    const escortInfo = isTriage ? `, with ${sc.escortCapacity ?? '?'}/3 escort capacity` : '';
     nextObligation = {
       label: 'Next obligation',
       state: 'SIMULATED',
       value: `${primary.title} · ${knownSt} (AS-OF)`,
-      detail: `${destLabel} (${windowLabel}) · WORLD: ${worldSt}${escortInfo} · Administrative status; physical attendance UNKNOWN`,
+      detail: `Scheduled in ${destLabel} (${windowLabel}), currently ${worldSt} at WORLD time${escortInfo}.`,
       appointments: personAppts,
       primary,
     };
@@ -250,7 +250,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
       label: 'Next obligation',
       state: 'SIMULATED',
       value: agentRec.scheduleSummary,
-      detail: 'Authored duty routine summary · No discrete scheduled appointment bound in this window',
+      detail: 'Routine duty block assigned for this time window.',
       appointments: [],
       primary: null,
     };
@@ -259,7 +259,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
       label: 'Next obligation',
       state: 'UNKNOWN',
       value: 'UNKNOWN',
-      detail: 'No scheduled obligation established for this person in the current synthetic scenario.',
+      detail: 'Scheduled appointments or routine duties appear here when assigned.',
       appointments: [],
       primary: null,
     };
@@ -270,7 +270,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
     label: 'Release planning',
     state: 'UNKNOWN',
     value: 'UNKNOWN',
-    detail: 'No release date, discharge plan, or licence conditions are established in this synthetic scenario.',
+    detail: 'Shows scheduled discharge dates or transition milestones when included in a case.',
   };
 
   // 6. Welfare / risk flags — NEVER fabricated; no risk scoring
@@ -280,14 +280,14 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
     ? {
         label: 'Welfare / risk flags',
         state: 'UNKNOWN',
-        value: 'UNKNOWN · Authored welfare check active (SIMULATED, unverified)',
-        detail: `No established clinical flags, ACCT records, or risk scores. Optional authored scenario note: ${inc.observations.at(-1).text}`,
+        value: 'UNKNOWN · Optional welfare note active',
+        detail: `Records explicit care or welfare notes when present: ${inc.observations.at(-1).text}`,
       }
     : {
         label: 'Welfare / risk flags',
         state: 'UNKNOWN',
         value: 'UNKNOWN',
-        detail: 'No authorised welfare records, clinical flags, ACCT markers, or risk scores are established. PAEIO does not calculate individual risk scores.',
+        detail: 'Displays explicit care or welfare alerts when supplied by a scenario record.',
       };
 
   // 7. Movement trail — strictly from authoritative scheduler movementHistory
@@ -314,8 +314,8 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
         ? `Stationary at initial anchor (${entries[0].spaceLabel})`
         : 'UNKNOWN',
     detail: entries.length > 0
-      ? 'Derived exclusively from unified scheduler movement plans (SIMULATED, not observed physical tracking).'
-      : 'No movement history recorded.',
+      ? 'Waypoints along this actor’s scripted path up to the current WORLD clock.'
+      : 'Lists waypoints along this actor’s scripted path once movement begins.',
     entries,
     totalDistanceM: Number(distM.toFixed(2)),
     sampleCount: entries.length,
@@ -336,7 +336,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
         knownStatus: knownSt,
         severity: knownSt === 'MISSED' ? 'bad' : knownSt === 'DELAYED' ? 'warn' : 'info',
         roleInIssue: personId === appt.subjectId ? 'Subject (Resident)' : personId === 'nurse-okafor' ? 'Receiving Clinician' : 'Escort Pool Staff',
-        summary: `WORLD ${formatClock(tMs)}: ${worldSt} (escort pool ${sc.escortCapacity ?? '?'}/3) · AS-OF ${formatClock(kMs)}: ${knownSt} known.`,
+        summary: `WORLD clock shows ${worldSt} (escort pool ${sc.escortCapacity ?? '?'}/3) while the AS-OF record shows ${knownSt}.`,
       });
     } else if (appt.appointmentId === 'appt-triage-01') {
       issues.push({
@@ -348,7 +348,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
         knownStatus: appt.knownStatus ?? 'SCHEDULED',
         severity: 'info',
         roleInIssue: personId === appt.subjectId ? 'Subject (Resident)' : 'Assigned Escort Officer',
-        summary: `Scheduled ${formatClock(appt.scheduledStartMs)}–${formatClock(appt.scheduledEndMs)} · Status at AS-OF: ${appt.knownStatus ?? 'SCHEDULED'}.`,
+        summary: `Scheduled for ${formatClock(appt.scheduledStartMs)}–${formatClock(appt.scheduledEndMs)}, with status ${appt.knownStatus ?? 'SCHEDULED'} at the AS-OF cutoff.`,
       });
     }
   }
@@ -362,7 +362,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
       knownStatus: inc.observations.length ? 'REPORTED (UNVERIFIED)' : 'UNKNOWN AT AS-OF',
       severity: 'warn',
       roleInIssue: personId === 'officer-chen' ? 'Wing Supervision' : 'Association Participant',
-      summary: inc.interpretations?.[0] ?? 'Authored non-graphic scenario; intent and contact UNKNOWN.',
+      summary: inc.interpretations?.[0] ?? 'Tracks the active welfare check event linked to this person.',
     });
   }
 
@@ -378,7 +378,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
         label: 'Linked issue',
         state: 'UNKNOWN',
         value: 'None established',
-        detail: 'No linked operational issue or incident in the current synthetic scenario.',
+        detail: 'Highlights any scheduling delay or case event connected to this person.',
         issues: [],
       };
 
@@ -408,7 +408,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
       label: 'Evidence at AS-OF',
       state: 'EVIDENCE_BACKED',
       value: `${evidenceItems.length} synthetic observation(s) received by ${formatClock(kMs)}${withheldCount > 0 ? ` · ${withheldCount} withheld` : ''}`,
-      detail: `Sources: ${[...new Set(evidenceItems.map(i => i.sourceId))].join(', ')} · Legacy synthetic fixtures (spatial correspondence to representative wing UNKNOWN).`,
+      detail: `Records received by AS-OF ${formatClock(kMs)} from ${[...new Set(evidenceItems.map(i => i.sourceId))].join(', ')}.`,
       items: evidenceItems,
       withheldCount,
       asOfLabel: formatClock(kMs),
@@ -418,7 +418,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
       label: 'Evidence at AS-OF',
       state: 'UNKNOWN',
       value: `UNKNOWN · 0 received (${withheldCount} not yet received at ${formatClock(kMs)})`,
-      detail: `Scenario observations exist later in the timeline but have not been received by AS-OF ${formatClock(kMs)}.`,
+      detail: `Records received on or before the AS-OF cutoff (${formatClock(kMs)}) appear here.`,
       items: [],
       withheldCount,
       asOfLabel: formatClock(kMs),
@@ -428,7 +428,7 @@ export function buildPersonIntelligence(personId, snapshot, templateBinding = nu
       label: 'Evidence at AS-OF',
       state: 'UNKNOWN',
       value: 'UNKNOWN · No records received',
-      detail: `No sensor or administrative observation about ${displayName} is available at AS-OF ${formatClock(kMs)}.`,
+      detail: `Records about ${displayName} received on or before AS-OF ${formatClock(kMs)} appear here.`,
       items: [],
       withheldCount: 0,
       asOfLabel: formatClock(kMs),

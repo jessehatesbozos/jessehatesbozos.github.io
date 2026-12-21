@@ -23,10 +23,10 @@ export const EPISTEMIC_META = Object.freeze({
 });
 
 export const ENTITY_CLASS_META = Object.freeze({
-  person: { label: 'Person', color: '#3d8bff' },
+  person: { label: 'Person', color: '#d4d4d8' },
   room: { label: 'Room / Cell', color: '#58b89d' },
   appointment: { label: 'Appointment', color: '#f0b75a' },
-  staff: { label: 'Officer / Staff', color: '#7ab4ff' },
+  staff: { label: 'Officer / Staff', color: '#d4d4d8' },
   issue: { label: 'Issue', color: '#ff7a6b' },
   evidence: { label: 'Sensor / Evidence', color: '#a99bf0' },
 });
@@ -786,7 +786,7 @@ export function renderRelationshipGraphSVG(graph) {
   for (const e of graph.edges) {
     const a = pos.get(e.from), b = pos.get(e.to);
     if (!a || !b) continue;
-    const stroke = e.state === 'EVIDENCE_BACKED' ? '#58c9b9' : e.state === 'UNKNOWN' ? '#a99bf0' : '#5f82ab';
+    const stroke = e.state === 'EVIDENCE_BACKED' ? '#58c9b9' : e.state === 'UNKNOWN' ? '#a99bf0' : '#71717a';
     const dash = e.state === 'UNKNOWN' ? 'stroke-dasharray="4 3"' : '';
     let pathD = '';
     if (a.col === b.col) {
@@ -820,7 +820,7 @@ export function renderRelationshipGraphSVG(graph) {
     const p = pos.get(n.id);
     if (!p) continue;
     const isCenter = n.id === graph.personId;
-    const meta = ENTITY_CLASS_META[n.kind] ?? { label: n.kind, color: '#7ab4ff' };
+    const meta = ENTITY_CLASS_META[n.kind] ?? { label: n.kind, color: '#d4d4d8' };
     const x = p.left, y = p.top;
     const stroke = n.state === 'UNKNOWN' ? '#a99bf0' : meta.color;
     const dash = n.state === 'UNKNOWN' ? 'stroke-dasharray="4 2"' : '';
@@ -828,21 +828,21 @@ export function renderRelationshipGraphSVG(graph) {
     const stateTag = EPISTEMIC_META[n.state]?.short ?? n.state;
     nodesSvg += `<g class="rel-node" data-node-id="${escXml(n.id)}" data-node-kind="${escXml(n.kind)}" style="${cursor}">`
       + `<title>${escXml(meta.label)}: ${escXml(n.label)} (${escXml(stateTag)}) — ${escXml(n.sublabel)}</title>`
-      + `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${p.nw}" height="${p.nh}" rx="8" fill="${isCenter ? '#162946' : '#101927'}" stroke="${stroke}" stroke-width="${isCenter ? 2 : 1.3}" ${dash}/>`
+      + `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${p.nw}" height="${p.nh}" rx="8" fill="${isCenter ? '#18181b' : '#101927'}" stroke="${stroke}" stroke-width="${isCenter ? 2 : 1.3}" ${dash}/>`
       + `<text x="${(x + 9).toFixed(1)}" y="${(y + 13).toFixed(1)}" font-size="7.5" font-weight="700" font-family="ui-monospace,monospace" fill="${stroke}">${escXml(meta.label.toUpperCase())} · ${escXml(stateTag)}</text>`
       + `<text x="${(x + 9).toFixed(1)}" y="${(y + 26).toFixed(1)}" font-size="10.5" font-weight="600" fill="#e8eef7">${escXml(trunc(n.label, 21))}</text>`
-      + `<text x="${(x + 9).toFixed(1)}" y="${(y + 37).toFixed(1)}" font-size="8.2" fill="#92a7bf">${escXml(trunc(n.sublabel, 24))}</text>`
+      + `<text x="${(x + 9).toFixed(1)}" y="${(y + 37).toFixed(1)}" font-size="8.2" fill="#a1a1aa">${escXml(trunc(n.sublabel, 24))}</text>`
       + `</g>`;
   }
 
-  const headersSvg = `<text x="86" y="18" text-anchor="middle" font-size="8" font-weight="700" font-family="ui-monospace,monospace" fill="#6f859e">SPACES &amp; EVIDENCE</text>`
-    + `<text x="280" y="18" text-anchor="middle" font-size="8" font-weight="700" font-family="ui-monospace,monospace" fill="#6f859e">SUBJECT &amp; ISSUES</text>`
-    + `<text x="474" y="18" text-anchor="middle" font-size="8" font-weight="700" font-family="ui-monospace,monospace" fill="#6f859e">OBLIGATIONS &amp; STAFF</text>`;
+  const headersSvg = `<text x="86" y="18" text-anchor="middle" font-size="8" font-weight="700" font-family="ui-monospace,monospace" fill="#71717a">SPACES &amp; EVIDENCE</text>`
+    + `<text x="280" y="18" text-anchor="middle" font-size="8" font-weight="700" font-family="ui-monospace,monospace" fill="#71717a">SUBJECT &amp; ISSUES</text>`
+    + `<text x="474" y="18" text-anchor="middle" font-size="8" font-weight="700" font-family="ui-monospace,monospace" fill="#71717a">OBLIGATIONS &amp; STAFF</text>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" class="rel-graph-svg" role="img" aria-label="Person institutional relationship graph">`
     + `<rect width="${W}" height="${H}" rx="8" fill="#090f19"/>`
     + headersSvg + edgesSvg + nodesSvg
-    + `<text x="12" y="${H - 9}" font-size="8" font-family="ui-monospace,monospace" fill="#74889e">SIMULATED / AS-OF ${escXml(graph.asOfTimeLabel)} · Co-location excluded · Click linked nodes to navigate</text>`
+    + `<text x="12" y="${H - 9}" font-size="8" font-family="ui-monospace,monospace" fill="#71717a">SIMULATED / AS-OF ${escXml(graph.asOfTimeLabel)} · Co-location excluded · Click linked nodes to navigate</text>`
     + `</svg>`;
 }
 

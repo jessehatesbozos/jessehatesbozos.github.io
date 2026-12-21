@@ -203,7 +203,7 @@ export async function installArch02(host) {
   }
 
   // ── Movement trail (SIMULATED history from the population scheduler) ──
-  const trailMat = new THREE.LineBasicMaterial({ color: 0x2a8fc4, transparent: true, opacity: 0.9, depthTest: false });
+  const trailMat = new THREE.LineBasicMaterial({ color: 0xa1a1aa, transparent: true, opacity: 0.9, depthTest: false });
   const trail = new THREE.Line(new THREE.BufferGeometry(), trailMat);
   trail.name = 'ARCH02_MOVEMENT_TRAIL'; trail.renderOrder = 20; trail.frustumCulled = false; trail.raycast = () => {};
   scene.add(trail);

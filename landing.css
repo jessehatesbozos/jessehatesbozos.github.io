@@ -16,8 +16,8 @@ body.epistemic-guide-active > #phone-nav-btn {
   box-sizing: border-box;
   padding: 12px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(196, 220, 245, 0.16);
-  border-top: 2px solid #66d9ff;
+  border: 1px solid rgba(228,228,231, 0.16);
+  border-top: 2px solid #e4e4e7;
   background: rgba(10, 14, 22, 0.80);
   backdrop-filter: blur(24px) saturate(145%);
   -webkit-backdrop-filter: blur(24px) saturate(145%);
@@ -47,10 +47,10 @@ body.epistemic-guide-active > #phone-nav-btn {
   justify-content: space-between;
   gap: 6px 14px;
   padding-top: 8px;
-  border-top: 1px solid rgba(196, 220, 245, 0.13);
+  border-top: 1px solid rgba(228,228,231, 0.13);
   font-size: 12px;
   line-height: 1.4;
-  color: #93a6bc;
+  color: #a1a1aa;
 }
 
 #landing-header .lh-byline {
@@ -65,7 +65,7 @@ body.epistemic-guide-active > #phone-nav-btn {
 }
 
 #landing-header .lh-link {
-  color: #66d9ff;
+  color: #e4e4e7;
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
@@ -76,7 +76,7 @@ body.epistemic-guide-active > #phone-nav-btn {
 }
 
 #landing-header .lh-link:focus-visible {
-  outline: 2px solid #66d9ff;
+  outline: 2px solid #e4e4e7;
   outline-offset: 2px;
   border-radius: 3px;
 }
@@ -88,8 +88,8 @@ body.paeio-landing-active #ge-scene-note {
 .insp-synthetic-banner {
   flex: 0 0 auto;
   padding: 8px 16px;
-  border-bottom: 1px solid rgba(196, 220, 245, 0.14);
-  background: rgba(102, 217, 255, 0.08);
+  border-bottom: 1px solid rgba(228,228,231, 0.14);
+  background: rgba(228,228,231, 0.08);
   color: #dbe6f2;
   font-size: 12px;
   line-height: 1.4;

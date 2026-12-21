@@ -1828,10 +1828,10 @@ function footprintsOverlapping(anchor, site, ring, reason) {
 import * as THREE4 from "three";
 function createPublicMassingMaterials() {
   return {
-    wall: new THREE4.MeshLambertMaterial({ color: 4937315 }),
-    cap: new THREE4.MeshLambertMaterial({ color: 6385276 }),
-    roof: new THREE4.MeshLambertMaterial({ color: 7306378, side: THREE4.DoubleSide }),
-    outline: new THREE4.LineBasicMaterial({ color: 8754597 })
+    wall: new THREE4.MeshLambertMaterial({ color: 0x44403c }),
+    cap: new THREE4.MeshLambertMaterial({ color: 0x57534e }),
+    roof: new THREE4.MeshLambertMaterial({ color: 0x78716c, side: THREE4.DoubleSide }),
+    outline: new THREE4.LineBasicMaterial({ color: 0xa8a29e })
   };
 }
 function ringOf(block) {
@@ -2250,7 +2250,7 @@ var PaeioGisMap = class {
           filter: ["==", ["get", "kind"], "site-boundary"],
           layout: { visibility: isHighDown ? "visible" : "none" },
           paint: {
-            "line-color": "#38bdf8",
+            "line-color": "#e4e4e7",
             "line-width": 1.6,
             "line-dasharray": [4, 3],
             "line-opacity": 0.55
@@ -2265,7 +2265,7 @@ var PaeioGisMap = class {
           source: "highdown-osm-site-src",
           filter: ["==", ["get", "kind"], "site-building"],
           layout: { visibility: isHighDown ? "visible" : "none" },
-          paint: { "fill-color": "#38bdf8", "fill-opacity": 0.14 }
+          paint: { "fill-color": "#e4e4e7", "fill-opacity": 0.14 }
         });
         this.map.addSource("label-highlight-src", {
           type: "geojson",

@@ -26,7 +26,7 @@ const css = `
   background: rgba(10, 14, 22, 0.78);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
-  border: 1px solid rgba(196, 220, 245, 0.16);
+  border: 1px solid rgba(228,228,231, 0.16);
   border-left-width: 2.5px;
   color: #eef4fa;
   font: 600 10.5px/1.25 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
@@ -43,7 +43,7 @@ const css = `
   flex: none;
 }
 .ge-pin small {
-  color: #93a6bc;
+  color: #a1a1aa;
   font: 500 9.5px/1 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .ge-pin[data-ghost="true"] {
@@ -68,7 +68,7 @@ const css = `
 
 const ANCHORS = [
   { id: 'register', title: 'Register', role: 'supports', color: 0x6ee0b8, hex: '#6ee0b8', pos: [-2.95, 1.45, 2.3] },
-  { id: 'copy', title: 'Copy', role: 'no vote', color: 0x93a6bc, hex: '#93a6bc', pos: [-1.55, 0.72, 1.55] },
+  { id: 'copy', title: 'Copy', role: 'no vote', color: 0xa1a1aa, hex: '#a1a1aa', pos: [-1.55, 0.72, 1.55] },
   { id: 'confirmation', title: 'Confirmation', role: 'supports', color: 0x6ee0b8, hex: '#6ee0b8', pos: [2.25, 3.15, -2.0] },
   { id: 'annotation', title: 'Annotation', role: 'no vote', color: 0xb8a8f8, hex: '#b8a8f8', pos: [0.35, 2.25, -0.3] },
   { id: 'exception', title: 'Exception', role: 'contradicts', color: 0xf2b968, hex: '#f2b968', pos: [2.35, 1.35, -13.5] },
@@ -178,7 +178,7 @@ export function createGuidedSceneFx({ THREE, scene, camera, cam, container, inva
     return { line, mat };
   }
 
-  const copyArc = makeArc(ANCHORS[0].pos, ANCHORS[1].pos, 0x93a6bc, 0.35);
+  const copyArc = makeArc(ANCHORS[0].pos, ANCHORS[1].pos, 0xa1a1aa, 0.35);
   const annArcFromCopy = makeArc(ANCHORS[1].pos, ANCHORS[3].pos, 0xb8a8f8, 0.55);
   const annArcFromConf = makeArc(ANCHORS[2].pos, ANCHORS[3].pos, 0xb8a8f8, 0.65);
 

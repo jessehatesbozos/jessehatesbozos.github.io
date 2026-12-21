@@ -15,7 +15,7 @@ import { WING_SPATIAL_REFERENCE } from './spatial-reference.mjs';
  */
 
 export const FUNCTION_TYPES = Object.freeze({
-  residential: { label: 'Residential', color: '#6E8BA8' },
+  residential: { label: 'Residential', color: '#71717A' },
   healthcare: { label: 'Healthcare', color: '#B07A7A' },
   administration: { label: 'Administration', color: '#8C82B0' },
   catering: { label: 'Catering', color: '#B09A6E' },
@@ -169,7 +169,7 @@ export function planSVG(model, storey, binding = null, { scale = 15, highlight =
   }
   for (const [id, p] of Object.entries(binding?.people ?? {})) {
     if (p.spaceId == null || model.spaces.find(s => s.spaceId === p.spaceId)?.storey !== storey) continue;
-    const px=X(p.position[2]).toFixed(1), py=Y(p.position[0]).toFixed(1), color=id===highlightPerson?'#5cd6ff':'#a9b8c7';
+    const px=X(p.position[2]).toFixed(1), py=Y(p.position[0]).toFixed(1), color=id===highlightPerson?'#e4e4e7':'#a9b8c7';
     b += p.role==='resident' ? `<circle data-person="${esc(id)}" cx="${px}" cy="${py}" r="${id===highlightPerson?4.5:3}" fill="${color}"><title>${esc(id)} · SIMULATED position</title></circle>` : `<path data-person="${esc(id)}" d="M ${px} ${Number(py)-4} l 4 4 -4 4 -4 -4 Z" fill="${color}"><title>${esc(id)} · SIMULATED position</title></path>`;
   }
   b += `<line x1="${pad}" y1="${H-20}" x2="${pad+5*scale}" y2="${H-20}" stroke="#8a97a8"/><text x="${pad+5*scale+4}" y="${H-17}" font-size="8" fill="#8a97a8">5 m</text>`;

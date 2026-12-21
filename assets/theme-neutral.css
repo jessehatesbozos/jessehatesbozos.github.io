@@ -67,3 +67,18 @@ html body #tabs button { letter-spacing: 0 !important; padding-left: 4px !import
 html body #landing-header { border-top: 2px solid rgba(255, 255, 255, 0.28) !important; }
 html body #landing-header .lh-link { color: #f4f4f5 !important; text-decoration: underline; text-underline-offset: 2px; }
 html body .insp-synthetic-banner { background: rgba(255, 255, 255, 0.04) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important; color: #d4d4d8 !important; }
+
+/* Site map: give the footprints the whole stage (inspector and event chip return in the wing). */
+html body:has(#view[data-layer="gis"]) #right,
+html body:has(#view[data-layer="gis"]) #temporal-events { display: none !important; }
+
+/* Drawings: scale the sheet to fill the panel and centre it, instead of pinning a small plan to the top. */
+html body #drawings .sheet { display: flex !important; align-items: center; justify-content: center; }
+html body #drawings .sheet svg { width: 100% !important; height: 100% !important; max-height: 100% !important; }
+html body #drawings, html body #drawings .sheet, html body #drawings .sheet svg, html body #drawings .sheet svg > rect:first-child { background-color: #0b0b0c !important; fill: #0b0b0c; }
+html body #drawings .sheet svg text { fill: #d4d4d8 !important; }
+html body #drawings .sheet svg line, html body #drawings .sheet svg path:not([data-person]) { stroke: #71717a !important; }
+html body #drawings .sheet svg rect[data-space] { stroke: #a1a1aa !important; }
+
+html body #drawings { padding-right: 14px !important; }
+html body #drawings .sheet { max-width: none !important; }

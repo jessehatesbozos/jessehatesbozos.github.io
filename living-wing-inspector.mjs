@@ -42,7 +42,7 @@ export function createInspector({ getSnapshot, characters }) {
   scene.background = new THREE.Color(0x1a2428);
   scene.add(new THREE.HemisphereLight(0xeef4ff, 0x40362e, 1.4));
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2, 4, 3); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x9fc8ff, 1.0); rim.position.set(-3, 2.5, -3); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0xe4e4e7, 1.0); rim.position.set(-3, 2.5, -3); scene.add(rim);
   const floor = new THREE.Mesh(new THREE.CircleGeometry(1.6, 48), new THREE.MeshStandardMaterial({ color: 0x2b3639, roughness: 0.9 }));
   floor.rotation.x = -Math.PI / 2; scene.add(floor);
   const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.45, 0.42), new THREE.MeshStandardMaterial({ color: 0x2f6b66 }));

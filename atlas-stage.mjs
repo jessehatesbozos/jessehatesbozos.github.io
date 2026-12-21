@@ -24,7 +24,7 @@ const css = `
 #left{top:62px !important;left:66px !important;bottom:var(--atlas-bottom,126px) !important;width:268px !important;border-radius:14px !important}
 #right{top:62px !important;right:12px !important;bottom:var(--atlas-bottom,126px) !important;width:316px !important;border-radius:14px !important;max-height:calc(100vh - 62px - var(--atlas-bottom,126px)) !important}
 #bot{bottom:12px !important;left:66px !important;right:12px !important;border-radius:14px !important;padding:10px 88px 10px 16px !important}
-#bot:not(.collapsed) #timeline-toggle{top:50% !important;transform:translateY(-50%) !important;right:12px !important;bottom:auto !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(196,220,245,.16) !important;border-radius:999px !important;padding:4px 11px !important;font-size:10px !important;z-index:2}
+#bot:not(.collapsed) #timeline-toggle{top:50% !important;transform:translateY(-50%) !important;right:12px !important;bottom:auto !important;background:rgba(255,255,255,.04) !important;border:1px solid rgba(228,228,231,.16) !important;border-radius:999px !important;padding:4px 11px !important;font-size:10px !important;z-index:2}
 #bot.collapsed{width:auto !important;left:auto !important;right:12px !important;height:38px !important;padding:0 14px !important;border-radius:999px !important}
 #bot.collapsed #timeline-toggle{position:static !important;background:transparent !important;border:0 !important;padding:8px 2px !important}
 
@@ -40,7 +40,7 @@ body.collapsed-right #temporal-events{right:12px !important}
   width:min(460px,calc(100vw - 120px)) !important;
   max-height:calc(100vh - 62px - var(--atlas-bottom,126px)) !important;
   border-radius:14px !important;
-  border:1px solid rgba(196,220,245,.18) !important;
+  border:1px solid rgba(228,228,231,.18) !important;
   box-shadow:-24px 12px 56px rgba(0,0,0,.52) !important;
 }
 #paperfinch::backdrop{background:transparent !important}

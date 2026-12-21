@@ -2073,7 +2073,19 @@ var PaeioGisMap = class {
         const [cLon, cLat] = this.siteGeoJson.metadata.siteCentroidWgs84;
         this.siteOrigin = createGeoOrigin(cLon, cLat, 0);
       }
-      this.labels = labelData && Object.keys(labelData).length ? labelData : { "6A": { osmId: "way/1127734396", basis: "Best dimensional match (52 x 19 m) among public OSM footprints; illustrative placement" } };
+      this.labels = labelData && Object.keys(labelData).length ? labelData : { "6A": { osmId: "6A-arm", basis: "South-west arm of OSM way/1127734395 (53 m), located from owner-supplied Google 3D views; illustrative" } };
+        if (this.siteGeoJson && !this.siteGeoJson.features.some((f) => f.properties.osmId === "6A-arm")) {
+          const [oLon, oLat] = this.siteGeoJson.metadata.siteCentroidWgs84, R = 6371e3, kx = Math.cos(oLat * Math.PI / 180);
+          const ll = ([x, y]) => [oLon + x / (R * kx) * 180 / Math.PI, oLat + y / R * 180 / Math.PI];
+          const i = this.siteGeoJson.features.findIndex((f) => f.properties.osmId === "way/1127734395");
+          if (i >= 0) {
+            const base = this.siteGeoJson.features[i].properties;
+            const arm = (id, pts) => ({ type: "Feature", properties: { ...base, osmId: id, kind: "site-building" }, geometry: { type: "Polygon", coordinates: [[...pts, pts[0]].map(ll)] } });
+            this.siteGeoJson.features.splice(i, 1,
+              arm("6A-arm", [[-36, -75], [-83, -115], [-93, -104], [-59, -75]]),
+              arm("way/1127734395-nw", [[-36, -75], [-59, -75], [-59, -71], [-88, -38], [-76, -28]]));
+          }
+        }
       if (this.ready && this.activeInstitution) {
         this.ensureHighDownSiteLayers();
         this.ensureHighDownCustomLayer(this.activeInstitution);

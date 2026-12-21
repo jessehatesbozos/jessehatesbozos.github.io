@@ -1,13 +1,11 @@
-import { WING_SPATIAL_REFERENCE } from './spatial-reference.mjs';
-import { buildProceduralWing } from './living-wing-procedural.mjs';
+import { WING_SPATIAL_REFERENCE, transformPosition } from './spatial-reference.mjs';
 
 /**
- * Representative living wing: procedurally generated synthetic architecture plus authored association props.
+ * Representative living wing: existing PX-18 architecture plus authored association props.
  * Local synthetic coordinates, X east / Y up / Z south, metres. Never High Down architecture.
  * Owns scene geometry only; this module does not position or advance any actor.
  */
 export async function createLivingWingEnvironment({ THREE, loader, scene }) {
-  try { await document.fonts.load('600 60px Geist'); } catch {}
   const root = new THREE.Group();
   root.name = 'PAEIO_SYNTHETIC_REPRESENTATIVE_WING';
   root.userData = { dataOrigin: 'SIMULATED', architectureOrigin: 'SYNTHETIC', label: 'Representative living wing · not authenticated High Down architecture', spatialReference: WING_SPATIAL_REFERENCE };
@@ -19,14 +17,14 @@ export async function createLivingWingEnvironment({ THREE, loader, scene }) {
   const materials = {
     wood: new THREE.MeshStandardMaterial({ color: 0x5b3b25, roughness: .8 }),
     warmWood: new THREE.MeshStandardMaterial({ color: 0x94714c, roughness: .78 }),
-    green: new THREE.MeshStandardMaterial({ color: 0x3b4043, roughness: .98 }),
-    cream: new THREE.MeshStandardMaterial({ color: 0xd6d5d0, roughness: .92 }),
-    teal: new THREE.MeshStandardMaterial({ color: 0x4a5156, roughness: .68 }),
+    green: new THREE.MeshStandardMaterial({ color: 0x235e55, roughness: .98 }),
+    cream: new THREE.MeshStandardMaterial({ color: 0xd6d5c8, roughness: .92 }),
+    teal: new THREE.MeshStandardMaterial({ color: 0x35676b, roughness: .68 }),
     dark: new THREE.MeshStandardMaterial({ color: 0x283237, metalness: .35, roughness: .65 }),
-    steel: new THREE.MeshStandardMaterial({ color: 0x9a9fa2, metalness: .7, roughness: .38 }),
-    linen: new THREE.MeshStandardMaterial({ color: 0x777b7d, roughness: 1 }),
-    yellow: new THREE.MeshStandardMaterial({ color: 0xa8a49a, roughness: .8 }),
-    glass: new THREE.MeshPhysicalMaterial({ color: 0xe8eaea, roughness: .42, metalness: 0, transparent: true, opacity: .23, side: THREE.DoubleSide }),
+    steel: new THREE.MeshStandardMaterial({ color: 0x929f9c, metalness: .7, roughness: .38 }),
+    linen: new THREE.MeshStandardMaterial({ color: 0x737d75, roughness: 1 }),
+    yellow: new THREE.MeshStandardMaterial({ color: 0xc7a839, roughness: .8 }),
+    glass: new THREE.MeshPhysicalMaterial({ color: 0xe8f0e6, roughness: .42, metalness: 0, transparent: true, opacity: .23, side: THREE.DoubleSide }),
     light: new THREE.MeshStandardMaterial({ color: 0xf5ead1, emissive: 0xffedca, emissiveIntensity: .75, roughness: .5 }),
   };
   function box(name, size, position, material, group = props) {
@@ -49,23 +47,43 @@ export async function createLivingWingEnvironment({ THREE, loader, scene }) {
     object.traverse(child => { if (child.isMesh) { child.userData = { ...child.userData, entityId: id, label, kind, dataOrigin: 'SIMULATED' }; selectable.push(child); } });
   }
   function surface(id, kind, extra) { contactGeometry.push({ geometryId: id, kind, dataOrigin: 'SIMULATED', frame: WING_SPATIAL_REFERENCE.frameId, ...extra }); }
-  function label(text, position, width = 2, color = '#e4e4e7', rotationY = 0, group = props) {
+  function label(text, position, width = 2, color = '#d7e1d4', rotationY = 0, group = props) {
     const canvas = document.createElement('canvas'); canvas.width = 1024; canvas.height = 256;
-    const c = canvas.getContext('2d'); c.fillStyle = '#222222'; c.fillRect(0, 0, 1024, 256);
-    c.strokeStyle = '#717171'; c.lineWidth = 6; c.strokeRect(10, 10, 1004, 236);
+    const c = canvas.getContext('2d'); c.fillStyle = '#29494a'; c.fillRect(0, 0, 1024, 256);
+    c.strokeStyle = '#8aa8a0'; c.lineWidth = 6; c.strokeRect(10, 10, 1004, 236);
     c.fillStyle = color; c.font = '600 60px Geist,system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 512, 128);
     const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace;
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, width / 4), new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide }));
     mesh.name = `SIGN_${text}`; mesh.position.set(...position); mesh.rotation.y = rotationY; group.add(mesh); return mesh;
   }
 
-  // Synthetic architecture generated in code (no third-party model): cells, doors, stairs, galleries, rails.
-  const architecture = buildProceduralWing(THREE); architecture.name = 'PROCEDURAL_SYNTHETIC_ARCHITECTURE';
-  root.add(architecture);
+  // Retain the actual existing architecture (cells, doors, beds, stairs, galleries, rails).
+  const gltf = await loader.loadAsync('./models/px18-wing-v1.glb');
+  const architecture = gltf.scene; architecture.name = 'EXISTING_PX18_SYNTHETIC_ARCHITECTURE';
+  architecture.position.set(...transformPosition([0, 0, 0], WING_SPATIAL_REFERENCE.sources.architecture.transform.translation)); root.add(architecture);
   architecture.traverse(object => {
-    if (object.isMesh) { object.castShadow = true; object.receiveShadow = true; }
-    if (object.name.startsWith('DOOR_')) mark(object, object.name, object.name.replaceAll('_', ' '), 'door');
+    if (object.name === 'A-ROOF' || object.name === 'A-L2-CEILING') object.visible = false;
+    if (object.name === 'ENV_A_PROPS') object.visible = false; // Replaced at runtime by spatially explicit association props below.
+    if (object.isLight) object.intensity *= .45;
+    if (object.isMesh) {
+      object.castShadow = true; object.receiveShadow = true;
+      if (object.name.startsWith('DOOR_')) mark(object, object.name, object.name.replaceAll('_', ' '), 'door');
+      const sourceMaterials = Array.isArray(object.material) ? object.material : [object.material];
+      const adjusted = sourceMaterials.map(original => {
+        const material = original.clone();
+        if (/paint_upper|ceiling/.test(material.name)) material.color.setHex(0xe0e0d5);
+        if (/paint_lower/.test(material.name)) material.color.setHex(0x8aaba2);
+        if (/vinyl_landing/.test(material.name)) material.color.setHex(0x8f9690);
+        if (/rail_paint/.test(material.name)) material.color.setHex(0x738b83);
+        if (/door_painted/.test(material.name)) material.color.setHex(0x4d7776);
+        if (/slab_precast/.test(material.name)) material.color.setHex(0xb9bcb4); // light gallery undersides: no tunnel
+        return material;
+      });
+      object.material = Array.isArray(object.material) ? adjusted : adjusted[0];
+    }
   });
+  // Export all authored door primitives as selectable targets even when nested in groups.
+  architecture.traverse(object => { if (object.name.startsWith('DOOR_')) mark(object, object.name, object.name.replaceAll('_', ' '), 'door'); });
 
   // A shallow pitched, translucent canopy leaves the association space legible from inside.
   for (const side of [-1, 1]) {
@@ -145,8 +163,8 @@ export async function createLivingWingEnvironment({ THREE, loader, scene }) {
   for (const x of [2.35, 2.95]) for (const z of [16.82, 17.18]) beam('DUTY_TABLE_LEG', [x, 0, z], [x, .77, z], .025, materials.steel);
   box('DUTY_LOG_BOOK', [.3, .025, .22], [2.65, .85, 17], materials.linen);
   label('ASSOCIATION', [0, 2.45, -17.35], 2.7);
-  label('HEALTHCARE', [3.13, 2.15, -20], 1.6, '#e4e4e7', -Math.PI / 2);
-  label('RESIDENTIAL LANDING', [-3.13, 2.15, 9], 2.1, '#e4e4e7', Math.PI / 2);
+  label('HEALTHCARE', [3.13, 2.15, -20], 1.6, '#e1ece5', -Math.PI / 2);
+  label('RESIDENTIAL LANDING', [-3.13, 2.15, 9], 2.1, '#e1ece5', Math.PI / 2);
 
   // Ambient institutional daylight, warm ceiling panels and a few grounded pools of light.
   const ambient = new THREE.HemisphereLight(0xeef2ee, 0x8a8f88, 2.1); root.add(ambient);
@@ -189,6 +207,6 @@ export async function createLivingWingEnvironment({ THREE, loader, scene }) {
     bounds: { min: [-7.3, -.25, -26.8], max: [7.3, 9.6, 26.3] },
     floorBounds: { min: [-3.3, 0, -26.2], max: [3.3, 0, 26] },
     setViewMode,
-    qualification: { architectureOrigin: 'SYNTHETIC', sourceAsset: 'living-wing-procedural.mjs', generator: 'procedural', thirdPartyModel: false, provenance: 'Generated in code from the measured wing dimensions in px18-room-index-v1.json; no scanned or third-party mesh', usageRights: 'Original code; no external model rights involved', addedProps: 'Runtime-authored synthetic primitives; no third-party models', contactStatus: 'Analytic surface descriptions only; no contact established by this module' },
+    qualification: { architectureOrigin: 'SYNTHETIC', sourceAsset: 'px18-wing-v1.glb', sourceSha256: '2817783cbc40a749db7e4f2d35e5be66b1a24f1b81d75777f6efe82109fb8603', sourceBytesUnchanged: true, provenance: 'Existing repository asset, reused without modifying its bytes', usageRights: 'UNKNOWN: not cleared for public distribution', addedProps: 'Runtime-authored synthetic primitives; no third-party models', contactStatus: 'Analytic surface descriptions only; no contact established by this module' },
   };
 }

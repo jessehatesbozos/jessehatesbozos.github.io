@@ -1,7 +1,7 @@
 // paeio per-room geometry index (px18-room-index-v1) — closes the R02 Room-rung gap
 // ("Room is camera-framed from the selected individual's position; no per-room geometry index yet").
 //
-// Geometry: Sculta-built, SYNTHETIC_DERIVED from the measured dimensions the procedural wing is generated from (living-wing-procedural.mjs). Frame paeio-wing-local-v1.
+// Geometry: Sculta-built, SYNTHETIC_DERIVED from px18-wing-v1.glb (programme-a/sculta). Frame paeio-wing-local-v1.
 // Read-only: resolves a position to an indexed space and proposes a camera pose. It never writes simulation state,
 // never joins contact/collision geometry, and is never raycast by obstruction logic.
 const INDEX_ID = 'px18-room-index-v1';

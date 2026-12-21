@@ -1206,7 +1206,7 @@ function createHighDownPitchedRoof(buffBrickTex, roofZMin = -39.3, roofZMax = 13
 // apps/paeio/src/ui/gis-map.ts
 import * as maplibregl2 from "maplibre-gl";
 import * as THREE5 from "three";
-import { buildProceduralWing } from "./living-wing-procedural.mjs";
+import { GLTFLoader as GLTFLoader2 } from "three/addons/loaders/GLTFLoader.js";
 
 // apps/paeio/src/ui/georef.ts
 import * as maplibregl from "maplibre-gl";
@@ -2226,7 +2226,7 @@ var PaeioGisMap = class {
             filter: [">", ["distance", boundaryFeat.geometry], 0],
             layout: { visibility: isHighDown ? "visible" : "none" },
             paint: {
-              "fill-extrusion-color": "#2f2f2f",
+              "fill-extrusion-color": "#27313d",
               "fill-extrusion-height": ["coalesce", ["get", "render_height"], ["get", "height"], 9],
               "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], ["get", "min_height"], 0],
               "fill-extrusion-opacity": 0.9
@@ -2363,10 +2363,14 @@ var PaeioGisMap = class {
     const wingGroup = new THREE5.Group();
     this.px18ContainerGroup.add(wingGroup);
     const buffTex = createHighDownBuffBrickTexture();
-    {
-      const root = buildProceduralWing(THREE5);
+    const loader = new GLTFLoader2();
+    loader.load("./assets/models/px18-wing-v1.glb", (gltf) => {
+      const root = gltf.scene;
+      root.position.set(0, 0, -26.5);
       root.traverse((obj) => {
-        if (obj instanceof THREE5.Mesh) {
+        if (obj.name === "A-ROOF") {
+          obj.visible = false;
+        } else if (obj instanceof THREE5.Mesh) {
           const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
           for (const m of mats) {
             if (m instanceof THREE5.MeshStandardMaterial && m.name === "ENV_brick_facade") {
@@ -2387,7 +2391,7 @@ var PaeioGisMap = class {
       wingGroup.add(createHighDownPitchedRoof(buffTex, -26.8, 26.3, 9));
       this.px18Ready = true;
       this.rebuildSite3DGeometry();
-    }
+    });
     let renderer = null;
     const isHighDownActive = () => this.currentInstitutionId === "inst-high-down";
     const customLayer = {
@@ -2818,7 +2822,7 @@ function buildReferenceEnvironmentState({ placement, roomIndex, snapshot = null,
         dataOrigin: r.dataOrigin,
         geometryClass: r.geometryClass,
         registration: roomIndex.registration,
-        spatialAccuracyBasis: "metres relative to the procedural synthetic wing (living-wing-procedural.mjs), not a survey"
+        spatialAccuracyBasis: "metres relative to px18-wing-v1.glb (synthetic asset), not a survey"
       }
     };
   });

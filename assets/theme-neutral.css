@@ -64,3 +64,6 @@ html body #tabs button { font-size: 12px !important; }
 /* 12px tab labels overflow the inspector at the old letter-spacing */
 html body #tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 html body #tabs button { letter-spacing: 0 !important; padding-left: 4px !important; padding-right: 4px !important; flex: 1 1 auto; white-space: nowrap; }
+html body #landing-header { border-top: 2px solid rgba(255, 255, 255, 0.28) !important; }
+html body #landing-header .lh-link { color: #f4f4f5 !important; text-decoration: underline; text-underline-offset: 2px; }
+html body .insp-synthetic-banner { background: rgba(255, 255, 255, 0.04) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important; color: #d4d4d8 !important; }

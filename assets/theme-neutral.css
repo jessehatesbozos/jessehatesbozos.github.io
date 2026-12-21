@@ -1,0 +1,66 @@
+/* Neutral zinc glass theme. Loaded last. html:root outranks the :root{...!important}
+   block that unified-shell.mjs injects at runtime; "html body #id" selectors outrank
+   its runtime #id rules for the same reason. */
+html:root {
+  --bg: #0b0b0c !important;
+  --shell: #0b0b0c !important;
+  --panel: rgba(24, 24, 27, 0.72) !important;
+  --panel2: rgba(39, 39, 42, 0.78) !important;
+  --paper: rgba(24, 24, 27, 0.72) !important;
+  --line: rgba(255, 255, 255, 0.10) !important;
+  --line2: rgba(255, 255, 255, 0.18) !important;
+  --ink: #f4f4f5 !important;
+  --muted: #a1a1aa !important;
+  --tertiary: #71717a !important;
+  --accent: #e4e4e7 !important;
+  --accent2: #d4d4d8 !important;
+  --ok: #34d399 !important;
+  --warn: #fbbf24 !important;
+  --bad: #f87171 !important;
+  --unk: #a1a1aa !important;
+  --selection-bg: rgba(255, 255, 255, 0.10) !important;
+  --glow: none !important;
+}
+html:root, html:root body { background: #0b0b0c !important; color: #f4f4f5 !important; }
+
+html body #top,
+html body #rail,
+html body #left,
+html body #right,
+html body #bot,
+html body #lab,
+html body #drawings,
+html body #matrix-modal,
+html body #paperfinch,
+html body #view-menu,
+html body #search-results,
+html body #epistemic-guide,
+html body #landing-header {
+  background: rgba(24, 24, 27, 0.76) !important;
+  backdrop-filter: blur(22px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 48px rgba(0, 0, 0, 0.48) !important;
+  color: #f4f4f5 !important;
+}
+html body #epistemic-guide {
+  --ge-paper: rgba(24, 24, 27, 0.78); --ge-ink: #f4f4f5; --ge-muted: #a1a1aa;
+  --ge-rule: rgba(255, 255, 255, 0.10); --ge-cyan: #e4e4e7; --ge-mint: #34d399;
+  --ge-violet: #d4d4d8; --ge-amber: #fbbf24;
+}
+html body #play,
+html body #epistemic-guide .ge-primary,
+html body #epistemic-guide .ge-end .ge-explore {
+  background: #f4f4f5 !important; color: #0b0b0c !important; border-color: #f4f4f5 !important;
+}
+html body #play:hover,
+html body #epistemic-guide .ge-primary:hover,
+html body #epistemic-guide .ge-end .ge-explore:hover { background: #ffffff !important; }
+html body #right .intel-field-k,
+html body #right .intel-field-d,
+html body #right .ep,
+html body #right .note,
+html body #tabs button { font-size: 12px !important; }
+/* 12px tab labels overflow the inspector at the old letter-spacing */
+html body #tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+html body #tabs button { letter-spacing: 0 !important; padding-left: 4px !important; padding-right: 4px !important; flex: 1 1 auto; white-space: nowrap; }
